@@ -1146,8 +1146,8 @@
           id: tid,
           title: "قالب HeartLink #" + fileNum,
           description: "قالب تفاعلي قابل للتخصيص بالكامل عبر استوديو HeartLink",
-          filePath: "/templates/" + fileNum + ".html",
-          cover: "/assets/templates/" + tid + ".jpg",
+          filePath: "/heartlink.eg/templates/" + fileNum + ".html",
+          cover: "/heartlink.eg/assets/templates/" + tid + ".jpg",
           vip: false,
           previewPassword: ""
         };
@@ -1157,7 +1157,7 @@
 
         var thumb = document.createElement("img");
         thumb.className = "hl-fav-thumb";
-        thumb.src = tpl.cover || "/assets/templates/" + tid + ".jpg";
+        thumb.src = tpl.cover || "/heartlink.eg/assets/templates/" + tid + ".jpg";
         thumb.alt = tpl.title || tid;
         thumb.loading = "lazy";
         thumb.decoding = "async";
@@ -1176,7 +1176,7 @@
         var actions = document.createElement("div");
         actions.className = "hl-fav-actions";
 
-        var previewUrl = tpl.filePath || ("/templates/" + fileNum + ".html");
+        var previewUrl = tpl.filePath || ("/heartlink.eg/templates/" + fileNum + ".html");
 
         var orderBtn = document.createElement("button");
         orderBtn.type = "button";

@@ -242,7 +242,7 @@
           description: stripUiEmoji(tpl.description),
           category: tpl.category,
           password: tpl.previewPassword || "",
-          cover: tpl.cover || "/assets/pixel/card-letter.jpg",
+          cover: tpl.cover || "/heartlink.eg/assets/pixel/card-letter.jpg",
           url: tpl.filePath,
           vip: Boolean(tpl.vip),
           icon: tpl.category === "occasions" ? "fa-gift" : "fa-heart",
@@ -262,7 +262,7 @@
           description: stripUiEmoji(tpl.description),
           category: tpl.category,
           password: tpl.previewPassword || "",
-          cover: tpl.cover || "/assets/pixel/card-letter.jpg",
+          cover: tpl.cover || "/heartlink.eg/assets/pixel/card-letter.jpg",
           url: tpl.filePath,
           vip: Boolean(tpl.vip),
           icon: tpl.category === "occasions" ? "fa-gift" : "fa-heart",
@@ -282,7 +282,7 @@
     replaceChildren(grid);
     var normalizedDemos = [];
 
-    /* Unified Local Gallery: ONLY the 22 local templates (/templates/1.html .. /templates/22.html) */
+    /* Unified Local Gallery: ONLY the 22 local templates (/heartlink.eg/templates/1.html .. /heartlink.eg/templates/22.html) */
     buildUnifiedLocalTemplatesSource().forEach(function (demo) {
       var demoUrl = safeDemoUrl(demo.url);
       var parsedMeta = {

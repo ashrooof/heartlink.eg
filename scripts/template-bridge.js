@@ -1,6 +1,6 @@
 /* ==========================================================================
    HeartLink Pro Visual Click-to-Edit & Dynamic Template Engine (Canva-Level)
-   Runs inside ALL 22 local templates (/templates/1.html .. /templates/22.html)
+   Runs inside ALL 22 local templates (/heartlink.eg/templates/1.html .. /heartlink.eg/templates/22.html)
    - Pure Demo Mode (no query): Original template untouched 100%.
    - Studio Mode (?studioPreview=1):
      * Auto-discovers EVERY section, card group, heading, text, message,

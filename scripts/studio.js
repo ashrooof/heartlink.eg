@@ -802,8 +802,8 @@
         avatar.className = "hl-studio-identity-avatar";
         avatar.alt = "صورة الحساب";
         var photo = (ctx.profile && ctx.profile.photoURL) || ctx.user.photoURL || "";
-        avatar.src = cfg.safeMediaUrl(photo) || "/icons/icon-192.png";
-        avatar.addEventListener("error", function () { avatar.src = "/icons/icon-192.png"; }, { once: true });
+        avatar.src = cfg.safeMediaUrl(photo) || "/heartlink.eg/icons/icon-192.png";
+        avatar.addEventListener("error", function () { avatar.src = "/heartlink.eg/icons/icon-192.png"; }, { once: true });
 
         var copy = document.createElement("div");
         copy.className = "hl-studio-identity-copy";
