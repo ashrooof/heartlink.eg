@@ -1,0 +1,490 @@
+/* ==========================================================================
+   HeartLink Luxury Romantic Splash Screen / Preloader
+   Full-Viewport (#0D0716 + #E85D88 Rose Glow) • GPU-Accelerated 60fps
+   ========================================================================== */
+
+/* Instant skip on repeat visits in same session (zero FOUC) */
+html.hl-splash-skip #heartlink-splash {
+  display: none !important;
+}
+
+/* Temporary scroll lock ONLY while splash screen is visible */
+html.hl-splash-active,
+html.hl-splash-active body {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+.hl-splash {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(232, 93, 136, 0.24) 0%, rgba(140, 24, 72, 0.11) 32%, rgba(13, 7, 22, 0) 68%),
+    radial-gradient(circle at 50% 100%, rgba(255, 179, 204, 0.08) 0%, transparent 55%),
+    #0D0716;
+  color: #FDF7FB;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: opacity, transform;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Smooth cinematic exit (fade out + gentle zoom) */
+.hl-splash.is-exiting {
+  opacity: 0;
+  transform: scale(1.08);
+  pointer-events: none;
+}
+
+/* Soft breathing ambient rose halo behind center logo */
+.hl-splash-glow {
+  position: absolute;
+  width: min(360px, 82vw);
+  height: min(360px, 82vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 93, 136, 0.34) 0%, rgba(232, 93, 136, 0.08) 48%, transparent 72%);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: hlSplashGlowPulse 2.4s ease-in-out infinite;
+}
+
+/* Subtle floating sparkles (GPU transform/opacity only) */
+.hl-splash-spark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: #FFB3CC;
+  box-shadow: 0 0 12px rgba(232, 93, 136, 0.85);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.hl-splash-spark--1 {
+  top: 30%;
+  right: 24%;
+  animation: hlSplashSpark 2.2s ease-in-out 0.1s infinite;
+}
+
+.hl-splash-spark--2 {
+  top: 26%;
+  left: 26%;
+  width: 5px;
+  height: 5px;
+  background: #E85D88;
+  animation: hlSplashSpark 2.5s ease-in-out 0.45s infinite;
+}
+
+.hl-splash-spark--3 {
+  bottom: 28%;
+  left: 28%;
+  width: 4px;
+  height: 4px;
+  background: #FFE2EE;
+  animation: hlSplashSpark 2.1s ease-in-out 0.75s infinite;
+}
+
+.hl-splash-spark--4 {
+  bottom: 31%;
+  right: 27%;
+  width: 5px;
+  height: 5px;
+  background: #FF8BB5;
+  animation: hlSplashSpark 2.4s ease-in-out 0.3s infinite;
+}
+
+/* Center stack */
+.hl-splash-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  max-width: 100%;
+}
+
+/* Hero Lockup: Welcome Bubble + Happy Hearty Mascot + Brand Wordmark */
+.hl-splash-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Dark Glassmorphic Welcome Speech Bubble above Hearty (popIn) */
+.hl-splash-bubble {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  margin-bottom: 2px;
+  border-radius: 999px;
+  background: linear-gradient(145deg, rgba(39, 23, 62, 0.94) 0%, rgba(22, 13, 38, 0.96) 100%);
+  border: 1.5px solid rgba(232, 93, 136, 0.72);
+  box-shadow: 0 10px 28px rgba(7, 2, 16, 0.56), 0 0 22px rgba(232, 93, 136, 0.28);
+  color: #FFF2F8;
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-size: clamp(0.82rem, 3.1vw, 0.94rem);
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.76);
+  will-change: transform, opacity;
+  animation: hlSplashBubblePop 560ms cubic-bezier(0.34, 1.56, 0.64, 1) 130ms forwards;
+}
+
+.hl-splash-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: #180E2A;
+  border-right: 1.5px solid rgba(232, 93, 136, 0.72);
+  border-bottom: 1.5px solid rgba(232, 93, 136, 0.72);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* Happy Hearty Mascot Stage (Visually centered heart body while ribbon flows right) */
+.hl-splash-hearty-wrap {
+  width: 122px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate3d(11px, 0, 0);
+}
+
+@media (min-width: 768px) {
+  .hl-splash-hearty-wrap {
+    width: 140px;
+    height: 128px;
+    transform: translate3d(13px, 0, 0);
+  }
+}
+
+.hl-splash-hearty-anim {
+  width: 100%;
+  height: 100%;
+  transform-origin: 42% 76%;
+  will-change: transform;
+  animation: hlSplashHeartyGreet 1.65s cubic-bezier(0.34, 1.32, 0.64, 1) infinite;
+}
+
+.hl-splash-hearty-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  shape-rendering: geometricPrecision;
+  filter:
+    drop-shadow(0 0 20px rgba(232, 93, 136, 0.56))
+    drop-shadow(0 12px 24px rgba(10, 4, 20, 0.68));
+}
+
+/* Layered SVG Micro-Animations inside Splash Hearty */
+.hl-splash-ribbon {
+  transform-origin: 172px 107px;
+  animation: hlSplashRibbonWave 1.8s ease-in-out infinite alternate;
+}
+
+.hl-splash-ribbon-top {
+  transform-origin: 174px 103px;
+  animation: hlSplashRibbonTop 1.55s ease-in-out infinite alternate;
+}
+
+.hl-splash-ribbon-bottom {
+  transform-origin: 174px 112px;
+  animation: hlSplashRibbonBottom 1.7s ease-in-out 0.2s infinite alternate;
+}
+
+.hl-splash-crown-bob {
+  transform-origin: 0 0;
+}
+
+.hl-splash-crown-bob--1 {
+  animation: hlSplashCrownBob 1.7s ease-in-out infinite;
+}
+
+.hl-splash-crown-bob--2 {
+  animation: hlSplashCrownBob 2s ease-in-out 0.25s infinite;
+}
+
+.hl-splash-crown-bob--3 {
+  animation: hlSplashCrownBob 1.85s ease-in-out 0.5s infinite;
+}
+
+.hl-splash-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hlSplashSparkleTwinkle 1.05s ease-in-out infinite alternate;
+}
+
+.hl-splash-sparkle--2 {
+  animation-delay: 0.22s;
+}
+
+.hl-splash-sparkle--3 {
+  animation-delay: 0.45s;
+}
+
+.hl-splash-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.hl-splash-wordmark {
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-size: clamp(1.75rem, 5vw, 2.35rem);
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  line-height: 1.05;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFE4EF 48%, #FF94B8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(232, 93, 136, 0.35));
+}
+
+.hl-splash-sub {
+  font-family: "Tajawal", sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: rgba(255, 179, 204, 0.8);
+  direction: ltr;
+}
+
+/* Official Slogan ("إنت تخيلها وإحنا نصنعها") with fadeInUp */
+.hl-splash-slogan {
+  margin: 2px 0 6px;
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-size: clamp(1rem, 3.6vw, 1.22rem);
+  font-weight: 800;
+  color: #FCEAF2;
+  letter-spacing: 0.2px;
+  text-shadow: 0 2px 16px rgba(232, 93, 136, 0.35);
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  will-change: transform, opacity;
+  animation: hlSplashFadeInUp 720ms cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
+}
+
+/* Thin Sleek Rose Gradient Progress Bar (#E85D88 -> #FFB3CC) */
+.hl-splash-bar-track {
+  position: relative;
+  width: min(230px, 64vw);
+  height: 3.5px;
+  border-radius: 999px;
+  background: rgba(255, 179, 204, 0.14);
+  overflow: hidden;
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.4);
+}
+
+.hl-splash-bar-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(270deg, #E85D88 0%, #F47AA4 55%, #FFB3CC 100%);
+  box-shadow: 0 0 14px rgba(232, 93, 136, 0.85), 0 0 6px rgba(255, 179, 204, 0.65);
+  transform-origin: right center;
+  transform: scaleX(0);
+  will-change: transform;
+  animation: hlSplashProgress 1.85s cubic-bezier(0.22, 0.82, 0.32, 1) forwards;
+}
+
+/* --------------------------------------------------------------------------
+   GPU-Accelerated Keyframes (transform & opacity only)
+   -------------------------------------------------------------------------- */
+@keyframes hlSplashBubblePop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.76);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hlSplashHeartyGreet {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1);
+  }
+  22% {
+    transform: translate3d(0, -8px, 0) rotate(-5.5deg) scale(1.03, 1.05);
+  }
+  48% {
+    transform: translate3d(0, -3px, 0) rotate(5deg) scale(1.02, 0.99);
+  }
+  72% {
+    transform: translate3d(0, -6px, 0) rotate(-3deg) scale(1.03, 1.03);
+  }
+}
+
+@keyframes hlSplashRibbonWave {
+  0%   { transform: rotate(-3deg); }
+  100% { transform: rotate(5deg); }
+}
+
+@keyframes hlSplashRibbonTop {
+  0%   { transform: rotate(-4deg) scaleX(0.98); }
+  100% { transform: rotate(6deg) scaleX(1.02); }
+}
+
+@keyframes hlSplashRibbonBottom {
+  0%   { transform: rotate(4deg) scaleX(0.98); }
+  100% { transform: rotate(-4.5deg) scaleX(1.02); }
+}
+
+@keyframes hlSplashCrownBob {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(0, -7px, 0) scale(1.09); }
+}
+
+@keyframes hlSplashSparkleTwinkle {
+  0%   { transform: scale(0.7) rotate(0deg); opacity: 0.45; }
+  100% { transform: scale(1.18) rotate(18deg); opacity: 1; }
+}
+
+@keyframes hlSplashGlowPulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.68; }
+  50%      { transform: scale(1.12); opacity: 1; }
+}
+
+@keyframes hlSplashFadeInUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hlSplashProgress {
+  0%   { transform: scaleX(0.04); }
+  45%  { transform: scaleX(0.62); }
+  80%  { transform: scaleX(0.88); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes hlSplashSpark {
+  0%, 100% { transform: translate3d(0, 4px, 0) scale(0.7); opacity: 0.15; }
+  50%      { transform: translate3d(0, -8px, 0) scale(1.15); opacity: 0.9; }
+}
+
+/* Subtle Aceternity-inspired Aurora Beams & Skip Button */
+.hl-splash-aurora {
+  position: absolute;
+  width: min(560px, 110vw);
+  height: min(320px, 55vh);
+  border-radius: 50%;
+  filter: blur(64px);
+  opacity: 0.42;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.hl-splash-aurora--1 {
+  top: -12%;
+  inset-inline-start: -10%;
+  background: radial-gradient(circle, rgba(232, 93, 136, 0.55) 0%, rgba(168, 85, 247, 0.22) 55%, transparent 75%);
+  animation: hlSplashAuroraDrift 6s ease-in-out infinite alternate;
+}
+
+.hl-splash-aurora--2 {
+  bottom: -14%;
+  inset-inline-end: -10%;
+  background: radial-gradient(circle, rgba(248, 201, 103, 0.3) 0%, rgba(232, 93, 136, 0.24) 55%, transparent 75%);
+  animation: hlSplashAuroraDrift 7.2s ease-in-out infinite alternate-reverse;
+}
+
+.hl-splash-skip-btn {
+  position: absolute;
+  top: calc(18px + env(safe-area-inset-top, 0px));
+  inset-inline-end: 18px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 242, 248, 0.9);
+  font-family: "Cairo", "Tajawal", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-6px);
+  animation: hlSplashFadeInUp 420ms ease 260ms forwards;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.hl-splash-skip-btn:hover,
+.hl-splash-skip-btn:focus-visible {
+  background: rgba(232, 93, 136, 0.24);
+  border-color: rgba(255, 179, 204, 0.55);
+  outline: none;
+}
+
+@keyframes hlSplashAuroraDrift {
+  0%   { transform: translate3d(-18px, -10px, 0) scale(0.95); opacity: 0.34; }
+  100% { transform: translate3d(22px, 14px, 0) scale(1.08); opacity: 0.52; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hl-splash-aurora,
+  .hl-splash-hearty-anim,
+  .hl-splash-ribbon,
+  .hl-splash-ribbon-top,
+  .hl-splash-ribbon-bottom,
+  .hl-splash-crown-bob,
+  .hl-splash-sparkle,
+  .hl-splash-glow,
+  .hl-splash-spark {
+    animation: none !important;
+  }
+
+  .hl-splash-bubble,
+  .hl-splash-slogan,
+  .hl-splash-skip-btn {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+
+  .hl-splash-bar-fill {
+    animation-duration: 0.55s !important;
+  }
+}

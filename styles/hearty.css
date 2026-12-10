@@ -1,0 +1,1396 @@
+/* ==========================================================================
+   Hearty AI Mascot ("هيرتي") — Living Interactive Layered SVG & Smart Chat UI
+   Pure CSS3 (60fps GPU-only: transform & opacity) • Zero External Libraries
+   Brand Palette: #120C1C (Night), #211533 (Surface), #E85D88 (HeartLink Rose)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Draggable Floating Anchor (z-index: 9999, touch-action: none)
+   -------------------------------------------------------------------------- */
+.hearty-anchor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 80px;
+  height: 74px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (min-width: 768px) {
+  .hearty-anchor {
+    width: 96px;
+    height: 88px;
+  }
+}
+
+/* During active drag, disable CSS transform easing for 1:1 zero-latency tracking */
+.hearty-anchor.is-dragging {
+  transition: none;
+}
+
+.hearty-btn {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.hearty-btn:focus-visible {
+  outline: 2px solid #E85D88;
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+.hearty-anchor.is-dragging .hearty-btn {
+  cursor: grabbing;
+}
+
+/* Soft ambient glow beneath Hearty */
+.hearty-aura {
+  position: absolute;
+  inset: 12% 16% 6% 10%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 93, 136, 0.44) 0%, rgba(232, 93, 136, 0.12) 48%, transparent 74%);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, opacity;
+  animation: heartyAuraBreathe 3.2s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   2. Living Idle Breathing, Bounce (Squash & Stretch) & Angry Shake Wrappers
+   -------------------------------------------------------------------------- */
+.hearty-tilt-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  transition: transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hearty-anchor.is-dragging .hearty-tilt-wrap {
+  transition: transform 90ms linear;
+}
+
+.hearty-visual-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  transform-origin: 45% 80%;
+  animation: heartyIdleBreathing 3.2s ease-in-out infinite;
+}
+
+.hearty-anchor.is-dragging .hearty-visual-wrap {
+  animation: none;
+  transform: scale(1.06, 0.96);
+}
+
+.hearty-btn:hover .hearty-visual-wrap {
+  animation-duration: 2.3s;
+}
+
+/* Elastic Squash & Stretch Click Jump */
+.hearty-visual-wrap.is-bouncing {
+  animation: heartySquashBounce 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Quick 0.4s Provoked Angry Shake Burst (Floating Mascot & Chat Header Avatar) */
+.hearty-visual-wrap.is-shaking,
+.hearty-popover-avatar.is-shaking {
+  animation: heartyAngryShake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.hearty-anchor.is-mood-angry .hearty-aura {
+  background: radial-gradient(circle, rgba(255, 59, 127, 0.62) 0%, rgba(184, 29, 88, 0.24) 50%, transparent 75%);
+  animation-duration: 0.9s;
+}
+
+/* Smooth Layered SVG Core */
+.hearty-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  shape-rendering: geometricPrecision;
+  image-rendering: auto;
+  filter: drop-shadow(0 8px 14px rgba(18, 8, 28, 0.52)) drop-shadow(0 0 10px rgba(232, 93, 136, 0.28));
+}
+
+.hearty-svg--avatar,
+.hearty-svg--modal {
+  filter: drop-shadow(0 3px 6px rgba(18, 8, 28, 0.35));
+}
+
+/* Online Presence Dot (hugs lower-right curve of heart body cleanly) */
+.hearty-status-dot {
+  position: absolute;
+  bottom: 7px;
+  left: 58%;
+  z-index: 4;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #34D399;
+  border: 2px solid #120C1C;
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.85);
+  pointer-events: none;
+  transition: background-color 220ms ease, box-shadow 220ms ease;
+}
+
+.hearty-anchor.is-mood-thinking .hearty-status-dot {
+  background: #FBBF24;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.85);
+}
+
+.hearty-anchor.is-mood-angry .hearty-status-dot {
+  background: #FB7185;
+  box-shadow: 0 0 12px rgba(251, 113, 133, 0.95);
+}
+
+/* --------------------------------------------------------------------------
+   3. Independent Layered SVG Part Animations (GPU-only)
+   -------------------------------------------------------------------------- */
+
+/* Right-side Ribbon Flutter (pivots smoothly at knot 172, 107) */
+.hearty-ribbon {
+  transform-origin: 172px 107px;
+  will-change: transform;
+  animation: heartyRibbonFlutter 2.8s ease-in-out infinite alternate;
+}
+
+.hearty-ribbon-tail--top {
+  transform-origin: 174px 103px;
+  animation: heartyRibbonTailTop 2.4s ease-in-out infinite alternate;
+}
+
+.hearty-ribbon-tail--bottom {
+  transform-origin: 174px 112px;
+  animation: heartyRibbonTailBottom 2.6s ease-in-out 0.3s infinite alternate;
+}
+
+/* 3 Independently Floating Crown Mini-Hearts (inner groups so outer translate/rotate stays pure!) */
+.hearty-crown-bob {
+  will-change: transform, opacity;
+  transform-origin: 0 0;
+}
+
+.hearty-crown-bob--1 {
+  animation: heartyCrownFloatLeft 2.35s ease-in-out infinite;
+}
+
+.hearty-crown-bob--2 {
+  animation: heartyCrownFloatCenter 2.85s ease-in-out 0.35s infinite;
+}
+
+.hearty-crown-bob--3 {
+  animation: heartyCrownFloatRight 2.55s ease-in-out 0.72s infinite;
+}
+
+/* Smooth Eye-Tracking Pupils */
+.hearty-pupil {
+  will-change: transform;
+  transition: transform 95ms ease-out;
+}
+
+/* Smooth Blinking Eyelid Shutters */
+.hearty-eyelid {
+  transform-origin: 50% 0%;
+  transform-box: fill-box;
+  transform: scaleY(0);
+  transition: transform 75ms ease-in-out;
+}
+
+.hearty-svg.is-blinking .hearty-eyelid--left,
+.hearty-svg.is-blinking .hearty-eyelid--right {
+  transform: scaleY(1);
+}
+
+/* In wink mood, only the open left eye blinks */
+.hearty-svg.mood-wink.is-blinking .hearty-eyelid--right {
+  transform: scaleY(0);
+}
+
+/* --------------------------------------------------------------------------
+   4. Six Emotional Mood States (SVG Layer Visibility & Expressive FX)
+   Moods: idle | wink | happy | thinking | angry | surprised
+   -------------------------------------------------------------------------- */
+.hearty-layer {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 150ms ease;
+}
+
+/* --- Default Open Eyes Visibility --- */
+.hearty-svg.mood-idle .hearty-eye-open--left,
+.hearty-svg.mood-idle .hearty-eye-open--right,
+.hearty-svg.mood-wink .hearty-eye-open--left,
+.hearty-svg.mood-thinking .hearty-eye-open--left,
+.hearty-svg.mood-thinking .hearty-eye-open--right,
+.hearty-svg.mood-angry .hearty-eye-open--left,
+.hearty-svg.mood-angry .hearty-eye-open--right,
+.hearty-svg.mood-surprised .hearty-eye-open--left,
+.hearty-svg.mood-surprised .hearty-eye-open--right {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* --- Pupil Style Switching (Large Kawaii vs Small Startled Surprised) --- */
+.hearty-pupil-normal {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hearty-pupil-surprised {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.hearty-svg.mood-surprised .hearty-pupil-normal {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.hearty-svg.mood-surprised .hearty-pupil-surprised {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* --- Thinking Upward Gaze Default --- */
+.hearty-svg.mood-thinking .hearty-pupil {
+  transform: translate3d(2.5px, -4.5px, 0) !important;
+}
+
+/* --- Mood-Specific Layers --- */
+/* 1. IDLE */
+.hearty-svg.mood-idle .hearty-brows--idle,
+.hearty-svg.mood-idle .hearty-mouth--idle {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 2. WINK */
+.hearty-svg.mood-wink .hearty-brows--wink,
+.hearty-svg.mood-wink .hearty-eye-wink--right,
+.hearty-svg.mood-wink .hearty-mouth--wink {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 3. HAPPY */
+.hearty-svg.mood-happy .hearty-brows--happy,
+.hearty-svg.mood-happy .hearty-eyes--happy,
+.hearty-svg.mood-happy .hearty-mouth--happy,
+.hearty-svg.mood-happy .hearty-fx--happy {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 4. THINKING */
+.hearty-svg.mood-thinking .hearty-brows--thinking,
+.hearty-svg.mood-thinking .hearty-squint--thinking,
+.hearty-svg.mood-thinking .hearty-mouth--thinking,
+.hearty-svg.mood-thinking .hearty-fx--thinking {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 5. ANGRY */
+.hearty-svg.mood-angry .hearty-angry-forehead,
+.hearty-svg.mood-angry .hearty-angry-eyelids,
+.hearty-svg.mood-angry .hearty-brows--angry,
+.hearty-svg.mood-angry .hearty-mouth--angry,
+.hearty-svg.mood-angry .hearty-fx--angry {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 6. SURPRISED */
+.hearty-svg.mood-surprised .hearty-brows--surprised,
+.hearty-svg.mood-surprised .hearty-mouth--surprised,
+.hearty-svg.mood-surprised .hearty-fx--surprised {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Mood Accessory Micro-Animations */
+.hearty-svg.mood-happy .hearty-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heartySparkleTwinkle 1.15s ease-in-out infinite alternate;
+}
+
+.hearty-svg.mood-happy .hearty-sparkle--2 {
+  animation-delay: 0.25s;
+}
+
+.hearty-svg.mood-happy .hearty-sparkle--3 {
+  animation-delay: 0.5s;
+}
+
+.hearty-svg.mood-thinking .hearty-question-mark {
+  transform-origin: 170px 44px;
+  animation: heartyQuestionBob 1.35s ease-in-out infinite;
+}
+
+.hearty-svg.mood-thinking .hearty-thinking-hand {
+  transform-origin: 96px 186px;
+  animation: heartyHandTap 1.8s ease-in-out infinite;
+}
+
+.hearty-svg.mood-angry .hearty-flame-aura {
+  transform-origin: 96px 72px;
+  animation: heartyFlameFlicker 0.34s ease-in-out infinite alternate;
+}
+
+.hearty-svg.mood-angry .hearty-anger-cloud {
+  transform-origin: 178px 46px;
+  animation: heartyCloudPuff 0.58s ease-in-out infinite alternate;
+}
+
+.hearty-svg.mood-surprised .hearty-exclaim-left {
+  transform-origin: 26px 46px;
+  animation: heartyExclaimPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) infinite alternate;
+}
+
+.hearty-svg.mood-surprised .hearty-exclaim-right {
+  transform-origin: 170px 46px;
+  animation: heartyExclaimPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s infinite alternate;
+}
+
+/* --------------------------------------------------------------------------
+   5. Floating Mini-Heart Burst Particles (Click / Happy Reaction)
+   -------------------------------------------------------------------------- */
+.hearty-burst-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 6;
+}
+
+.hearty-burst-heart {
+  position: absolute;
+  left: 44%;
+  top: 24%;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: heartyHeartBurst 950ms cubic-bezier(0.18, 0.89, 0.32, 1.15) forwards;
+}
+
+.hearty-burst-heart svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 2px 5px rgba(232, 93, 136, 0.55));
+}
+
+/* --------------------------------------------------------------------------
+   6. Smart Welcome Speech Bubble (window.Hearty.say)
+   -------------------------------------------------------------------------- */
+.hearty-welcome-bubble {
+  position: fixed;
+  z-index: 10000;
+  max-width: min(275px, calc(100vw - 24px));
+  padding: 11px 15px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #211533 0%, #160E24 100%);
+  border: 1.5px solid rgba(232, 93, 136, 0.72);
+  color: #FDF7FB;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.5;
+  box-shadow: 0 14px 36px rgba(6, 2, 14, 0.62), 0 0 20px rgba(232, 93, 136, 0.22);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 10px, 0) scale(0.94);
+  pointer-events: none;
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 260ms ease;
+}
+
+.hearty-welcome-bubble.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+}
+
+.hearty-welcome-bubble.is-angry {
+  border-color: #FF3B7F;
+  background: linear-gradient(145deg, #2D1028 0%, #1B091A 100%);
+  box-shadow: 0 14px 36px rgba(18, 2, 14, 0.72), 0 0 24px rgba(255, 59, 127, 0.38);
+}
+
+.hearty-welcome-bubble.is-angry::after {
+  background: #1D0A1B;
+  border-color: #FF3B7F;
+}
+
+[data-theme="light"] .hearty-welcome-bubble.is-angry {
+  background: linear-gradient(145deg, #FFF0F5 0%, #FFE1EC 100%);
+  color: #5A0B2D;
+  border-color: #E11D48;
+  box-shadow: 0 12px 30px rgba(225, 29, 72, 0.22);
+}
+
+[data-theme="light"] .hearty-welcome-bubble.is-angry::after {
+  background: #FFE4EE;
+  border-color: #E11D48;
+}
+
+.hearty-welcome-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 26px;
+  width: 12px;
+  height: 12px;
+  background: #181028;
+  border-right: 1.5px solid rgba(232, 93, 136, 0.72);
+  border-bottom: 1.5px solid rgba(232, 93, 136, 0.72);
+  transform: rotate(45deg);
+}
+
+.hearty-welcome-bubble.is-tail-right::after {
+  left: auto;
+  right: 26px;
+}
+
+.hearty-welcome-bubble.is-below::after {
+  bottom: auto;
+  top: -7px;
+  background: #211533;
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 1.5px solid rgba(232, 93, 136, 0.72);
+  border-top: 1.5px solid rgba(232, 93, 136, 0.72);
+}
+
+/* --------------------------------------------------------------------------
+   7. Smart-Positioned Chat Popover (#120C1C, #211533, #E85D88)
+   -------------------------------------------------------------------------- */
+.hearty-popover {
+  position: fixed;
+  z-index: 10000;
+  width: min(370px, calc(100vw - 24px));
+  max-height: min(530px, calc(100dvh - 110px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  background: #120C1C;
+  border: 1.5px solid rgba(232, 93, 136, 0.58);
+  box-shadow: 0 24px 64px rgba(4, 1, 12, 0.78), 0 0 32px rgba(232, 93, 136, 0.2);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(0.93) translate3d(0, 10px, 0);
+  transition: opacity 210ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 210ms cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 210ms ease;
+}
+
+.hearty-popover.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1) translate3d(0, 0, 0);
+}
+
+.hearty-popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 15px;
+  background: linear-gradient(135deg, #211533 0%, #3E1848 56%, #B81D58 100%);
+  border-bottom: 1px solid rgba(232, 93, 136, 0.38);
+  color: #FFFFFF;
+}
+
+.hearty-popover-id {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.hearty-popover-avatar {
+  width: 48px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(18, 12, 28, 0.56);
+  border: 1px solid rgba(255, 148, 184, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(232, 93, 136, 0.32);
+}
+
+.hearty-popover-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.hearty-popover-id strong {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.hearty-ai-tag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(232, 93, 136, 0.32);
+  border: 1px solid rgba(255, 148, 184, 0.5);
+  color: #FFE4EF;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.hearty-popover-sub {
+  display: block;
+  font-size: 0.73rem;
+  color: rgba(255, 232, 242, 0.88);
+  margin-top: 2px;
+}
+
+.hearty-popover-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(18, 12, 28, 0.36);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.hearty-popover-close:hover {
+  background: rgba(232, 93, 136, 0.5);
+  transform: scale(1.04);
+}
+
+.hearty-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #120C1C;
+  overscroll-behavior: contain;
+}
+
+.hearty-msg {
+  max-width: 90%;
+  padding: 10px 13px;
+  border-radius: 16px;
+  font-size: 0.85rem;
+  line-height: 1.58;
+  color: #F7EDF8;
+  animation: heartyMsgIn 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hearty-msg-text {
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.hearty-msg-link {
+  color: #FF94B8;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+[data-theme="light"] .hearty-msg--bot .hearty-msg-link {
+  color: #C82860;
+}
+
+.hearty-msg--user .hearty-msg-link {
+  color: #FFFFFF;
+}
+
+.hearty-msg--bot {
+  align-self: flex-start;
+  background: #211533;
+  border: 1px solid rgba(232, 93, 136, 0.28);
+  border-start-start-radius: 5px;
+}
+
+.hearty-msg--bot.hearty-msg--angry {
+  border-color: rgba(255, 59, 127, 0.72);
+  background: linear-gradient(145deg, #2D1028 0%, #1C0A1C 100%);
+  box-shadow: 0 4px 16px rgba(255, 59, 127, 0.2);
+}
+
+[data-theme="light"] .hearty-msg--bot.hearty-msg--angry {
+  background: linear-gradient(145deg, #FFF0F5 0%, #FFE2EC 100%);
+  color: #5A0B2D;
+  border-color: rgba(225, 29, 72, 0.58);
+}
+
+.hearty-msg--user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #E85D88 0%, #C82860 100%);
+  color: #FFFFFF;
+  border-start-end-radius: 5px;
+  box-shadow: 0 4px 14px rgba(232, 93, 136, 0.28);
+}
+
+/* Typing Dots Indicator */
+.hearty-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 11px 16px;
+}
+
+.hearty-typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FF94B8;
+  animation: heartyTypingDot 1s infinite ease-in-out;
+}
+
+.hearty-typing span:nth-child(2) { animation-delay: 0.15s; }
+.hearty-typing span:nth-child(3) { animation-delay: 0.3s; }
+
+/* Live Firebase Mini Template Cards Inside Chat */
+.hearty-cards-stack {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.hearty-mini-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 13px;
+  background: rgba(18, 12, 28, 0.65);
+  border: 1px solid rgba(232, 93, 136, 0.3);
+}
+
+.hearty-mini-thumb {
+  width: 54px;
+  height: 44px;
+  border-radius: 9px;
+  object-fit: cover;
+  background: #160D24;
+  flex-shrink: 0;
+}
+
+.hearty-mini-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.hearty-mini-info strong {
+  display: block;
+  font-size: 0.8rem;
+  color: #FDF7FB;
+  margin-bottom: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hearty-mini-btns,
+.hearty-msg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hearty-msg-actions {
+  margin-top: 8px;
+}
+
+.hearty-inline-cta {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(232, 93, 136, 0.16);
+  border: 1px solid rgba(232, 93, 136, 0.56);
+  color: #FFB2CE;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.hearty-inline-cta:hover {
+  background: rgba(232, 93, 136, 0.3);
+  transform: translateY(-1px);
+}
+
+.hearty-inline-cta.is-primary {
+  background: linear-gradient(135deg, #E85D88 0%, #C82860 100%);
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
+.hearty-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 10px 12px 8px;
+  background: #190F29;
+  border-top: 1px solid rgba(232, 93, 136, 0.28);
+}
+
+.hearty-quick-chips.is-hidden {
+  display: none;
+}
+
+.hearty-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #211533;
+  border: 1.5px solid #E85D88;
+  color: #FFB3CC;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(232, 93, 136, 0.14);
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease, color 150ms ease;
+}
+
+.hearty-chip:hover {
+  background: #E85D88;
+  border-color: #FF94B8;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.hearty-chip:active {
+  transform: scale(0.96);
+}
+
+.hearty-input-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #211533;
+  border-top: 1px solid rgba(232, 93, 136, 0.2);
+}
+
+.hearty-input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #120C1C;
+  border: 1px solid rgba(232, 93, 136, 0.38);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.85rem;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.hearty-input::placeholder {
+  color: rgba(236, 212, 232, 0.56);
+}
+
+.hearty-input:focus {
+  outline: none;
+  border-color: #E85D88;
+  box-shadow: 0 0 0 3px rgba(232, 93, 136, 0.2);
+}
+
+.hearty-send-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 0;
+  background: linear-gradient(135deg, #E85D88 0%, #C82860 100%);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(232, 93, 136, 0.42);
+  transition: transform 150ms ease, filter 150ms ease;
+}
+
+.hearty-send-btn:hover {
+  transform: scale(1.06);
+  filter: brightness(1.08);
+}
+
+.hearty-send-btn:active {
+  transform: scale(0.95);
+}
+
+/* Light Theme Contrast Polish (maintains #E85D88 brand accent) */
+[data-theme="light"] .hearty-welcome-bubble {
+  background: linear-gradient(145deg, #FFFFFF 0%, #FFF4F8 100%);
+  color: #1F122E;
+  border-color: rgba(232, 93, 136, 0.65);
+  box-shadow: 0 12px 30px rgba(45, 18, 56, 0.16);
+}
+
+[data-theme="light"] .hearty-welcome-bubble::after {
+  background: #FFF6FA;
+}
+
+[data-theme="light"] .hearty-status-dot {
+  border-color: #FFFFFF;
+}
+
+[data-theme="light"] .hearty-popover {
+  background: #FFFFFF;
+  border-color: rgba(217, 70, 122, 0.36);
+  box-shadow: 0 22px 54px rgba(45, 20, 62, 0.18), 0 0 24px rgba(232, 93, 136, 0.14);
+}
+
+[data-theme="light"] .hearty-popover-header {
+  background: linear-gradient(135deg, #E85D88 0%, #C82860 100%);
+  border-bottom-color: rgba(255, 255, 255, 0.25);
+}
+
+[data-theme="light"] .hearty-messages {
+  background: #FAF7FC;
+}
+
+[data-theme="light"] .hearty-msg--bot {
+  background: #FFFFFF;
+  color: #1F122E;
+  border-color: rgba(217, 70, 122, 0.2);
+  box-shadow: 0 4px 12px rgba(45, 20, 62, 0.05);
+}
+
+[data-theme="light"] .hearty-mini-card {
+  background: #FFF9FC;
+  border-color: rgba(217, 70, 122, 0.22);
+}
+
+[data-theme="light"] .hearty-mini-info strong {
+  color: #1F122E;
+}
+
+[data-theme="light"] .hearty-inline-cta {
+  background: rgba(217, 70, 122, 0.1);
+  border-color: rgba(217, 70, 122, 0.36);
+  color: #B93B6B;
+}
+
+[data-theme="light"] .hearty-inline-cta.is-primary {
+  color: #FFFFFF;
+}
+
+[data-theme="light"] .hearty-quick-chips,
+[data-theme="light"] .hearty-input-form {
+  background: #FFFFFF;
+  border-top-color: rgba(31, 18, 46, 0.08);
+}
+
+[data-theme="light"] .hearty-chip {
+  background: #211533;
+  border-color: #E85D88;
+  color: #FFB3CC;
+}
+
+[data-theme="light"] .hearty-chip:hover {
+  background: #E85D88;
+  border-color: #C82860;
+  color: #FFFFFF;
+}
+
+[data-theme="light"] .hearty-input {
+  background: #FAF7FC;
+  border-color: rgba(31, 18, 46, 0.14);
+  color: #1F122E;
+}
+
+[data-theme="light"] .hearty-input::placeholder {
+  color: #7C6B91;
+}
+
+/* --------------------------------------------------------------------------
+   7B. Top Native Push Notification-Style Glassmorphism Banner (OneSignal)
+   -------------------------------------------------------------------------- */
+.hearty-push-prompt {
+  position: fixed;
+  z-index: 10050;
+  top: 14px;
+  left: 50%;
+  width: min(428px, calc(100vw - 20px));
+  padding: 12px 15px 13px;
+  border-radius: 20px;
+  background: linear-gradient(155deg, rgba(33, 21, 51, 0.94) 0%, rgba(18, 12, 28, 0.96) 100%);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1.5px solid rgba(232, 93, 136, 0.62);
+  box-shadow: 0 18px 46px rgba(5, 2, 14, 0.56), 0 0 26px rgba(232, 93, 136, 0.24);
+  color: #FDF7FB;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(-50%, -135%, 0) scale(0.96);
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 420ms cubic-bezier(0.22, 1.12, 0.36, 1),
+              visibility 320ms ease;
+}
+
+@media (min-width: 768px) {
+  .hearty-push-prompt {
+    top: 20px;
+  }
+}
+
+.hearty-push-prompt.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+
+.hearty-push-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(255, 179, 204, 0.14);
+}
+
+.hearty-push-app {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #FFB3CC;
+  letter-spacing: 0.2px;
+}
+
+.hearty-push-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #E85D88;
+  box-shadow: 0 0 8px rgba(232, 93, 136, 0.9);
+}
+
+.hearty-push-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hearty-push-time {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgba(253, 247, 251, 0.58);
+}
+
+.hearty-push-close {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(253, 247, 251, 0.78);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.hearty-push-close:hover {
+  background: rgba(232, 93, 136, 0.32);
+  color: #FFFFFF;
+}
+
+.hearty-push-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 11px;
+}
+
+.hearty-push-avatar {
+  width: 52px;
+  height: 48px;
+  border-radius: 14px;
+  background: radial-gradient(circle at 40% 35%, rgba(232, 93, 136, 0.3), rgba(18, 12, 28, 0.7));
+  border: 1px solid rgba(255, 179, 204, 0.42);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.hearty-push-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.hearty-push-text {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #FDF7FB;
+}
+
+.hearty-push-guide {
+  display: none;
+  margin-bottom: 10px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(232, 93, 136, 0.16);
+  border: 1px solid rgba(255, 179, 204, 0.45);
+  color: #FFE4EF;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.hearty-push-guide.is-visible {
+  display: block;
+  animation: heartyMsgIn 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hearty-push-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hearty-push-btn {
+  flex: 1;
+  height: 38px;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 0.81rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 150ms ease, filter 150ms ease, background-color 150ms ease;
+}
+
+.hearty-push-btn--primary {
+  border: 0;
+  background: linear-gradient(135deg, #E85D88 0%, #C82860 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(232, 93, 136, 0.38);
+}
+
+.hearty-push-btn--primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.hearty-push-btn--later {
+  flex: 0 0 auto;
+  padding-inline: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 179, 204, 0.25);
+  color: #E2D1EA;
+}
+
+.hearty-push-btn--later:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------
+   7C. Menu & Mobile Drawer Push Toggle Controls (Enable / Unsubscribe)
+   -------------------------------------------------------------------------- */
+.drawer-push-group {
+  margin-bottom: 12px;
+}
+
+.drawer-push-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: rgba(232, 93, 136, 0.1);
+  border: 1px solid rgba(232, 93, 136, 0.34);
+  color: var(--text-primary);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.drawer-push-toggle:hover {
+  background: rgba(232, 93, 136, 0.18);
+  border-color: #E85D88;
+}
+
+.drawer-push-toggle.is-subscribed {
+  background: rgba(52, 211, 153, 0.1);
+  border-color: rgba(52, 211, 153, 0.42);
+}
+
+.drawer-push-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(232, 93, 136, 0.16);
+  color: var(--color-primary-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.drawer-push-toggle.is-subscribed .drawer-push-icon {
+  background: rgba(52, 211, 153, 0.18);
+  color: #34D399;
+}
+
+.drawer-push-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.drawer-push-copy strong {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.drawer-push-copy small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  margin-top: 1px;
+}
+
+.push-status-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #E85D88 0%, #C82860 100%);
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.push-menu-toggle.is-subscribed .push-status-pill {
+  background: rgba(244, 63, 94, 0.16);
+  border: 1px solid rgba(244, 63, 94, 0.45);
+  color: #FB7185;
+}
+
+[data-theme="light"] .push-menu-toggle.is-subscribed .push-status-pill {
+  background: rgba(225, 29, 72, 0.1);
+  color: #BE123C;
+}
+
+.push-menu-toggle.is-blocked .push-status-pill {
+  background: rgba(148, 163, 184, 0.2);
+  color: var(--text-muted);
+}
+
+#desktop-more-menu .push-menu-toggle {
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 4px;
+  padding-top: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   8. 60fps GPU-Only Keyframes (transform & opacity only)
+   -------------------------------------------------------------------------- */
+@keyframes heartyIdleBreathing {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.03, 0.985);
+  }
+}
+
+@keyframes heartyAuraBreathe {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.88;
+  }
+}
+
+@keyframes heartySquashBounce {
+  0%   { transform: translate3d(0, 0, 0) scale(1, 1); }
+  18%  { transform: translate3d(0, 4px, 0) scale(1.18, 0.82); }
+  46%  { transform: translate3d(0, -16px, 0) scale(0.88, 1.15); }
+  72%  { transform: translate3d(0, 2px, 0) scale(1.08, 0.93); }
+  88%  { transform: translate3d(0, -4px, 0) scale(0.98, 1.03); }
+  100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+}
+
+@keyframes heartyAngryShake {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  15%      { transform: translate3d(-6px, -1px, 0) rotate(-4.5deg); }
+  30%      { transform: translate3d(6px, 1px, 0) rotate(4.5deg); }
+  45%      { transform: translate3d(-5px, -1px, 0) rotate(-3.5deg); }
+  60%      { transform: translate3d(5px, 1px, 0) rotate(3.5deg); }
+  75%      { transform: translate3d(-3px, 0, 0) rotate(-2deg); }
+  90%      { transform: translate3d(2px, 0, 0) rotate(1.5deg); }
+}
+
+@keyframes heartyRibbonFlutter {
+  0%   { transform: rotate(-2.5deg); }
+  100% { transform: rotate(4.5deg); }
+}
+
+@keyframes heartyRibbonTailTop {
+  0%   { transform: rotate(-3deg) scaleX(0.98); }
+  100% { transform: rotate(5deg) scaleX(1.02); }
+}
+
+@keyframes heartyRibbonTailBottom {
+  0%   { transform: rotate(4deg) scaleX(0.98); }
+  100% { transform: rotate(-4deg) scaleX(1.02); }
+}
+
+@keyframes heartyCrownFloatLeft {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(-1.5px, -6px, 0) scale(1.08); }
+}
+
+@keyframes heartyCrownFloatCenter {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(0, -8px, 0) scale(1.1); }
+}
+
+@keyframes heartyCrownFloatRight {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(1.5px, -5.5px, 0) scale(1.07); }
+}
+
+@keyframes heartySparkleTwinkle {
+  0%   { transform: scale(0.72) rotate(0deg); opacity: 0.45; }
+  100% { transform: scale(1.18) rotate(18deg); opacity: 1; }
+}
+
+@keyframes heartyQuestionBob {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+  50%      { transform: translate3d(0, -6px, 0) rotate(5deg); }
+}
+
+@keyframes heartyHandTap {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50%      { transform: translate3d(0, -2.5px, 0) rotate(-3deg); }
+}
+
+@keyframes heartyFlameFlicker {
+  0%   { transform: scaleY(0.94) scaleX(1.02) translate3d(0, 2px, 0); opacity: 0.88; }
+  100% { transform: scaleY(1.07) scaleX(0.97) translate3d(0, -3px, 0); opacity: 1; }
+}
+
+@keyframes heartyCloudPuff {
+  0%   { transform: scale(0.92) translate3d(0, 2px, 0); opacity: 0.86; }
+  100% { transform: scale(1.08) translate3d(2px, -3px, 0); opacity: 1; }
+}
+
+@keyframes heartyExclaimPop {
+  0%   { transform: scale(0.9) translate3d(0, 2px, 0); }
+  100% { transform: scale(1.12) translate3d(0, -5px, 0); }
+}
+
+@keyframes heartyHeartBurst {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.35) rotate(0deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--hx, 0px), var(--hy, -62px), 0) scale(1.08) rotate(var(--hr, 12deg));
+    opacity: 0;
+  }
+}
+
+@keyframes heartyMsgIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heartyTypingDot {
+  0%, 80%, 100% { transform: translate3d(0, 0, 0); opacity: 0.4; }
+  40%           { transform: translate3d(0, -5px, 0); opacity: 1; }
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .hearty-visual-wrap,
+  .hearty-aura,
+  .hearty-ribbon,
+  .hearty-ribbon-tail--top,
+  .hearty-ribbon-tail--bottom,
+  .hearty-crown-bob,
+  .hearty-sparkle,
+  .hearty-question-mark,
+  .hearty-thinking-hand,
+  .hearty-flame-aura,
+  .hearty-anger-cloud,
+  .hearty-exclaim-left,
+  .hearty-exclaim-right {
+    animation: none !important;
+  }
+}

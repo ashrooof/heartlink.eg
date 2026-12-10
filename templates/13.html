@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Christmas 2026 - Memory</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --dark-black: #000000;
+            --mid-gray: #1a1a1a;
+            --deep-red: #330000;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --neon-red: #ff0000;
+        }
+
+        body {
+            background: linear-gradient(180deg, var(--dark-black) 0%, var(--mid-gray) 70%, var(--deep-red) 100%);
+            margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center;
+            font-family: 'Cairo', sans-serif; overflow: hidden; perspective: 2000px;
+            touch-action: manipulation;
+        }
+
+        .aurora {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% -20%, rgba(255, 0, 0, 0.15) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        #heart-canvas { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 2; }
+
+        .lights { 
+            position: absolute; top: 0; width: 100%; display: flex; 
+            justify-content: space-around; z-index: 10; padding: 10px 0;
+        }
+        .light { 
+            width: 12px; height: 12px; border-radius: 50%; 
+            animation: blink 0.8s infinite alternate ease-in-out;
+        }
+        @keyframes blink { 
+            0% { opacity: 0.3; transform: scale(0.8); box-shadow: 0 0 10px currentColor; } 
+            100% { opacity: 1; transform: scale(1.3); box-shadow: 0 0 20px currentColor; } 
+        }
+
+        .container { 
+            position: relative; width: 92%; max-width: 420px; height: 620px;
+            z-index: 5; transform-style: preserve-3d; transition: transform 0.5s ease-out;
+        }
+
+        .card {
+            position: absolute; width: 100%; height: 100%; 
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 50px; padding: 30px 20px; text-align: center;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.8);
+            display: flex; flex-direction: column; align-items: center;
+            opacity: 0; pointer-events: none;
+            transform: translateZ(-800px) rotateX(10deg);
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-sizing: border-box;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            visibility: hidden;
+            color: white;
+        }
+
+        .card::after {
+            content: ''; position: absolute; inset: -1px; border-radius: 50px;
+            padding: 1px; background: linear-gradient(45deg, #ff0000, transparent, #ff0000);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .active-card { opacity: 1 !important; pointer-events: auto !important; transform: translateZ(0) rotateX(0deg) !important; visibility: visible;}
+        .exit-card { opacity: 0 !important; transform: translateZ(500px) translateY(-50px) !important; }
+
+        #myVideo {
+            width: 100%; height: 180px; border-radius: 15px; 
+            background: #000; object-fit: cover; margin-bottom: 10px; 
+            border: 2px solid #ff0000;
+            box-shadow: 0 0 15px #ff0000;
+        }
+
+        .pro-emoji { 
+            font-size: 3rem; color: #ff0000; 
+            filter: drop-shadow(0 0 15px #ff0000); 
+            margin-bottom: 5px; animation: floatEmoji 4s infinite ease-in-out; 
+        }
+        @keyframes floatEmoji { 
+            0%, 100% { transform: translateY(0); } 
+            50% { transform: translateY(-10px); } 
+        }
+
+        .main-brand { font-family: 'Amiri', serif; font-size: 2.2rem; background: linear-gradient(to right, #fff, #ff0000); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 10px 0; }
+        
+        .heart-to-heart {
+            color: #ffffff; font-size: 1.3rem; margin: 10px 0;
+            text-shadow: 0 0 10px #ff0000;
+            font-weight: bold;
+            font-family: 'Amiri', serif;
+            line-height: 1.4;
+        }
+
+        input { 
+            width: 100%; height: 55px; border-radius: 25px; border: none; 
+            margin: 15px 0; text-align: center; font-size: 1.1rem; 
+            background: rgba(255,255,255,0.08); color: #fff; 
+            font-family: 'Cairo'; transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .unlock-btn { 
+            width: 100%; min-height: 55px; border-radius: 25px; border: none; 
+            background: linear-gradient(45deg, #000, #4a0000); color: white; 
+            font-weight: bold; font-size: 1.2rem; cursor: pointer; transition: 0.4s; 
+            border: 1px solid #ff0000; margin-top: 10px;
+        }
+        .unlock-btn:hover { background: #ff0000; transform: scale(1.02); }
+
+        .message-box {
+            font-size: 1.1rem; line-height: 1.6; color: #eee; 
+            overflow-y: auto; max-height: 180px; padding: 15px; 
+            background: rgba(0,0,0,0.4); border-radius: 25px; 
+            text-align: center; border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .photo-gallery {
+            width: 100%; overflow-y: auto; padding-right: 5px;
+            display: flex; flex-direction: column; gap: 20px;
+        }
+        .photo-item {
+            background: rgba(255,255,255,0.03); border-radius: 20px;
+            padding: 15px; border: 1px solid rgba(255,0,0,0.2);
+            animation: slideIn 0.5s ease-out forwards;
+        }
+        @keyframes slideIn { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+        
+        .photo-item img {
+            width: 100%; border-radius: 15px; height: auto;
+            max-height: 300px; object-fit: contain; border: 1px solid #444;
+            background: #000;
+        }
+        .photo-caption {
+            margin-top: 12px; font-size: 1.1rem; color: #fff;
+            font-family: 'Amiri', serif; line-height: 1.5;
+            text-shadow: 0 0 5px rgba(255,0,0,0.6);
+        }
+
+        .photo-gallery::-webkit-scrollbar { width: 4px; }
+        .photo-gallery::-webkit-scrollbar-thumb { background: #ff0000; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="aurora"></div>
+    <audio id="xmasSound" src="https://res.cloudinary.com/vtc84ghj/video/upload/v1795372201/heartlink_templates/ahkciniwq7zn0pkwkduy.mp3" preload="auto"></audio>
+    <canvas id="heart-canvas"></canvas>
+    <div class="lights" id="top-lights"></div>
+
+    <div class="container" id="mainContainer">
+        <div id="step1" class="card active-card">
+            <div style="background:#000; border: 1px solid #ff0000; padding: 5px 25px; border-radius:20px; font-weight:bold; margin-bottom:10px;">2026</div>
+            <span class="pro-emoji">❤️‍🩹</span>
+            <h1 class="main-brand">زكرى تفتكرني بيها ❤️‍🩹</h1>
+            <p style="color: rgba(255,255,255,0.6);">عالمك السحري بانتظارك.. ✨</p>
+            <input type="text" id="passCode" placeholder="اغلا شخص كان بيني وبينك" onkeypress="handleEnter(event)">
+            <button class="unlock-btn" id="loginBtn" onclick="checkPassword()">دوسي بس ركزي 🌹</button>
+        </div>
+
+        <div id="step2" class="card">
+            <video id="myVideo" loop playsinline>
+                <source src="https://res.cloudinary.com/vtc84ghj/video/upload/f_auto,q_auto/v1795372445/heartlink_templates/uk7dbdrh3nizdmhwpdi5.mp4" type="video/mp4">
+            </video>
+            <h3 class="heart-to-heart">ولما يجي اليوم الي اشوفك في متبخليش ب حضن ❤️</h3>
+            <div class="message-box">
+                <p>انا حولت اكتب كلام كتير عشانك بس مقلتش حاجه توضح الي فيه اكتر من وحشتني</p>
+            </div>
+            <button class="unlock-btn" onclick="goToStep3()">البوم ذكرياتنا 📸</button>
+        </div>
+
+        <div id="step3" class="card">
+            <h2 class="main-brand" style="font-size: 1.8rem;">لحظاتنا الجميلة ✨</h2>
+            <div class="photo-gallery">
+                <div class="photo-item">
+                    <img src="https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372445/heartlink_templates/trln5sjwfkyz6qafgjxz.jpg" alt="Memory 1">
+                    <div class="photo-caption">وادي ي ستي متزعليش نفسك وقعت ❤️‍🩹</div>
+                </div>
+                <div class="photo-item">
+                    <img src="https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372446/heartlink_templates/ahefkeklr3xt8esbkwhf.jpg" alt="Memory 2">
+                    <div class="photo-caption">فكرا الصورا دي ✨</div>
+                </div>
+                <div class="photo-item">
+                    <img src="https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372446/heartlink_templates/oxq7gtlq4ykricrtcx9k.jpg" alt="Memory 3">
+                    <div class="photo-caption">اه ملحقتش اشوفك كدا بس اتمنا تبقي ع وعدك وتلبيسي هتبقي احلا ❤️</div>
+                </div>
+                <div class="photo-item">
+                    <img src="https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372446/heartlink_templates/qv8fdzy1b6djtqb5iff5.jpg" alt="Memory 4">
+                    <div class="photo-caption">مصطفيييي 😂🌹</div>
+                </div>
+                <div class="photo-item">
+                    <img src="https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372447/heartlink_templates/av39urdvb30ix6eicotz.jpg" alt="Memory 5">
+                    <div class="photo-caption">اسمك زي م هوا ع فوني متقلقيش ❤️‍🩹</div>
+                </div>
+            </div>
+            <button class="unlock-btn" onclick="location.reload()" style="margin-top: 15px; min-height: 45px; font-size: 0.9rem;">إعادة من البداية 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const pass = document.getElementById('passCode').value;
+            if(pass === "ملاك") {
+                document.getElementById('step1').classList.add('exit-card');
+                document.getElementById('xmasSound').play().catch(()=>{});
+                setTimeout(() => {
+                    document.getElementById('step1').classList.remove('active-card');
+                    document.getElementById('step2').classList.add('active-card');
+                    document.getElementById('myVideo').play();
+                    startCelebration();
+                }, 1000);
+            } else {
+                const btn = document.getElementById('loginBtn');
+                btn.classList.add('shake');
+                setTimeout(() => btn.classList.remove('shake'), 400);
+            }
+        }
+
+        function goToStep3() {
+            document.getElementById('step2').classList.add('exit-card');
+            setTimeout(() => {
+                document.getElementById('step2').classList.remove('active-card');
+                document.getElementById('step3').classList.add('active-card');
+                document.getElementById('myVideo').pause();
+            }, 1000);
+        }
+
+        function handleEnter(e) { if(e.key === "Enter") checkPassword(); }
+
+        const lightsContainer = document.getElementById('top-lights');
+        const lightColors = ['#ff0000', '#333333'];
+        for(let i=0; i<20; i++) {
+            const light = document.createElement('div');
+            light.className = 'light';
+            light.style.backgroundColor = lightColors[i % 2];
+            light.style.color = lightColors[i % 2];
+            light.style.animationDelay = (i * 0.1) + 's';
+            lightsContainer.appendChild(light);
+        }
+
+        const canvas = document.getElementById('heart-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, hearts = [];
+        function initHearts() {
+            width = window.innerWidth; height = window.innerHeight;
+            canvas.width = width; canvas.height = height;
+            hearts = [];
+            for(let i=0; i<60; i++) {
+                hearts.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: Math.random() * 12 + 8,
+                    speed: Math.random() * 1 + 0.5,
+                    opacity: Math.random() * 0.4 + 0.2
+                });
+            }
+        }
+        function drawHearts() {
+            ctx.clearRect(0, 0, width, height);
+            hearts.forEach(h => {
+                ctx.fillStyle = `rgba(255, 0, 0, ${h.opacity})`;
+                ctx.font = `${h.size}px Arial`;
+                ctx.fillText('♥', h.x, h.y);
+                h.y += h.speed;
+                if(h.y > height) h.y = -20;
+            });
+            requestAnimationFrame(drawHearts);
+        }
+        function startCelebration() {
+            const emojis = ['❤️','✨','🌹'];
+            for(let i=0; i<60; i++) {
+                setTimeout(() => {
+                    const h = document.createElement('div');
+                    h.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+                    h.style.left = Math.random() * 100 + '%';
+                    h.style.position = 'fixed'; h.style.top = '-50px';
+                    h.style.zIndex = '9999'; h.style.fontSize = '25px';
+                    h.style.animation = `fall 3s linear forwards`;
+                    document.body.appendChild(h);
+                }, i * 100);
+            }
+        }
+
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fall { to { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+            .shake { animation: shake 0.4s ease-in-out; border-color: red !important; }
+            @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+        `;
+        document.head.appendChild(style);
+        window.addEventListener('resize', initHearts);
+        initHearts();
+        drawHearts();
+    </script>
+<script>
+  window.HEARTLINK_GIFT_ID = "gift-page-2";
+</script>
+
+<script defer src="/scripts/image-compat.js"></script>
+<script defer src="/scripts/template-bridge.js"></script>
+</body>
+</html>

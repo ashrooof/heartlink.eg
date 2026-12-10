@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Book of Memories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07050a;
+      --ink: #351820;
+      --wine: #5f1326;
+      --rose: #f3aabd;
+      --gold: #e8c37b;
+      --line: rgba(255, 255, 255, 0.16);
+      --flip-angle: 0deg;
+      --ease: cubic-bezier(0.2, 0.78, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      min-height: 100%;
+      margin: 0;
+      background: var(--bg);
+      color: #fff8f1;
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 18% 16%, rgba(243, 170, 189, 0.14), transparent 32%),
+        radial-gradient(circle at 84% 12%, rgba(117, 32, 68, 0.26), transparent 34%),
+        linear-gradient(135deg, #07050a 0%, #160913 48%, #07050a 100%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+
+    .app {
+      position: relative;
+      min-height: 100dvh;
+      overflow: hidden;
+    }
+
+    .stage {
+      min-height: 100dvh;
+      width: 100%;
+      padding: clamp(12px, 3vw, 28px);
+    }
+
+    /* --- الغلاف --- */
+    .intro-stage {
+      display: grid;
+      place-items: center;
+      transition: opacity 420ms ease, transform 420ms var(--ease);
+      cursor: pointer;
+    }
+
+    .intro-stage.is-hidden {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.03);
+    }
+
+    .cover-scene {
+      width: min(400px, 88vw);
+      perspective: 1500px;
+    }
+
+    .closed-book {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 0.72 / 1;
+      transform-style: preserve-3d;
+      filter: drop-shadow(0 28px 50px rgba(0, 0, 0, 0.55));
+    }
+
+    .closed-book::before {
+      content: "";
+      position: absolute;
+      inset: 16px -16px 14px 28px;
+      z-index: -1;
+      border-radius: 10px 26px 26px 10px;
+      background: linear-gradient(90deg, #b38342, #fff0cf);
+      transform: translateZ(-32px);
+      opacity: 0.78;
+    }
+
+    .lux-cover {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: clamp(26px, 6vw, 40px) clamp(20px, 5vw, 32px);
+      border: 1px solid rgba(232, 195, 123, 0.4);
+      border-radius: 18px 30px 30px 18px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 35% 20%, rgba(255, 255, 255, 0.1), transparent 28%),
+        linear-gradient(145deg, #8b2038 0%, #4b0d1b 46%, #17070d 100%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 20px 0 36px rgba(0, 0, 0, 0.28);
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    .lux-cover::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(232, 195, 123, 0.45);
+      border-radius: 12px 24px 24px 12px;
+      pointer-events: none;
+    }
+
+    .cover-kicker {
+      color: rgba(255, 236, 202, 0.85);
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .cover-title {
+      margin: auto 0 0;
+      color: #fff8ed;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2.6rem, 11vw, 4.1rem);
+      line-height: 0.95;
+    }
+
+    .cover-names {
+      width: 100%;
+      margin: 0;
+      padding: 14px 10px;
+      border-block: 1px solid rgba(232, 195, 123, 0.34);
+      color: var(--gold);
+      direction: ltr;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.3rem, 5.5vw, 1.9rem);
+    }
+
+    .cover-date {
+      margin: 0;
+      color: rgba(255, 249, 236, 0.84);
+      direction: ltr;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .primary-btn, .icon-btn, .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      cursor: pointer;
+      transition: transform 160ms ease, filter 160ms ease;
+    }
+
+    .primary-btn {
+      min-height: 46px;
+      width: min(100%, 240px);
+      padding: 12px 22px;
+      border-radius: 999px;
+      color: #29100e;
+      font-weight: 900;
+      background: linear-gradient(135deg, #ffe9ac, #f1a8ba 52%, #fff2d8);
+      box-shadow: 0 12px 28px rgba(243, 170, 189, 0.25);
+    }
+
+    .primary-btn:hover, .icon-btn:hover, .ghost-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+
+    .intro-stage.is-opening .lux-cover {
+      animation: coverOpen 650ms var(--ease) forwards;
+    }
+
+    @keyframes coverOpen {
+      to { transform: rotateY(-120deg) translateX(-14px); }
+    }
+
+    .ending-phrase {
+      position: absolute;
+      bottom: clamp(18px, 5vw, 42px);
+      left: 50%;
+      width: min(92vw, 600px);
+      margin: 0;
+      opacity: 0;
+      color: rgba(255, 245, 224, 0.92);
+      direction: ltr;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.25rem, 4vw, 2.2rem);
+      text-align: center;
+      transform: translateX(-50%) translateY(14px);
+      pointer-events: none;
+    }
+
+    .intro-stage.final-cover .ending-phrase {
+      animation: endingIn 800ms ease forwards 250ms;
+    }
+
+    @keyframes endingIn {
+      to { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+
+    /* --- الكتاب --- */
+    .book-stage {
+      display: none;
+      place-items: center;
+      opacity: 0;
+    }
+
+    .book-stage.is-active {
+      display: grid;
+      animation: fadeIn 450ms ease forwards;
+    }
+
+    .book-stage.is-closing {
+      animation: fadeOut 450ms ease forwards;
+    }
+
+    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes fadeOut { to { opacity: 0; transform: scale(0.95); } }
+
+    .reading-wrap {
+      width: min(680px, 100%);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* مشغل الموسيقى */
+    .music-player {
+      width: min(520px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .music-main { display: grid; gap: 3px; min-width: 0; }
+    .track-name {
+      color: rgba(255, 248, 241, 0.94);
+      direction: ltr;
+      font-size: 0.8rem;
+      font-weight: 900;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .time-row {
+      display: grid;
+      grid-template-columns: 36px 1fr 36px;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255, 248, 241, 0.72);
+      direction: ltr;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .music-player input[type="range"] {
+      width: 100%;
+      height: 4px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .music-toggle {
+      width: 42px;
+      height: 42px;
+      border: 0;
+      border-radius: 50%;
+      color: #2a1010;
+      background: linear-gradient(135deg, #ffe6a6, #f1a7b9);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+    }
+
+    .music-toggle .pause-icon,
+    .music-toggle.is-playing .play-icon { display: none; }
+    .music-toggle.is-playing .pause-icon { display: inline; }
+
+    .volume-wrap {
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: rgba(255, 248, 241, 0.85);
+    }
+    .volume-wrap input { width: 48px; }
+
+    /* مساحة الصفحة */
+    .book-scene {
+      position: relative;
+      width: 100%;
+      perspective: 2000px;
+    }
+
+    .book-spread {
+      position: relative;
+      width: 100%;
+      height: clamp(500px, 68dvh, 660px);
+      overflow: hidden;
+      border: 1px solid rgba(232, 195, 123, 0.36);
+      border-radius: 22px;
+      background: linear-gradient(135deg, #fffaf0, #ffefcf 56%, #ebd09e);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      transform-style: preserve-3d;
+    }
+
+    .page {
+      position: relative;
+      height: 100%;
+      padding: clamp(18px, 3vw, 30px);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(121, 71, 42, 0.14);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .page-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+      gap: 12px;
+      animation: pageIn 380ms var(--ease) both;
+    }
+
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-label {
+      display: flex;
+      justify-content: space-between;
+      color: rgba(93, 45, 42, 0.62);
+      direction: ltr;
+      font-size: 0.74rem;
+      font-weight: 900;
+    }
+
+    .page-title {
+      margin: 0;
+      color: #531525;
+      font-size: clamp(1.3rem, 3.5vw, 1.95rem);
+      line-height: 1.2;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .english-title {
+      direction: ltr;
+      font-family: "Playfair Display", Georgia, serif;
+    }
+
+    .page-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      padding: 4px 2px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(95, 19, 38, 0.25) transparent;
+    }
+
+    .message-text {
+      margin: 0;
+      color: #49262d;
+      font-size: clamp(0.95rem, 2.2vw, 1.08rem);
+      line-height: 1.9;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* العداد */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      direction: ltr;
+    }
+
+    .counter-card {
+      padding: 12px 6px;
+      border: 1px solid rgba(95, 19, 38, 0.14);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.55);
+      text-align: center;
+    }
+
+    .counter-value {
+      display: block;
+      color: #5a1321;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .counter-label {
+      display: block;
+      margin-top: 4px;
+      color: rgba(69, 36, 42, 0.78);
+      direction: rtl;
+      font-size: 0.76rem;
+      font-weight: 900;
+    }
+
+    /* الألبوم المعدل للصور الـ 6 الجديدة */
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      height: 100%;
+      min-height: 0;
+      gap: 10px;
+    }
+
+    .album-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      margin: 0;
+      padding: 6px;
+      border: 1px solid rgba(112, 62, 28, 0.16);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 8px 18px rgba(73, 38, 28, 0.12);
+    }
+
+    .album-frame {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      background: rgba(95, 19, 38, 0.1);
+    }
+
+    .album-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .album-caption {
+      margin: 6px 0 0;
+      color: #54252d;
+      font-size: clamp(0.68rem, 1.8vw, 0.82rem);
+      line-height: 1.3;
+      font-weight: 700;
+      text-align: center;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
+
+    /* التايم لاين */
+    .timeline {
+      display: grid;
+      gap: 10px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid rgba(95, 19, 38, 0.12);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .timeline-dot {
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #401018;
+      background: linear-gradient(135deg, var(--gold), var(--rose));
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: #49262d;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    /* صندوق الاقتباس والوعد */
+    .quote-box {
+      padding: 18px 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(95, 19, 38, 0.14);
+      background: rgba(255, 255, 255, 0.48);
+      text-align: center;
+    }
+
+    .quote-box blockquote {
+      margin: 0;
+      color: #551826;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.35rem, 3.8vw, 2rem);
+      line-height: 1.25;
+      direction: ltr;
+    }
+
+    .quote-box span {
+      display: block;
+      margin-top: 8px;
+      color: #624049;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* صفحة الظرف */
+    .envelope-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      text-align: center;
+    }
+
+    .mini-envelope {
+      position: relative;
+      width: min(210px, 60%);
+      aspect-ratio: 1.45 / 1;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #f7dba5, #fff0c9);
+      box-shadow: 0 18px 34px rgba(77, 42, 27, 0.18);
+      overflow: hidden;
+    }
+
+    .mini-envelope::before, .mini-envelope::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 49.5%, rgba(95, 19, 38, 0.15) 50%, transparent 50.5%);
+    }
+    .mini-envelope::after {
+      background: linear-gradient(225deg, transparent 49.5%, rgba(95, 19, 38, 0.13) 50%, transparent 50.5%);
+    }
+
+    /* طبقة التقليب السريعة */
+    .flip-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      opacity: 0;
+      pointer-events: none;
+      transform-origin: left center;
+      background: linear-gradient(90deg, #fff9e8, #eacc9c);
+      border-radius: 22px;
+      will-change: transform, opacity;
+    }
+
+    .book-scene.is-flipping-next .flip-layer {
+      animation: flipNext 520ms var(--ease) forwards;
+    }
+
+    .book-scene.is-flipping-prev .flip-layer {
+      transform-origin: right center;
+      animation: flipPrev 520ms var(--ease) forwards;
+    }
+
+    @keyframes flipNext {
+      0% { opacity: 0.9; transform: rotateY(0deg); }
+      100% { opacity: 0; transform: rotateY(-170deg); }
+    }
+
+    @keyframes flipPrev {
+      0% { opacity: 0.9; transform: rotateY(0deg); }
+      100% { opacity: 0; transform: rotateY(170deg); }
+    }
+
+    /* أزرار التنقل */
+    .book-dock {
+      width: max-content;
+      display: grid;
+      grid-template-columns: 44px auto 44px auto;
+      align-items: center;
+      gap: 8px;
+      margin: 0 auto;
+      padding: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      direction: ltr;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .icon-btn, .ghost-btn {
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 50%;
+      color: #fff8f4;
+      background: linear-gradient(135deg, rgba(95, 19, 38, 0.65), rgba(232, 195, 123, 0.25));
+      font-size: 1.45rem;
+      font-weight: 900;
+    }
+
+    .ghost-btn {
+      width: auto;
+      padding-inline: 14px;
+      border-radius: 999px;
+      direction: rtl;
+      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .icon-btn:disabled { opacity: 0.28; cursor: not-allowed; transform: none; }
+
+    .progress-pill {
+      min-width: 56px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: #fff8f2;
+      background: rgba(255, 255, 255, 0.1);
+      font-size: 0.84rem;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    /* شاشة الرسالة الختامية */
+    .final-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      background: rgba(5, 3, 8, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: opacity 300ms ease;
+    }
+
+    .final-overlay.is-visible { opacity: 1; pointer-events: auto; }
+
+    .final-scene {
+      position: relative;
+      width: min(740px, 94vw);
+      display: grid;
+      place-items: center;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .envelope {
+      position: relative;
+      width: min(320px, 80vw);
+      aspect-ratio: 1.55 / 1;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 300ms var(--ease), opacity 300ms ease;
+    }
+
+    .env-back, .env-front, .env-flap {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #f6d79d, #fff1c8);
+      border: 1px solid rgba(232, 195, 123, 0.35);
+    }
+    .env-front { clip-path: polygon(0 38%, 50% 74%, 100% 38%, 100% 100%, 0 100%); z-index: 3; }
+    .env-flap {
+      z-index: 4;
+      clip-path: polygon(0 0, 100% 0, 50% 58%);
+      transform-origin: 50% 0;
+      transition: transform 600ms var(--ease);
+    }
+
+    .final-overlay.letter-open .env-flap { transform: rotateX(175deg); }
+    .final-overlay.letter-open .hint,
+    .final-overlay.letter-open .envelope { display: none; }
+
+    .letter-card {
+      display: none;
+      width: min(680px, 94vw);
+      max-height: 76dvh;
+      overflow-y: auto;
+      padding: clamp(22px, 5vw, 38px);
+      border: 1px solid rgba(232, 195, 123, 0.35);
+      border-radius: 26px;
+      color: var(--ink);
+      background: linear-gradient(145deg, #fff4de, #f5d9ae);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
+    }
+
+    .final-overlay.letter-open .letter-card {
+      display: block;
+      animation: pageIn 450ms var(--ease) both;
+    }
+
+    .letter-card h2 {
+      margin: 0 0 14px;
+      color: #551525;
+      direction: ltr;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.9rem, 6vw, 3rem);
+    }
+
+    .letter-card p {
+      margin: 0 0 12px;
+      color: #45252c;
+      font-size: clamp(0.95rem, 2.2vw, 1.08rem);
+      line-height: 1.9;
+      font-weight: 700;
+    }
+
+    .final-title {
+      display: none;
+      margin: 0;
+      color: #fff6e8;
+      direction: ltr;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.5rem, 5vw, 2.4rem);
+    }
+
+    .final-overlay.letter-open .final-title { display: block; }
+    .hint { margin: 0; color: rgba(255, 246, 232, 0.85); font-weight: 700; }
+
+    @media (max-width: 600px) {
+      .volume-wrap { display: none; }
+      .music-player { grid-template-columns: 40px minmax(0, 1fr); }
+      .book-spread { height: clamp(490px, 70dvh, 630px); }
+      .album-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .counter-grid { gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="stage intro-stage" id="introStage" aria-label="غلاف كتاب الذكريات">
+      <div class="cover-scene">
+        <div class="closed-book">
+          <article class="lux-cover">
+            <div class="cover-kicker">Book of Memories</div>
+            <h1 class="cover-title" id="coverTitle">Our Love Story</h1>
+            <p class="cover-names" id="coverNames">Mostafa &amp; Basmala</p>
+            <p class="cover-date" id="coverDate">Since 15.05.2024</p>
+            <button class="primary-btn" type="button" id="openBookBtn">افتح الكتاب ❤️</button>
+          </article>
+        </div>
+      </div>
+      <p class="ending-phrase">Every Ending Is Just A New Beginning.</p>
+    </section>
+
+    <section class="stage book-stage" id="bookStage" aria-label="كتاب الذكريات">
+      <div class="reading-wrap">
+        <div class="music-player">
+          <button class="music-toggle" type="button" id="musicBtn" aria-label="تشغيل الموسيقى">
+            <span class="play-icon">▶</span>
+            <span class="pause-icon">Ⅱ</span>
+          </button>
+          <div class="music-main">
+            <span class="track-name" id="trackName">Our Memory Song</span>
+            <div class="time-row">
+              <span id="currentTime">0:00</span>
+              <input id="seekBar" type="range" min="0" max="1000" value="0" aria-label="تقدم الموسيقى">
+              <span id="durationTime">0:00</span>
+            </div>
+          </div>
+          <div class="volume-wrap">
+            <span>صوت</span>
+            <input id="volumeBar" type="range" min="0" max="1" step="0.01" value="0.85" aria-label="مستوى الصوت">
+          </div>
+        </div>
+
+        <div class="book-scene" id="bookScene">
+          <div class="book-spread" id="bookSpread" aria-live="polite">
+            <article class="page" id="currentPage"></article>
+            <div class="flip-layer" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <nav class="book-dock" aria-label="التنقل بين الصفحات">
+          <button class="icon-btn" type="button" id="prevBtn" aria-label="السابق">‹</button>
+          <div class="progress-pill" id="pageIndicator">1 / 5</div>
+          <button class="icon-btn" type="button" id="nextBtn" aria-label="التالي">›</button>
+          <button class="ghost-btn" type="button" id="backCoverBtn">الغلاف</button>
+        </nav>
+      </div>
+    </section>
+
+    <section class="final-overlay" id="finalOverlay" aria-hidden="true">
+      <div class="final-scene">
+        <p class="hint">اضغط على الظرف لفتح الرسالة</p>
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="افتح الظرف">
+          <div class="env-back"></div>
+          <div class="env-flap"></div>
+          <div class="env-front"></div>
+        </div>
+        <article class="letter-card">
+          <h2>Forever Letter</h2>
+          <div id="letterText"></div>
+          <button class="primary-btn" type="button" id="closeBookBtn" style="margin-top: 14px;">إغلاق الكتاب</button>
+        </article>
+        <h2 class="final-title">The Story Continues ❤️</h2>
+      </div>
+    </section>
+
+    <audio id="giftAudio" preload="none"></audio>
+  </main>
+
+  <script>
+    const giftData = {
+      title: "Our Love Story",
+      names: "Mostafa & Basmala",
+      date: "Since 15.05.2024",
+      anniversaryStart: "2024-05-15T00:00:00",
+      music: "https://res.cloudinary.com/vtc84ghj/video/upload/v1795372174/heartlink_templates/u9kknsucfgdax4qi7lhn.mp3",
+      musicTitle: "Our Memory Song",
+      finalMessage: [
+        "إلى حبيبة قلبي، ونور عيني، وأجمل ما رزقني به القدر..",
+        "إلى الإنسانة التي غيرت ملامح أيامي، وأعادت لقلبي نبضه وروحه؛ أكتب لكِ هذه الكلمات وعقلي مليء بملامحكِ، وقلبي يفيض بحب لا تسعه الكلمات ولا تختصره الحروف.",
+        "حبيبتي.. منذ أن دخلتِ حياتي، وأنا أشعر بأن كل شيء أصبح له طعم آخر، وأجمل. أصبحتِ أنتِ ملجأي، وأماني، وابتسامتي التي تظهر على وجهي بمجرد أن يمر طيفكِ في خيالي. أرى فيكِ الماضي الجميل، والحاضر السعيد، والمستقبل الذي أتمناه وأدعو الله في كل صلاة أن يجمعنا فيه معاً. 🌎❤❤❤",
+        "𝓨𝓸𝓾 𝓪𝓻𝓮 𝓶𝔂 𝓽𝓸𝓭𝓪𝔂 𝓪𝓷𝓭 𝓪𝓵𝓵 𝓸𝓯 𝓶𝔂 𝓽𝓸𝓶𝓸𝓻𝓻𝓸𝔀𝓼.. 𝓘 𝓵𝓸𝓿𝓮 𝔂𝓸𝓾 𝓯𝓸𝓻𝓮𝓿𝓮𝓻 ❤️"
+      ],
+      pages: [
+        {
+          type: "introCounter",
+          title: "بداية الحكاية",
+          content: "من أول لحظة يوم 15 / 5 / 2024، كان في حاجة مختلفة… كأن وجودك كان بداية فصل جديد في حياتي. كل تفصيلة صغيرة بينا اتحولت لذكرى، وكل يوم بيعدي بيأكدلي إنك أجمل اختيار وأحن قدر."
+        },
+        {
+          type: "album",
+          title: "Memories Gallery",
+          items: [
+            { image: "https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372275/heartlink_templates/y9xuchhcwf4bzcewkmmn.jpg", caption: "أحلى صدفة في عمري ❤️" },
+            { image: "https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372278/heartlink_templates/o7e6wkzjsodhpbldgzt1.jpg", caption: "ضحكتك هي حياتي ✨" },
+            { image: "https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372281/heartlink_templates/udcz7dlz3avj4hqexuo4.jpg", caption: "عالمي الخاص بيكي" },
+            { image: "https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372283/heartlink_templates/zqo61uqeeotakhjya8ih.jpg", caption: "بموت فيكي يا حبيبة 💍" },
+            { image: "https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372286/heartlink_templates/yftmqv8qymiv1ub1tjge.jpg", caption: "كل لحظة معاكي أمان" },
+            { image: "https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372288/heartlink_templates/cekss6b1mnvjzdx7rq9x.jpg", caption: "أجمل حكاية نبنيها سوا" }
+          ]
+        },
+        {
+          type: "timeline",
+          title: "محطات في حكايتنا",
+          items: [
+            "أول يوم قربنا فيه من بعض وبقت الدنيا أهدى.",
+            "أول ضحكة فضلت في قلبي ومطلعتش.",
+            "كل ذكرى صغيرة بينا بقت صفحة ذهبية في الكتاب.",
+            "والجاي أجمل، لأننا هنكتبه سوا."
+          ],
+          promise: "You are my today and all of my tomorrows."
+        },
+        {
+          type: "messageQuote",
+          title: "رسالة من القلب",
+          content: "هكون دايما أمانك وضحكتك. وهفضل أختار قلبك كل يوم، في الهدوء والزحمة، في الفرح والتعب، وفي كل فصل جديد من حكايتنا.",
+          quote: "The Story Continues",
+          caption: "كل صفحة في الكتاب دي ذكرى، بس أجمل حاجة إن لسه في صفحات كتير جاية نكتبها سوا."
+        },
+        {
+          type: "envelope",
+          title: "المفاجأة الأخيرة",
+          content: "آخر صفحة مش رسالة عادية… دي ظرف صغير شايل كلام كبير من قلبي ليكي."
+        }
+      ]
+    };
+
+    const $ = (s) => document.querySelector(s);
+    const introStage = $("#introStage");
+    const bookStage = $("#bookStage");
+    const bookScene = $("#bookScene");
+    const currentPage = $("#currentPage");
+    const pageIndicator = $("#pageIndicator");
+    const prevBtn = $("#prevBtn");
+    const nextBtn = $("#nextBtn");
+    const audio = $("#giftAudio");
+    const musicBtn = $("#musicBtn");
+    const seekBar = $("#seekBar");
+    const volumeBar = $("#volumeBar");
+    const currentTimeEl = $("#currentTime");
+    const durationTimeEl = $("#durationTime");
+    const finalOverlay = $("#finalOverlay");
+
+    let pageIndex = 0;
+    let isFlipping = false;
+    let dragStartX = 0;
+
+    function escapeHTML(v) {
+      return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function formatTime(v) {
+      if (!Number.isFinite(v)) return "0:00";
+      const m = Math.floor(v / 60);
+      const s = Math.floor(v % 60).toString().padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function buildPage(page, num) {
+      const titleClass = /[A-Za-z]/.test(page.title) ? "page-title english-title" : "page-title";
+      let body = "";
+
+      if (page.type === "introCounter") {
+        body = `
+          <p class="message-text">${escapeHTML(page.content)}</p>
+          <div class="counter-grid" aria-label="عداد الحب">
+            <div class="counter-card"><span class="counter-value" data-unit="years">0</span><span class="counter-label">سنين</span></div>
+            <div class="counter-card"><span class="counter-value" data-unit="months">0</span><span class="counter-label">شهور</span></div>
+            <div class="counter-card"><span class="counter-value" data-unit="days">0</span><span class="counter-label">أيام</span></div>
+            <div class="counter-card"><span class="counter-value" data-unit="hours">0</span><span class="counter-label">ساعات</span></div>
+            <div class="counter-card"><span class="counter-value" data-unit="minutes">0</span><span class="counter-label">دقائق</span></div>
+            <div class="counter-card"><span class="counter-value" data-unit="seconds">0</span><span class="counter-label">ثواني</span></div>
+          </div>`;
+      } else if (page.type === "album") {
+        const cards = page.items.map((item) => `
+          <figure class="album-card">
+            <div class="album-frame"><img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.caption)}" loading="lazy" decoding="async"></div>
+            <figcaption class="album-caption">${escapeHTML(item.caption)}</figcaption>
+          </figure>`).join("");
+        body = `<div class="album-grid">${cards}</div>`;
+      } else if (page.type === "timeline") {
+        const items = page.items.map((item, i) => `
+          <div class="timeline-item"><span class="timeline-dot">${i + 1}</span><p>${escapeHTML(item)}</p></div>`).join("");
+        body = `
+          <div class="timeline">${items}</div>
+          <div class="quote-box"><blockquote>${escapeHTML(page.promise)}</blockquote></div>`;
+      } else if (page.type === "messageQuote") {
+        body = `
+          <p class="message-text">${escapeHTML(page.content)}</p>
+          <div class="quote-box">
+            <blockquote>${escapeHTML(page.quote)}</blockquote>
+            <span>${escapeHTML(page.caption)}</span>
+          </div>`;
+      } else if (page.type === "envelope") {
+        body = `
+          <div class="envelope-page">
+            <div class="mini-envelope" aria-hidden="true"></div>
+            <p class="message-text">${escapeHTML(page.content)}</p>
+            <button class="primary-btn" type="button" id="openFinalBtn">افتح الظرف ❤️</button>
+          </div>`;
+      }
+
+      return `
+        <div class="page-inner">
+          <div class="page-label"><span>Page ${num}</span><span>${escapeHTML(giftData.names)}</span></div>
+          <h2 class="${titleClass}">${escapeHTML(page.title)}</h2>
+          <div class="page-body">${body}</div>
+        </div>`;
+    }
+
+    function renderPages() {
+      currentPage.innerHTML = buildPage(giftData.pages[pageIndex], pageIndex + 1);
+      pageIndicator.textContent = `${pageIndex + 1} / ${giftData.pages.length}`;
+      prevBtn.disabled = pageIndex === 0;
+      nextBtn.disabled = pageIndex >= giftData.pages.length - 1;
+
+      const openFinalBtn = $("#openFinalBtn");
+      if (openFinalBtn) {
+        openFinalBtn.addEventListener("click", () => {
+          finalOverlay.classList.add("is-visible");
+          finalOverlay.setAttribute("aria-hidden", "false");
+        });
+      }
+      updateCounter();
+    }
+
+    function turnPages(dir) {
+      if (isFlipping) return;
+      const target = Math.min(Math.max(pageIndex + dir, 0), giftData.pages.length - 1);
+      if (target === pageIndex) return;
+
+      isFlipping = true;
+      bookScene.classList.add(dir > 0 ? "is-flipping-next" : "is-flipping-prev");
+      setTimeout(() => {
+        pageIndex = target;
+        renderPages();
+      }, 240);
+      setTimeout(() => {
+        bookScene.classList.remove("is-flipping-next", "is-flipping-prev");
+        isFlipping = false;
+      }, 530);
+    }
+
+    function openBook() {
+      if (bookStage.classList.contains("is-active") || introStage.classList.contains("is-opening")) return;
+      introStage.classList.remove("final-cover");
+      introStage.classList.add("is-opening");
+      setTimeout(() => {
+        introStage.classList.add("is-hidden");
+        bookStage.classList.add("is-active");
+        pageIndex = 0;
+        renderPages();
+      }, 560);
+    }
+
+    function updateCounter() {
+      const els = document.querySelectorAll(".counter-value");
+      if (!els.length) return;
+      const start = new Date(giftData.anniversaryStart);
+      const now = new Date();
+      let years = now.getFullYear() - start.getFullYear();
+      let cursor = new Date(start);
+      cursor.setFullYear(start.getFullYear() + years);
+      if (cursor > now) { years--; cursor.setFullYear(start.getFullYear() + years); }
+      let months = 0;
+      while (new Date(cursor.getFullYear(), cursor.getMonth() + months + 1, cursor.getDate()) <= now) months++;
+      cursor.setMonth(cursor.getMonth() + months);
+      const rem = Math.max(0, Math.floor((now - cursor) / 1000));
+      const vals = {
+        years, months,
+        days: Math.floor(rem / 86400),
+        hours: Math.floor((rem % 86400) / 3600),
+        minutes: Math.floor((rem % 3600) / 60),
+        seconds: rem % 60
+      };
+      els.forEach((el) => { el.textContent = (vals[el.dataset.unit] ?? 0).toLocaleString("ar-EG"); });
+    }
+
+    /* إعداد البيانات والأحداث */
+    $("#coverTitle").textContent = giftData.title;
+    $("#coverNames").textContent = giftData.names;
+    $("#coverDate").textContent = giftData.date;
+    $("#trackName").textContent = giftData.musicTitle;
+    audio.src = giftData.music;
+    audio.volume = Number(volumeBar.value);
+    $("#letterText").innerHTML = giftData.finalMessage.map((l) => `<p>${escapeHTML(l)}</p>`).join("");
+
+    introStage.addEventListener("click", openBook);
+    prevBtn.addEventListener("click", () => turnPages(-1));
+    nextBtn.addEventListener("click", () => turnPages(1));
+    $("#backCoverBtn").addEventListener("click", () => {
+      audio.pause();
+      bookStage.classList.remove("is-active");
+      introStage.classList.remove("is-hidden", "is-opening", "final-cover");
+    });
+
+    $("#envelope").addEventListener("click", () => finalOverlay.classList.add("letter-open"));
+    $("#closeBookBtn").addEventListener("click", () => {
+      finalOverlay.classList.remove("is-visible", "letter-open");
+      finalOverlay.setAttribute("aria-hidden", "true");
+      bookStage.classList.add("is-closing");
+      audio.pause();
+      setTimeout(() => {
+        bookStage.classList.remove("is-active", "is-closing");
+        introStage.classList.remove("is-hidden", "is-opening");
+        introStage.classList.add("final-cover");
+      }, 450);
+    });
+
+    musicBtn.addEventListener("click", () => {
+      if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
+    });
+    audio.addEventListener("play", () => musicBtn.classList.add("is-playing"));
+    audio.addEventListener("pause", () => musicBtn.classList.remove("is-playing"));
+    audio.addEventListener("timeupdate", () => {
+      currentTimeEl.textContent = formatTime(audio.currentTime);
+      durationTimeEl.textContent = formatTime(audio.duration);
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        seekBar.value = Math.round((audio.currentTime / audio.duration) * 1000);
+      }
+    });
+    seekBar.addEventListener("input", () => {
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        audio.currentTime = (Number(seekBar.value) / 1000) * audio.duration;
+      }
+    });
+    volumeBar.addEventListener("input", () => { audio.volume = Number(volumeBar.value); });
+
+    /* السحب بالإصبع أو الماوس */
+    bookScene.addEventListener("pointerdown", (e) => {
+      if (!e.target.closest("button, input")) dragStartX = e.clientX;
+    });
+    bookScene.addEventListener("pointerup", (e) => {
+      if (!dragStartX) return;
+      const dx = e.clientX - dragStartX;
+      dragStartX = 0;
+      if (Math.abs(dx) > 50) turnPages(dx < 0 ? 1 : -1);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!bookStage.classList.contains("is-active")) return;
+      if (e.key === "ArrowLeft") turnPages(1);
+      if (e.key === "ArrowRight") turnPages(-1);
+    });
+
+    renderPages();
+    setInterval(updateCounter, 1000);
+  </script>
+
+<script defer src="/scripts/image-compat.js"></script>
+<script defer src="/scripts/template-bridge.js"></script>
+</body>
+</html>

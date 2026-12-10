@@ -1,0 +1,65 @@
+index.html:17:  <link rel="canonical" href="https://heartlinkeg.com/">
+index.html:1996:  <script defer src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+index.html:1997:  <script defer src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+index.html:1998:  <script defer src="https://www.gstatic.com/firebasejs/13.4.0/firebase-database-compat.js"></script>
+index.html:42:  <link rel="preconnect" href="https://fonts.googleapis.com">
+index.html:43:  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+index.html:44:  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+index.html:45:  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous" referrerpolicy="no-referrer">
+index.html:63:  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+templates/1.html:10:<link href="https://fonts.googleapis.com/css2?family=Marhey:wght@400;600;700&family=Baloo+Bhaijaan+2:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+templates/1.html:11:<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23E07A5F'/><text x='50' y='54' font-size='58' text-anchor='middle' dominant-baseline='middle'>📔</text></svg>">
+templates/1.html:8:<link rel="preconnect" href="https://fonts.googleapis.com">
+templates/1.html:9:<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+templates/10.html:7:    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+templates/10.html:8:    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+templates/11.html:7:    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+templates/11.html:8:    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+templates/12.html:7:    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+templates/12.html:8:    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+templates/13.html:7:    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+templates/14.html:7:    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+templates/15.html:7:    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+templates/15.html:8:    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+templates/16.html:7:  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+templates/16.html:8:  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+templates/17.html:7:  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+templates/17.html:8:  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Marhey:wght@400;700&display=swap" rel="stylesheet">
+templates/18.html:7:  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+templates/18.html:8:  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+templates/19.html:7:  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+templates/19.html:8:  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+templates/2.html:11:    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🩵</text></svg>">
+templates/2.html:12:    <link rel="preconnect" href="https://fonts.googleapis.com">
+templates/2.html:13:    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+templates/2.html:14:    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Reem+Kufi+Ink:wght@400;700&display=swap" rel="stylesheet">
+templates/20.html:10:    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+templates/20.html:7:    <link rel="preconnect" href="https://fonts.googleapis.com">
+templates/20.html:8:    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+templates/20.html:9:    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+templates/21.html:7:  <link rel="preconnect" href="https://fonts.googleapis.com">
+templates/21.html:8:  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+templates/21.html:9:  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+templates/22.html:7:  <link rel="preconnect" href="https://fonts.googleapis.com">
+templates/22.html:8:  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+templates/22.html:9:  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+templates/23.html:10:  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+templates/23.html:8:  <link rel="preconnect" href="https://fonts.googleapis.com">
+templates/23.html:9:  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+templates/24.html:10:    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+templates/24.html:11:    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600;1,700&family=Playpen+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+templates/24.html:9:    <link rel="preconnect" href="https://fonts.googleapis.com">
+templates/3.html:7:  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+templates/3.html:8:  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+templates/4.html:7:    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+templates/4.html:8:    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+templates/5.html:7:  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+templates/5.html:8:  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+templates/6.html:7:    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+templates/6.html:8:    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+templates/7.html:7:  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />    
+templates/7.html:8:  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>    
+templates/8.html:7:  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+templates/9.html:7:    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+templates/9.html:8:    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+templates/9.html:9:    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">

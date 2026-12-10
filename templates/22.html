@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>عبدالله &amp; ملك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --velvet-core: #4a0912;
+      --velvet-mid: #280308;
+      --velvet-deep: #110103;
+      --rose-gold-light: #fbe3d8;
+      --rose-gold-mid: #e6b29a;
+      --gold-bright: #ecd0a8;
+      --gold-muted: rgba(235, 198, 165, 0.54);
+      --gold-line: rgba(226, 180, 148, 0.36);
+      --gold-btn-border: rgba(232, 188, 155, 0.68);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--velvet-deep);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .viewport {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 12px;
+      background:
+        radial-gradient(circle at 50% 47%, rgba(128, 16, 32, 0.42) 0%, transparent 52%),
+        radial-gradient(ellipse 92% 70% at 50% 46%, var(--velvet-core) 0%, var(--velvet-mid) 56%, var(--velvet-deep) 100%);
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .ambient-particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .gold-particle {
+      position: absolute;
+      bottom: -20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff6ec 0%, #e6b29a 65%, transparent 100%);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: floatParticle linear infinite;
+    }
+
+    @keyframes floatParticle {
+      0% { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+      20% { opacity: 0.5; }
+      80% { opacity: 0.4; }
+      100% { transform: translate3d(24px, -106vh, 0) scale(1.1); opacity: 0; }
+    }
+
+    .soft-spotlight {
+      position: fixed;
+      top: 48%;
+      left: 50%;
+      width: 90vw;
+      max-width: 480px;
+      height: 70vw;
+      max-height: 380px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse at center, rgba(218, 52, 72, 0.34) 0%, rgba(155, 22, 38, 0.18) 42%, transparent 74%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      box-shadow: inset 0 0 110px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .scene {
+      position: relative;
+      z-index: 5;
+      width: 90vw;
+      max-width: 390px;
+      margin: auto;
+      padding: 16px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .scene.fade-out {
+      opacity: 0;
+      transform: translateY(-20px) scale(0.96);
+      pointer-events: none;
+    }
+
+    .header-titles {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 32px;
+      padding: 4px 8px;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      z-index: 6;
+    }
+
+    .valentine-calligraphy {
+      font-family: 'Amiri', 'Cairo', serif;
+      font-weight: 700;
+      font-size: 2.55rem;
+      line-height: 1.2;
+      text-align: center;
+      color: #f8d8c9;
+      background: linear-gradient(115deg, #f8d8c9 0%, #e2a185 28%, #fff5ef 50%, #cf8769 75%, #f7d7c8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .envelope-stage {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-bottom: 67.56%;
+      perspective: 1200px;
+    }
+
+    .peeking-rose {
+      position: absolute;
+      bottom: 99.2%;
+      right: -2%;
+      width: 42%;
+      height: 0;
+      padding-bottom: 19.38%;
+      z-index: 1;
+      pointer-events: none;
+      transition: transform 0.65s ease, opacity 0.5s ease;
+    }
+
+    .peeking-rose svg {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: block;
+    }
+
+    .envelope-rig {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .envelope-shadow {
+      position: absolute;
+      top: 5%; right: 2%; bottom: -6%; left: 2%;
+      background: rgba(4, 0, 1, 0.78);
+      filter: blur(16px);
+      border-radius: 10px;
+      z-index: 1;
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #3c050a 0%, #270206 100%);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.75);
+      z-index: 1;
+    }
+
+    .letter-slot {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .letter-sheet {
+      position: relative;
+      width: 92%;
+      height: 132%;
+      top: -16%;
+      background: radial-gradient(circle at 50% 30%, #fffdf9 0%, #f7efe3 70%, #ede1ce 100%);
+      border-radius: 6px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      padding: 14px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      transform: translateY(12%) scale(0.92);
+      opacity: 0;
+      transition: transform 0.85s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.4s ease;
+      overflow: hidden;
+      will-change: transform, opacity;
+    }
+
+    .letter-sheet::after {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(185, 135, 105, 0.32);
+      pointer-events: none;
+    }
+
+    .letter-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      color: #3b1318;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.5s ease 0.45s, transform 0.5s ease 0.45s;
+      overflow: hidden;
+    }
+
+    .arabic-message-scroll {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px 6px;
+      direction: rtl;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(139, 18, 34, 0.3) transparent;
+    }
+
+    .arabic-message-scroll p {
+      font-family: 'Amiri', 'Cairo', serif;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #3d1016;
+      font-weight: 700;
+      text-align: center;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background-color: #7c111c;
+      vertical-align: middle;
+      margin-right: 3px;
+      animation: blinkCursor 0.75s step-end infinite;
+    }
+    .typing-cursor.hidden { display: none; }
+    @keyframes blinkCursor { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    .letter-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      margin-top: 6px;
+      flex-shrink: 0;
+      width: 100%;
+    }
+
+    .skip-typing-btn {
+      background: transparent;
+      border: none;
+      color: #7c111c;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0.85;
+      text-decoration: underline;
+      padding: 2px 6px;
+    }
+    .skip-typing-btn.hidden { display: none; }
+
+    .next-page-btn {
+      padding: 6px 22px;
+      border-radius: 25px;
+      border: 1px solid rgba(138, 16, 32, 0.45);
+      background: linear-gradient(135deg, #6e0c18 0%, #46050d 100%);
+      color: #fbe3d8;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(70, 5, 13, 0.38);
+      transition: transform 0.2s ease;
+    }
+    .next-page-btn:active { transform: scale(0.95); }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 4px;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .pocket-svg, .flap-svg { width: 100%; height: 100%; display: block; }
+
+    .envelope-flap-wrapper {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 62%;
+      z-index: 5;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s 0.32s;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .wax-seal-container {
+      position: absolute;
+      top: 52.5%;
+      left: 50%;
+      width: 19.6%;
+      height: 29%;
+      transform: translate(-50%, -50%);
+      z-index: 6;
+      pointer-events: none;
+      border-radius: 50%;
+      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.75));
+      transition: transform 0.45s ease, opacity 0.35s ease;
+    }
+
+    .wax-seal-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .secret-form {
+      position: relative;
+      width: 95%;
+      margin-top: 36px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--gold-line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .secret-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      text-align: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      color: var(--gold-bright);
+      letter-spacing: 0.14em;
+      padding: 4px 44px;
+      caret-color: var(--gold-bright);
+    }
+
+    .secret-input::placeholder {
+      color: var(--gold-muted);
+      font-style: italic;
+      letter-spacing: 0.15em;
+    }
+
+    .submit-arrow-btn {
+      position: absolute;
+      right: 0;
+      bottom: 8px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-btn-border);
+      background: rgba(45, 5, 11, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .submit-arrow-btn:active, .submit-arrow-btn.pressed { transform: scale(0.9); }
+    .submit-arrow-btn svg { width: 44%; height: 44%; stroke: var(--gold-bright); stroke-width: 1.5; fill: none; }
+
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+    .secret-form.error {
+      animation: wrongShake 0.36s ease;
+      border-bottom-color: rgba(255, 115, 115, 0.75);
+    }
+
+    .scene.anticipate .envelope-rig { transform: translateY(-3px) scale(1.01); }
+    .scene.flap-open .wax-seal-container { transform: translate(-50%, -85%) scale(0.85); opacity: 0; }
+    .scene.flap-open .envelope-flap-wrapper { transform: rotateX(180deg); z-index: 1; }
+    .scene.flap-open .secret-form { opacity: 0; transform: translateY(10px); pointer-events: none; }
+    .scene.flap-open .header-titles { opacity: 0.15; transform: translateY(-10px) scale(0.94); }
+    .scene.flap-open .peeking-rose { opacity: 0.2; }
+    .scene.extract-letter .envelope-rig { transform: translateY(46px); }
+    .scene.extract-letter .peeking-rose { opacity: 0; }
+    .scene.extract-letter .letter-slot { pointer-events: auto; }
+    .scene.extract-letter .letter-sheet { opacity: 1; transform: translateY(-24%) rotate(-1deg) scale(1); }
+    .scene.present-letter .letter-slot { z-index: 10; }
+    .scene.present-letter .letter-sheet { transform: translateY(-15%) rotate(0deg) scale(1.02); }
+    .scene.present-letter .letter-content { opacity: 1; transform: translateY(0); }
+
+    /* الصفحة الثانية: العداد والصور */
+    .counter-page {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 34px 16px 60px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(232, 188, 155, 0.35) transparent;
+    }
+
+    .counter-page.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .for-you-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      text-align: center;
+      background: linear-gradient(115deg, #fff5ef 0%, #f8d8c9 35%, #e2a185 65%, #fff5ef 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      flex-shrink: 0;
+    }
+
+    .counter-subtitle {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      color: var(--rose-gold-mid);
+      margin-bottom: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .counter-grid {
+      width: 92vw;
+      max-width: 390px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      direction: rtl;
+      flex-shrink: 0;
+    }
+
+    .counter-box {
+      background: linear-gradient(145deg, rgba(82, 10, 20, 0.85) 0%, rgba(36, 3, 8, 0.94) 100%);
+      border: 1px solid rgba(232, 188, 155, 0.42);
+      border-radius: 14px;
+      padding: 14px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55);
+    }
+
+    .counter-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.1rem;
+      font-weight: 600;
+      color: var(--rose-gold-light);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .counter-label {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--rose-gold-mid);
+    }
+
+    .start-date-badge {
+      margin-top: 18px;
+      padding: 6px 22px;
+      border-radius: 20px;
+      border: 1px solid rgba(232, 188, 155, 0.35);
+      background: rgba(35, 3, 8, 0.7);
+      color: var(--gold-bright);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      flex-shrink: 0;
+    }
+
+    .pro-audio-player {
+      width: 92vw;
+      max-width: 390px;
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(74, 9, 18, 0.88) 0%, rgba(26, 2, 6, 0.96) 100%);
+      border: 1px solid rgba(232, 188, 155, 0.48);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .player-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      direction: rtl;
+    }
+
+    .player-track-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+    .vinyl-disc {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, #ecd0a8 0%, #ecd0a8 16%, #3a040a 18%, #1d0205 60%, #4a0912 63%, #170104 100%);
+      border: 1.5px solid rgba(232, 188, 155, 0.6);
+      flex-shrink: 0;
+      animation: spinVinyl 6s linear infinite;
+      animation-play-state: paused;
+    }
+    .pro-audio-player.playing .vinyl-disc { animation-play-state: running; }
+    @keyframes spinVinyl { to { transform: rotate(360deg); } }
+
+    .track-text { display: flex; flex-direction: column; text-align: right; min-width: 0; }
+    .track-title { font-family: 'Cairo', sans-serif; font-size: 0.92rem; font-weight: 700; color: var(--rose-gold-light); }
+    .track-subtitle { font-family: 'Cairo', sans-serif; font-size: 0.74rem; color: var(--rose-gold-mid); opacity: 0.85; }
+
+    .equalizer { display: flex; align-items: flex-end; gap: 3px; height: 18px; padding: 0 4px; flex-shrink: 0; }
+    .eq-bar { width: 3px; height: 4px; border-radius: 2px; background: linear-gradient(180deg, #fff5ef, #e6b29a); }
+    .pro-audio-player.playing .eq-bar:nth-child(1) { animation: eqBounce 0.7s ease-in-out infinite 0s; }
+    .pro-audio-player.playing .eq-bar:nth-child(2) { animation: eqBounce 0.6s ease-in-out infinite 0.15s; }
+    .pro-audio-player.playing .eq-bar:nth-child(3) { animation: eqBounce 0.8s ease-in-out infinite 0.3s; }
+    .pro-audio-player.playing .eq-bar:nth-child(4) { animation: eqBounce 0.55s ease-in-out infinite 0.1s; }
+    @keyframes eqBounce { 0%, 100% { height: 4px; } 50% { height: 16px; } }
+
+    .player-controls-row { display: flex; align-items: center; gap: 10px; direction: ltr; }
+
+    .player-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(232, 188, 155, 0.65);
+      background: linear-gradient(135deg, #6b0d17 0%, #3d040a 100%);
+      color: var(--rose-gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .player-btn:active { transform: scale(0.92); }
+    .player-btn svg { width: 18px; height: 18px; fill: currentColor; }
+    .mute-btn { width: 32px; height: 32px; background: rgba(45, 5, 11, 0.6); }
+    .mute-btn svg { width: 15px; height: 15px; }
+
+    .progress-wrapper { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+    .seek-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 5px;
+      background: rgba(255, 235, 220, 0.18);
+      outline: none;
+      cursor: pointer;
+    }
+    .seek-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fbe3d8;
+      border: 2px solid #6b0d17;
+      cursor: pointer;
+    }
+
+    .time-stamps {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--rose-gold-mid);
+    }
+
+    .section-divider {
+      width: 88vw;
+      max-width: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 26px 0 20px;
+      flex-shrink: 0;
+    }
+    .divider-line { flex: 1; height: 1.5px; background: linear-gradient(90deg, transparent, rgba(232, 188, 155, 0.65), transparent); }
+    .divider-icon { color: var(--rose-gold-mid); font-size: 1.15rem; }
+
+    .our-photos-title {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 1.95rem;
+      color: var(--rose-gold-light);
+      margin-bottom: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .photos-list {
+      width: 92vw;
+      max-width: 370px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .photo-card {
+      width: 100%;
+      background: linear-gradient(155deg, rgba(78, 9, 19, 0.86) 0%, rgba(28, 2, 6, 0.96) 100%);
+      border: 1px solid rgba(232, 188, 155, 0.45);
+      border-radius: 18px;
+      padding: 12px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      transform: translateY(28px) scale(0.96);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+
+    .photo-card.revealed { opacity: 1; transform: translateY(0) scale(1); }
+
+    .photo-frame {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(232, 188, 155, 0.3);
+      background: rgba(17, 1, 3, 0.6);
+    }
+
+    .photo-frame img { width: 100%; height: auto; display: block; object-fit: cover; }
+
+    .photo-caption {
+      margin-top: 12px;
+      font-family: 'Cairo', 'Amiri', sans-serif;
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .photo-card.final-love-card .photo-caption {
+      font-size: 2.3rem;
+      background: linear-gradient(115deg, #fff5ef 0%, #f8d8c9 35%, #e2a185 70%, #fff5ef 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .final-surprise-wrap {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 92vw;
+      max-width: 370px;
+      flex-shrink: 0;
+    }
+
+    .surprise-btn {
+      padding: 12px 28px;
+      border-radius: 30px;
+      border: 1px solid rgba(232, 188, 155, 0.65);
+      background: linear-gradient(135deg, #7c111c 0%, #46050d 100%);
+      color: var(--rose-gold-light);
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+      transition: transform 0.2s ease;
+    }
+    .surprise-btn:active { transform: scale(0.95); }
+
+    .final-wish-card {
+      width: 100%;
+      margin-top: 18px;
+      padding: 20px 16px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(88, 11, 22, 0.92) 0%, rgba(32, 3, 7, 0.98) 100%);
+      border: 1px solid rgba(232, 188, 155, 0.6);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75);
+      direction: rtl;
+      display: none;
+      max-height: 70vh;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(232, 188, 155, 0.4) transparent;
+    }
+
+    .final-wish-card.show { display: block; animation: cardFadeIn 0.45s ease both; }
+    @keyframes cardFadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    .final-wish-card p {
+      font-family: 'Amiri', 'Cairo', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--rose-gold-light);
+      line-height: 1.85;
+      white-space: pre-line;
+      text-align: right;
+    }
+
+    .falling-heart {
+      position: fixed;
+      top: -36px;
+      z-index: 99;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: heartRainFall linear forwards;
+    }
+
+    @keyframes heartRainFall {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate3d(0, 108vh, 0) rotate(320deg); opacity: 0; }
+    }
+
+    @media (max-width: 360px) {
+      .scene { width: 94vw; }
+      .valentine-calligraphy { font-size: 2.2rem; }
+      .header-titles { margin-bottom: 22px; }
+      .letter-sheet { width: 94%; height: 138%; top: -19%; padding: 10px 10px 8px; }
+      .arabic-message-scroll p { font-size: 0.92rem; }
+      .secret-form { margin-top: 24px; }
+      .secret-input { font-size: 1.28rem; }
+      .counter-grid { gap: 8px; }
+      .counter-box { padding: 10px 4px; }
+      .counter-num { font-size: 1.85rem; }
+    }
+
+    @media (max-height: 680px) {
+      .scene { width: 86vw; max-width: 330px; padding: 8px 0; }
+      .header-titles { margin-bottom: 18px; }
+      .secret-form { margin-top: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="viewport">
+    <div class="ambient-particles" id="ambientParticles" aria-hidden="true"></div>
+    <div class="soft-spotlight" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <!-- المشهد الأول: المظروف والرسالة -->
+    <section class="scene" id="scene">
+      <header class="header-titles">
+        <h1 class="valentine-calligraphy">عبدالله &amp; ملك</h1>
+      </header>
+
+      <div class="envelope-stage">
+        <div class="peeking-rose" aria-hidden="true">
+          <svg viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="leafFarLeft" x1="0%" y1="20%" x2="100%" y2="90%"><stop offset="0%" stop-color="#3a5536"/><stop offset="100%" stop-color="#0d170b"/></linearGradient>
+              <linearGradient id="leafLeftUp" x1="20%" y1="10%" x2="80%" y2="95%"><stop offset="0%" stop-color="#4e6f48"/><stop offset="100%" stop-color="#121e10"/></linearGradient>
+              <linearGradient id="leafTop" x1="30%" y1="0%" x2="70%" y2="100%"><stop offset="0%" stop-color="#52744c"/><stop offset="100%" stop-color="#142212"/></linearGradient>
+              <linearGradient id="leafRight" x1="90%" y1="20%" x2="10%" y2="90%"><stop offset="0%" stop-color="#486843"/><stop offset="100%" stop-color="#0f1a0d"/></linearGradient>
+              <radialGradient id="petalOuterDark" cx="45%" cy="35%" r="70%"><stop offset="0%" stop-color="#9c0d1f"/><stop offset="100%" stop-color="#220004"/></radialGradient>
+              <radialGradient id="petalMidRed" cx="50%" cy="28%" r="68%"><stop offset="0%" stop-color="#cc182e"/><stop offset="100%" stop-color="#1e0003"/></radialGradient>
+              <radialGradient id="petalBrightRim" cx="48%" cy="20%" r="64%"><stop offset="0%" stop-color="#e5263e"/><stop offset="100%" stop-color="#240004"/></radialGradient>
+              <radialGradient id="petalSwirlCore" cx="52%" cy="35%" r="58%"><stop offset="0%" stop-color="#cf1b31"/><stop offset="100%" stop-color="#160002"/></radialGradient>
+            </defs>
+            <g>
+              <path d="M 8,120 C 24,103 48,102 68,116 L 68,125 L 8,125 Z" fill="url(#leafFarLeft)" />
+              <path d="M 74,48 C 48,66 48,100 72,122 C 98,112 104,76 74,48 Z" fill="url(#leafLeftUp)" />
+              <path d="M 146,4 C 128,18 132,46 160,60 C 188,46 186,18 146,4 Z" fill="url(#leafTop)" />
+              <path d="M 256,94 C 242,74 214,76 196,100 C 214,120 242,118 256,94 Z" fill="url(#leafRight)" />
+              <path d="M 92,116 C 82,84 96,50 126,46 C 144,44 148,76 136,108 C 124,132 100,134 92,116 Z" fill="url(#petalOuterDark)" />
+              <path d="M 118,48 C 138,26 188,26 210,48 C 222,62 208,90 182,90 C 152,90 108,68 118,48 Z" fill="url(#petalMidRed)" />
+              <path d="M 192,44 C 224,48 240,80 228,114 C 218,140 188,140 174,118 C 162,98 170,56 192,44 Z" fill="url(#petalOuterDark)" />
+              <path d="M 130,60 C 146,38 188,38 204,60 C 214,76 198,102 172,100 C 146,98 120,76 130,60 Z" fill="url(#petalBrightRim)" />
+              <path d="M 134,76 C 140,54 174,50 190,68 C 204,84 192,110 168,112 C 146,114 130,94 134,76 Z" fill="url(#petalSwirlCore)" />
+              <path d="M 148,84 C 148,68 168,60 182,70 C 194,80 188,100 170,104 C 154,108 148,96 148,84 Z" fill="#680410" />
+              <path d="M 154,82 C 154,70 170,66 178,74 C 186,82 180,96 168,98 C 158,100 154,90 154,82 Z" fill="#450209" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="envelope-shadow"></div>
+
+        <div class="envelope-rig" id="envelopeRig">
+          <div class="envelope-back"></div>
+
+          <div class="letter-slot">
+            <article class="letter-sheet" id="letterSheet">
+              <div class="letter-content">
+                <div class="arabic-message-scroll" id="messageScrollBox">
+                  <p><span id="typedText"></span><span class="typing-cursor" id="typingCursor"></span></p>
+                </div>
+
+                <div class="letter-actions">
+                  <button type="button" class="skip-typing-btn" id="skipTypingBtn">إظهار الرسالة كاملة ✨</button>
+                  <button type="button" class="next-page-btn" id="openCounterBtn">دوسي هنا❤</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="envelope-pocket">
+            <svg class="pocket-svg" viewBox="0 0 600 405" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="leftFold" x1="0%" y1="0%" x2="100%" y2="50%"><stop offset="0%" stop-color="#6e0e18"/><stop offset="100%" stop-color="#4c070e"/></linearGradient>
+                <linearGradient id="rightFold" x1="100%" y1="0%" x2="0%" y2="50%"><stop offset="0%" stop-color="#6e0e18"/><stop offset="100%" stop-color="#49060d"/></linearGradient>
+                <linearGradient id="bottomFold" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#6c0d17"/><stop offset="100%" stop-color="#43050b"/></linearGradient>
+              </defs>
+              <polygon points="0,0 300,215 0,405" fill="url(#leftFold)" />
+              <polygon points="600,0 300,215 600,405" fill="url(#rightFold)" />
+              <path d="M 0,405 L 282,198 Q 300,185 318,198 L 600,405 Z" fill="url(#bottomFold)" />
+            </svg>
+          </div>
+
+          <div class="envelope-flap-wrapper">
+            <svg class="flap-svg" viewBox="0 0 600 250" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="topFlapGrad" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#7c111c"/><stop offset="100%" stop-color="#580911"/></linearGradient>
+              </defs>
+              <path d="M 0,0 L 600,0 L 322,212 Q 300,228 278,212 Z" fill="url(#topFlapGrad)" />
+            </svg>
+          </div>
+
+          <div class="wax-seal-container" id="waxSeal">
+            <img
+              class="wax-seal-img"
+              src="https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372452/heartlink_templates/m6k4eamohlqi97t74ldm.webp"
+              alt="Gold Wax Seal"
+              onerror="this.style.display='none'; document.getElementById('fallbackSeal').style.display='block';"
+            />
+            <svg id="fallbackSeal" style="display:none; width:100%; height:100%;" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="60" r="52" fill="#c99642"/>
+              <path d="M60,84 C60,84 37,65 39,47 C40,38 49,35 56,42 C58,44 60,48 60,48 C60,48 62,44 64,42 C71,35 80,38 81,47 C83,65 60,84 60,84 Z" fill="none" stroke="#5e3a0e" stroke-width="3.4"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <form class="secret-form" id="secretForm" autocomplete="off">
+        <input type="text" id="secretInput" class="secret-input" placeholder="secret word" aria-label="secret word" autocapitalize="none" autocorrect="off" spellcheck="false" />
+        <button type="submit" class="submit-arrow-btn" id="submitBtn" aria-label="Unlock letter">
+          <svg viewBox="0 0 24 24">
+            <line x1="4" y1="12" x2="19" y2="12" stroke-linecap="round" />
+            <polyline points="13 6 19 12 13 18" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- الصفحة الثانية: العداد والصور -->
+    <section class="counter-page" id="counterPage" aria-hidden="true">
+      <h2 class="for-you-title">FOR YOU</h2>
+      <p class="counter-subtitle">كل لحظة معاكي هي عمر جديد ♥️</p>
+
+      <div class="counter-grid">
+        <div class="counter-box"><span class="counter-num" id="yearsVal">0</span><span class="counter-label">السنوات</span></div>
+        <div class="counter-box"><span class="counter-num" id="monthsVal">0</span><span class="counter-label">الأشهر</span></div>
+        <div class="counter-box"><span class="counter-num" id="daysVal">0</span><span class="counter-label">الأيام</span></div>
+        <div class="counter-box"><span class="counter-num" id="hoursVal">0</span><span class="counter-label">الساعات</span></div>
+        <div class="counter-box"><span class="counter-num" id="minutesVal">0</span><span class="counter-label">الدقائق</span></div>
+        <div class="counter-box"><span class="counter-num" id="secondsVal">0</span><span class="counter-label">الثواني</span></div>
+      </div>
+
+      <div class="start-date-badge">2026 / 10 / 17 ♥️</div>
+
+      <!-- مشغل الأغنية -->
+      <div class="pro-audio-player" id="audioPlayerCard">
+        <audio id="bgMusic" src="https://res.cloudinary.com/vtc84ghj/video/upload/f_auto,q_auto/v1795372324/heartlink_templates/ptscpyandbrnhuspzvk3.mp4" preload="none" loop></audio>
+
+        <div class="player-top-row">
+          <div class="player-track-info">
+            <div class="vinyl-disc"></div>
+            <div class="track-text">
+              <span class="track-title">أغنيتنا الخاصة ♥️</span>
+              <span class="track-subtitle">مهداه ليكي يروحي</span>
+            </div>
+          </div>
+          <div class="equalizer" aria-hidden="true">
+            <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+          </div>
+        </div>
+
+        <div class="player-controls-row">
+          <button type="button" class="player-btn" id="playPauseBtn" aria-label="Play or Pause">
+            <svg id="playIcon" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+            <svg id="pauseIcon" viewBox="0 0 24 24" style="display:none;"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+          </button>
+
+          <div class="progress-wrapper">
+            <input type="range" id="seekSlider" class="seek-slider" min="0" max="100" value="0" step="0.1" />
+            <div class="time-stamps">
+              <span id="currentTimeEl">00:00</span>
+              <span id="durationTimeEl">00:00</span>
+            </div>
+          </div>
+
+          <button type="button" class="player-btn mute-btn" id="muteBtn" aria-label="Mute or Unmute">
+            <svg id="volOnIcon" viewBox="0 0 24 24">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+            <svg id="volOffIcon" viewBox="0 0 24 24" style="display:none;">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+              <line x1="17" y1="9" x2="23" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <span class="divider-icon">♥️</span>
+        <span class="divider-line"></span>
+      </div>
+
+      <h3 class="our-photos-title">صورنا</h3>
+
+      <div class="photos-list">
+        <div class="photo-card">
+          <div class="photo-frame"><img src="https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372296/heartlink_templates/qpa1u5cljdpikm8rfm83.jpg" alt="صورتنا 1" loading="lazy" decoding="async" /></div>
+          <div class="photo-caption">ب</div>
+        </div>
+        <div class="photo-card">
+          <div class="photo-frame"><img src="https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372300/heartlink_templates/lm7kbkpayoev3rvxkr2e.jpg" alt="صورتنا 2" loading="lazy" decoding="async" /></div>
+          <div class="photo-caption">ح</div>
+        </div>
+        <div class="photo-card">
+          <div class="photo-frame"><img src="https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372300/heartlink_templates/xexri1m4hru1xbrx8v06.jpg" alt="صورتنا 3" loading="lazy" decoding="async" /></div>
+          <div class="photo-caption">ب</div>
+        </div>
+        <div class="photo-card">
+          <div class="photo-frame"><img src="https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372303/heartlink_templates/yv6l5xzsbgtn4cxayidh.jpg" alt="صورتنا 4" loading="lazy" decoding="async" /></div>
+          <div class="photo-caption">ك</div>
+        </div>
+        <div class="photo-card final-love-card">
+          <div class="photo-frame"><img src="https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372303/heartlink_templates/dnpummh2cxuu0umcqmmt.jpg" alt="صورتنا 5" loading="lazy" decoding="async" /></div>
+          <div class="photo-caption">بحبك</div>
+        </div>
+      </div>
+
+      <div class="final-surprise-wrap">
+        <button type="button" class="surprise-btn" id="surpriseBtn">رسالة أخيرة ليكي 💌</button>
+        <div class="final-wish-card" id="finalWishCard">
+          <p>1.بحبك عشان ضحكتك بتنور حياتي♥
+2.بحبك عشان صوتك اجمل لحن ♥
+3.بحبك عشان عيونك بتسحرني♥
+4.بحبك عشان قلبك احن قلب♥
+5.بحبك عشان وجودك امان♥
+6.بحبك عشان كلامك راحه♥
+7.بحبك عشان انت اجمل اختيار ♥
+8.بحبك عشان انت سندي♥
+9.بحبك عشان انت فرحتي♥
+10.بحبك عشان بتفهمني من غير كلام♥
+11.بحبك عشان انت اجمل هديه ربنا بعتها♥
+12.بحبك عشان معاك بشوف الحياه وردي ♥️
+13.بحبك عشان انت السبب ف سعادتي♥
+14.بحبك عشان انت كل يوم دافع♥
+15.بحبك عشان طيبتك مفيش زيها♥
+16.بحبك عشان انت بتسامح بسرعه♥
+17.بحبك عشان انت صديقي قبل ماتكون حبيبي♥️
+18.بحبك عشان وجودك بيخليني اقوي♥️
+19.بحبك عشان انت بتحسسني اني كويسه دايما♥️
+20.بحبك عشان انت اكتر حد بيخاف عليا♥
+21.بحبك عشان كلامك كله صدق♥
+22.بحبك عشان بتدعمني ف ضعفي♥
+23.بحبك عشان انت سبب ضحكتي ♥
+24.بحبك عشان انت سبب هدوئي♥
+25.بحبك عشان معاك بحس بالدنيا كلها ♥
+26.بحبك عشان انت عمري♥
+27.بحبك عشان انت كل احلامي♥
+28.بحبك عشان انت بتغير يومي♥
+29.بحبك عشان انت الي بستناه كل يوم♥
+30.بحبك عشان معاك مبسوطةة دايما♥
+31.بحبك عشان نظرتك بتدوبني♥
+32.بحبك عشان انت اجمل فرحه♥
+33.بحبك عشان انت راحتي الحقيقه♥
+34.بحبك عشان بتخليني انسا همومي♥
+35.بحبك عشان انت بتحبيني بجد♥
+36.بحبك عشان انت احلي حظ ف حياتي♥
+37.بحبك عشان انت ملاكي ♥
+38.بحبك عشان انت سبب طاقتي♥
+39.بحبك عشان انت سبب فهمي لدين♥
+40.بحبك عشان بتخليني احس اني مميزة♥
+41.بحبك عشان انت نور عيني ♥
+42.بحبك عشان انت اجمل قمر♥
+43.بحبك عشان معاك مفيش ملل♥
+44.بحبك عشان انت كل يوم جديد ♥
+45.بحبك عشان حبك حقيقي♥
+46.بحبك عشان انت ضهري وسندي♥
+47.بحبك عشان انت سبب نجاحي♥
+48.بحبك عشان انت اجمل نصيب♥
+49.بحبك عشان انت اغلي حاجه ♥
+50.بحبك عشان وجودك معايا رحمه♥
+51.بحبك عشان انت الي بتحس بيا♥
+52.بحبك عشان انت فرحه قلبي♥
+53.بحبك عشان بتخلي الدنيا حلوه♥
+54.بحبك عشان مفيش زيك اتنين♥
+55.بحبك عشان بتغلط وبتصلح ♥
+56.بحبك عشان حبك اجمل حاجه حصلتلي♥
+57.بحبك عشان انت اجمل صدفه♥
+58.بحبك عشان انت بتلهيني♥
+59.بحبك عشان انت بتضحك ع قلبي♥
+60.بحبك عشان انت سبب تفاؤلي♥
+61.بحبك عشان انت الي معايا ف الضيق♥️
+62.بحبك عشان انت الي معايا ف الفرح♥️
+63.بحبك عشان حبك عمره مخلاني وحيدة♥
+64.بحبك عشان انت بتديني طاقه ايجابيه♥
+65.بحبك عشان معاك كل حاجه بتتحل♥
+66.بحبك عشان انت بتخليني اؤمن بالحب♥
+67.بحبك عشان بحس إنك من نصيبي المكتوب ♥
+68.بحبك عشان بتحفزيني أكون أحسن ♥
+69.بحبك عشان شكلك في عيني دايما حلو ♥️
+70.بحبك عشان بحس إن قلبي في امان معاك ♥️
+71.بحبك عشان بتحب تشارك تفاصيل يومي♥️
+72.بحبك عشان عتابك حب مش زعل♥️
+73.عشان بتصالحيني دايما ♥️
+74.بحبك عشان بحس إني طفلة بريئة وانا بحب ♥️
+75.بحبك عشان لو بعدنا شويه، قلبي بيشتاقلك أوي ♥️
+76.بحبك عشان ضحكتك علاج لأي هم♥️
+77.بحبك عشان بحب اكون سبب فرحتك♥️
+87.بحبك عشان فيك كل الي كنت بدور عليه ♥️
+79.بحبك عشان بغير من اي حد يشوفك♥️
+80.بحبك عشان مفيش لحظة ببطل احبك فيها♥️
+81.بحبك عشان بتعرف تحب صح♥️
+82.بحبك عشان صوتك الموسيقي المفضّلة بالنسبالي ♥️
+83.بحبك عشان دايما جمبك بحس اني مهمة ♥️
+84.بحبك عشان حبك مش شبه اي حب♥️
+85.بحبك عشان بتحميني من الدنيا كلها ♥️
+86.بحبك عشان بعيوني انت ملاك♥
+87.بحبك عشان عينك بتحكي كلام كتير ♥️
+88.بحبك عشان انت اكتر حد فهمني ♥️
+89.بحبك عشان مبقدرش ابطل تفكير فيك♥️
+90.بحبك عشان لما بسكت، عارفة انك فاهمني ♥️
+91.بحبك عشان بحب نبرتك لما تقول اسمي ♥️
+92.بحبك عشان انت دايما معايا حتي لو مش جمبي ♥️
+93.بحبك عشان بتغير مزاجي بنظرة♥️
+94.بحبك عشان كل يوم بيعدي معاك بيتكتب في قلبي ♥️
+95.بحبك عشان بتعرف تواسيني بكلمة♥️
+96.بحبك عشان بتحب تخليني سعيده حتي وانت تعبان ♥️
+97.بحبك عشان مفيش لحظة ندمت إني عرفتك♥️
+98.بحبك عشان انت الشخص الي بدعيله دايما♥️
+99.بحبك عشان حبك نادر و غالي
+100. بحبك عشان ببساطة...  "انا بحبك𝐼𝑜𝑣𝑒 𝑌𝑜𝑢 𝑆𝑜 𝑀𝑢𝑐ℎ 𝑌𝑜𝑢 𝐴𝑟𝑒 𝑇ℎ𝑒 𝑚𝑜𝑠𝑡 𝑃𝑟𝑒𝑐𝑖𝑜𝑢𝑠 𝑇ℎ𝑖𝑛𝑔 𝑖𝑛 𝑀𝑦 𝐿𝑖𝑓𝑒 𝑀𝑦 𝑙𝑖𝑓𝑒 𝑀𝑦 ℎ𝑒𝑎𝑟𝑡 𝑀𝑦 𝑙𝑜𝑣𝑒</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const PASSWORD = '1';
+      const scene = document.getElementById('scene');
+      const form = document.getElementById('secretForm');
+      const input = document.getElementById('secretInput');
+      const btn = document.getElementById('submitBtn');
+      const openCounterBtn = document.getElementById('openCounterBtn');
+      const counterPage = document.getElementById('counterPage');
+
+      const FULL_MESSAGE = "بصي يست البنات دي رساله مني ليكي\nانا اكتر واحد ف الدنيا دي بخاف عليكي من اي حاجه بخاف عليكي من عيون الناس ليكي بحبك حب عمري م كنت أتوقعه بحب فيكي حنيتك و طيبه قلبك و شكلك بحبو اوي و بجد انتي حلوه اوي ي احلى وزه ف حياتي بحبك بحب اليوم ال عرفتك فيه بحب فيكي طبعك بحب فيكي كل حاجه بتممنا من ربنا يخليكي ليا بجد علشان مقدرش اعيش من دونك ختي حياتي معاك ختي كل حاجه معاك و ربنا م يحرمني منك يعمري و ربنا يسعدنا ف حياتنا الايام الجايه ربنا يخليكي ليا ي حته من عمري ♥️♥️";
+      const typedTextEl = document.getElementById('typedText');
+      const typingCursor = document.getElementById('typingCursor');
+      const skipTypingBtn = document.getElementById('skipTypingBtn');
+      const messageScrollBox = document.getElementById('messageScrollBox');
+      let typingTimer = null;
+      let charIndex = 0;
+
+      function startTypewriterEffect() {
+        typedTextEl.textContent = '';
+        charIndex = 0;
+        typingCursor.classList.remove('hidden');
+        skipTypingBtn.classList.remove('hidden');
+
+        function typeNextChar() {
+          if (charIndex < FULL_MESSAGE.length) {
+            typedTextEl.textContent += FULL_MESSAGE.charAt(charIndex++);
+            messageScrollBox.scrollTop = messageScrollBox.scrollHeight;
+            typingTimer = setTimeout(typeNextChar, 30);
+          } else {
+            finishTypewriterEffect();
+          }
+        }
+        typeNextChar();
+      }
+
+      function finishTypewriterEffect() {
+        if (typingTimer) { clearTimeout(typingTimer); typingTimer = null; }
+        typedTextEl.textContent = FULL_MESSAGE;
+        typingCursor.classList.add('hidden');
+        skipTypingBtn.classList.add('hidden');
+      }
+
+      skipTypingBtn.addEventListener('click', finishTypewriterEffect);
+
+      const bgMusic = document.getElementById('bgMusic');
+      const audioPlayerCard = document.getElementById('audioPlayerCard');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const playIcon = document.getElementById('playIcon');
+      const pauseIcon = document.getElementById('pauseIcon');
+      const seekSlider = document.getElementById('seekSlider');
+      const currentTimeEl = document.getElementById('currentTimeEl');
+      const durationTimeEl = document.getElementById('durationTimeEl');
+      const muteBtn = document.getElementById('muteBtn');
+      const volOnIcon = document.getElementById('volOnIcon');
+      const volOffIcon = document.getElementById('volOffIcon');
+
+      let isUnlocked = false;
+
+      const particlesContainer = document.getElementById('ambientParticles');
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < 10; i++) {
+        const p = document.createElement('span');
+        p.className = 'gold-particle';
+        const size = (Math.random() * 3.5 + 2.5).toFixed(1);
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = (i * 10 + Math.random() * 6) + '%';
+        p.style.animationDuration = (Math.random() * 7 + 8) + 's';
+        p.style.animationDelay = (-Math.random() * 8) + 's';
+        frag.appendChild(p);
+      }
+      particlesContainer.appendChild(frag);
+
+      function triggerUnlockAnimation() {
+        if (isUnlocked) return;
+        isUnlocked = true;
+        input.blur();
+        btn.classList.add('pressed');
+        scene.classList.add('anticipate');
+
+        setTimeout(() => { btn.classList.remove('pressed'); scene.classList.add('flap-open'); }, 180);
+        setTimeout(() => { scene.classList.add('extract-letter'); }, 580);
+        setTimeout(() => { scene.classList.add('present-letter'); }, 1150);
+        setTimeout(() => { startTypewriterEffect(); }, 1500);
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (input.value.trim().toLowerCase() === PASSWORD) {
+          triggerUnlockAnimation();
+        } else {
+          form.classList.remove('error');
+          void form.offsetWidth;
+          form.classList.add('error');
+        }
+      });
+
+      function formatTime(sec) {
+        if (!isFinite(sec) || sec < 0) return '00:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      function syncPlayUI(isPlaying) {
+        audioPlayerCard.classList.toggle('playing', isPlaying);
+        playIcon.style.display = isPlaying ? 'none' : 'block';
+        pauseIcon.style.display = isPlaying ? 'block' : 'none';
+      }
+
+      openCounterBtn.addEventListener('click', function () {
+        finishTypewriterEffect();
+        scene.classList.add('fade-out');
+        bgMusic.play().then(() => syncPlayUI(true)).catch(() => syncPlayUI(false));
+
+        setTimeout(() => {
+          counterPage.classList.add('active');
+          counterPage.setAttribute('aria-hidden', 'false');
+          initScrollReveal();
+        }, 280);
+      });
+
+      playPauseBtn.addEventListener('click', () => bgMusic.paused ? bgMusic.play().catch(() => {}) : bgMusic.pause());
+      bgMusic.addEventListener('play', () => syncPlayUI(true));
+      bgMusic.addEventListener('pause', () => syncPlayUI(false));
+      bgMusic.addEventListener('loadedmetadata', () => { durationTimeEl.textContent = formatTime(bgMusic.duration); });
+      bgMusic.addEventListener('timeupdate', () => {
+        currentTimeEl.textContent = formatTime(bgMusic.currentTime);
+        if (bgMusic.duration) seekSlider.value = (bgMusic.currentTime / bgMusic.duration) * 100;
+      });
+      seekSlider.addEventListener('input', () => {
+        if (bgMusic.duration) bgMusic.currentTime = (seekSlider.value / 100) * bgMusic.duration;
+      });
+      muteBtn.addEventListener('click', () => {
+        bgMusic.muted = !bgMusic.muted;
+        volOnIcon.style.display = bgMusic.muted ? 'none' : 'block';
+        volOffIcon.style.display = bgMusic.muted ? 'block' : 'none';
+      });
+
+      function initScrollReveal() {
+        const revealElements = document.querySelectorAll('.photo-card');
+        if (!('IntersectionObserver' in window)) {
+          revealElements.forEach((el) => el.classList.add('revealed'));
+          return;
+        }
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { root: counterPage, threshold: 0.12 });
+        revealElements.forEach((el) => observer.observe(el));
+      }
+
+      const surpriseBtn = document.getElementById('surpriseBtn');
+      const finalWishCard = document.getElementById('finalWishCard');
+
+      function launchHeartRain() {
+        const symbols = ['♥️', '❤️', '✨', '💖'];
+        for (let i = 0; i < 18; i++) {
+          const heart = document.createElement('span');
+          heart.className = 'falling-heart';
+          heart.textContent = symbols[i % symbols.length];
+          heart.style.left = (Math.random() * 92 + 4) + 'vw';
+          heart.style.fontSize = (Math.random() * 14 + 16) + 'px';
+          heart.style.animationDuration = (Math.random() * 2 + 2.4) + 's';
+          heart.style.animationDelay = (Math.random() * 1.1) + 's';
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 5000);
+        }
+      }
+
+      surpriseBtn.addEventListener('click', function () {
+        finalWishCard.classList.add('show');
+        launchHeartRain();
+        setTimeout(() => finalWishCard.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+      });
+
+      const startDate = new Date(2026, 9, 17, 0, 0, 0);
+      const els = {
+        y: document.getElementById('yearsVal'),
+        mo: document.getElementById('monthsVal'),
+        d: document.getElementById('daysVal'),
+        h: document.getElementById('hoursVal'),
+        m: document.getElementById('minutesVal'),
+        s: document.getElementById('secondsVal')
+      };
+
+      function updateExactCounter() {
+        const now = new Date();
+        if (now < startDate) {
+          els.y.textContent = els.mo.textContent = els.d.textContent = '0';
+          els.h.textContent = els.m.textContent = els.s.textContent = '00';
+          return;
+        }
+        let years = now.getFullYear() - startDate.getFullYear();
+        let months = now.getMonth() - startDate.getMonth();
+        let days = now.getDate() - startDate.getDate();
+        let hours = now.getHours() - startDate.getHours();
+        let minutes = now.getMinutes() - startDate.getMinutes();
+        let seconds = now.getSeconds() - startDate.getSeconds();
+
+        if (seconds < 0) { seconds += 60; minutes--; }
+        if (minutes < 0) { minutes += 60; hours--; }
+        if (hours < 0) { hours += 24; days--; }
+        if (days < 0) {
+          days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+          months--;
+        }
+        if (months < 0) { months += 12; years--; }
+
+        els.y.textContent = years;
+        els.mo.textContent = months;
+        els.d.textContent = days;
+        els.h.textContent = String(hours).padStart(2, '0');
+        els.m.textContent = String(minutes).padStart(2, '0');
+        els.s.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateExactCounter();
+      setInterval(updateExactCounter, 1000);
+    })();
+  </script>
+
+<script defer src="/scripts/image-compat.js"></script>
+<script defer src="/scripts/template-bridge.js"></script>
+</body>
+</html>

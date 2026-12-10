@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حكايتنا القمر ❤</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --ios-red: #ff3b30;
+      --ios-red-2: #ff5e57;
+      --ios-red-3: #ff8a80;
+      --ios-pink: #ff2d55;
+      --ios-white: #fdfdfd;
+      --ios-text: #ffffff;
+      --ios-subtext: rgba(255,255,255,.72);
+      --ios-black: #09090d;
+      --ios-deep: #120608;
+      --ios-card: rgba(255,255,255,.09);
+      --ios-card-2: rgba(255,255,255,.06);
+      --ios-border: rgba(255,255,255,.14);
+      --ios-glow: rgba(255,59,48,.28);
+      --ios-shadow: 0 20px 60px rgba(0,0,0,.45);
+      --gold-soft: #f4d3b2;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+      color: var(--ios-text);
+      background:
+        radial-gradient(1200px 700px at 15% 10%, rgba(255,59,48,.20), transparent 60%),
+        radial-gradient(1000px 650px at 85% 15%, rgba(255,45,85,.15), transparent 60%),
+        radial-gradient(900px 650px at 50% 100%, rgba(255,138,128,.12), transparent 60%),
+        linear-gradient(180deg, #180507 0%, #0c0b10 38%, #050507 100%);
+    }
+
+    body {
+      position: relative;
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: .9;
+    }
+
+    .bg-blur {
+      position: fixed;
+      inset: -120px;
+      z-index: -1;
+      pointer-events: none;
+      filter: blur(70px);
+      opacity: .9;
+      background:
+        radial-gradient(450px 340px at 18% 20%, rgba(255,59,48,.18), transparent 65%),
+        radial-gradient(420px 320px at 82% 18%, rgba(255,45,85,.18), transparent 65%),
+        radial-gradient(450px 360px at 50% 85%, rgba(255,138,128,.12), transparent 65%);
+      animation: bgFloat 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgFloat {
+      0% { transform: translate3d(-1%, -1%, 0) scale(1.02); }
+      100% { transform: translate3d(1.5%, 1%, 0) scale(1.06); }
+    }
+
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      border: 1px solid var(--ios-border);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      box-shadow: var(--ios-shadow);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px) scale(.96);
+      transition: all 1.1s cubic-bezier(.22,1,.36,1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    section {
+      display: none;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* الصفحة الأولى */
+    #page1 {
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .hero-shell {
+      width: min(100%, 460px);
+      padding: 26px 22px 22px;
+      border-radius: 38px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-shell::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(255,59,48,.15), transparent 40%),
+        radial-gradient(circle at 75% 70%, rgba(255,45,85,.14), transparent 44%);
+      filter: blur(24px);
+      z-index: 0;
+    }
+
+    .hero-shell > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .profile-img {
+      width: 168px;
+      height: 168px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255,255,255,.22);
+      box-shadow:
+        0 0 0 8px rgba(255,255,255,.04),
+        0 0 40px rgba(255,59,48,.22),
+        0 20px 40px rgba(0,0,0,.35);
+      margin-bottom: 24px;
+      animation: float 4.6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hero-title {
+      margin: 0 0 14px;
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #fff, #ffd1cc, #ff8a80);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -.5px;
+    }
+    /* تعديل خاص للإيموجي داخل العناوين الملونة */
+    .hero-title .emoji-fix, .section-title .emoji-fix {
+      -webkit-text-fill-color: initial;
+      background: none;
+      display: inline-block;
+    }
+
+    .msg-box {
+      min-height: 68px;
+      padding: 20px 24px;
+      border-radius: 28px;
+      margin-bottom: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 10px 30px rgba(0,0,0,.22);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #typing-text {
+      font-size: 1.22rem;
+      color: #fff;
+      font-weight: 800;
+      text-shadow: 0 0 12px rgba(255,59,48,.30);
+    }
+
+    .main-btn {
+      border: none;
+      padding: 15px 42px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease, opacity .25s ease;
+      color: #fff;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.06)),
+        linear-gradient(135deg, var(--ios-red-3), var(--ios-red-2), var(--ios-pink));
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.18),
+        0 12px 28px rgba(255,59,48,.28);
+    }
+
+    .main-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.18),
+        0 16px 34px rgba(255,59,48,.36);
+    }
+
+    .main-btn:active {
+      transform: scale(.98);
+    }
+
+    /* الصفحة الثانية */
+    #page2 {
+      padding: 42px 16px 60px;
+      text-align: center;
+    }
+
+    .section-wrap {
+      width: min(100%, 460px);
+      margin: 0 auto;
+    }
+
+    .section-title {
+      margin: 0 0 28px;
+      font-size: 1.85rem;
+      font-weight: 900;
+      letter-spacing: -.4px;
+      color: #fff;
+      text-shadow: 0 0 16px rgba(255,59,48,.20);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #fff, #ffd5d0, #ff8a80);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .counter-card {
+      padding: 16px 8px 14px;
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 12px 28px rgba(0,0,0,.22);
+    }
+
+    .counter-card::before {
+      content: "";
+      position: absolute;
+      inset: -30px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,59,48,.15), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(255,138,128,.12), transparent 45%);
+      filter: blur(18px);
+      z-index: 0;
+    }
+
+    .counter-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .num {
+      display: block;
+      font-size: 1.95rem;
+      line-height: 1;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 0 14px rgba(255,59,48,.24);
+    }
+
+    .label {
+      margin-top: 6px;
+      display: block;
+      font-size: .72rem;
+      color: rgba(255,255,255,.74);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 800;
+    }
+
+    .caption-line {
+      margin: 24px 0;
+      font-style: italic;
+      font-weight: 700;
+      color: #ffc2bb;
+      opacity: .92;
+      font-size: 1rem;
+    }
+
+    .ios-player {
+      border-radius: 30px;
+      padding: 14px 16px;
+      margin: 28px auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      border: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 15px 35px rgba(0,0,0,.28);
+    }
+
+    .player-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.08);
+      color: #ffb2aa;
+      flex-shrink: 0;
+    }
+
+    .player-info {
+      text-align: right;
+      flex-grow: 1;
+      min-width: 0;
+    }
+
+    .song-title {
+      color: #fff;
+      font-weight: 900;
+      font-size: .96rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .song-sub {
+      color: rgba(255,255,255,.66);
+      font-size: .76rem;
+      margin-top: 3px;
+      font-weight: 700;
+    }
+
+    .play-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.06)),
+        linear-gradient(135deg, var(--ios-red-3), var(--ios-red-2), var(--ios-pink));
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: .25s ease;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.15),
+        0 10px 24px rgba(255,59,48,.28);
+      flex-shrink: 0;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .photo-container {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+      border-radius: 30px;
+      overflow: hidden;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 18px 40px rgba(0,0,0,.35);
+      backdrop-filter: blur(14px);
+    }
+
+    .img-frame {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: saturate(110%) contrast(103%);
+    }
+
+    .photo-overlay-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 18px 16px 16px;
+      background: linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.12) 100%);
+      text-align: center;
+    }
+
+    .photo-date {
+      color: #ffd2c9;
+      font-weight: 900;
+      font-size: 1.05rem;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .photo-desc {
+      color: #fff;
+      font-size: .95rem;
+      font-style: italic;
+      text-shadow: 0 2px 8px rgba(0,0,0,.7);
+    }
+
+    /* الصفحة الثالثة */
+    #page3 {
+      padding: 62px 18px 80px;
+      text-align: center;
+    }
+
+    .memory-container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .memory-item {
+      margin-bottom: 34px;
+      padding: 12px;
+      border-radius: 30px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      border: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 18px 42px rgba(0,0,0,.38);
+      transition: .45s cubic-bezier(.22,1,.36,1);
+    }
+
+    .memory-item:hover {
+      transform: translateY(-8px) scale(1.015);
+      border-color: rgba(255,138,128,.45);
+      box-shadow: 0 22px 52px rgba(255,59,48,.18);
+    }
+
+    .memory-img {
+      width: 100%;
+      height: auto;
+      border-radius: 22px;
+      display: block;
+      transition: .45s ease;
+      filter: brightness(.96) saturate(108%);
+    }
+
+    .memory-text {
+      margin: 16px 8px 10px;
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-align: center;
+      text-shadow: 0 2px 10px rgba(0,0,0,.45);
+    }
+
+    /* الصفحة الرابعة */
+    #page4 {
+      min-height: 100vh;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 18px;
+      box-sizing: border-box;
+      position: relative;
+      z-index: 10;
+    }
+
+    .eid-container {
+      max-width: 560px;
+      width: 100%;
+      padding: 36px 24px;
+      border-radius: 34px;
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      border: 1px solid rgba(255,255,255,.15);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.08),
+        0 20px 60px rgba(0,0,0,.45),
+        0 0 40px rgba(255,59,48,.10);
+      animation: fadeIn 1.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(26px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .eid-title {
+      color: #fff;
+      font-size: 2rem;
+      margin-bottom: 24px;
+      text-align: center;
+      font-weight: 900;
+      text-shadow: 0 0 16px rgba(255,59,48,.25);
+    }
+
+    .eid-content {
+      line-height: 1.95;
+      font-size: 1.04rem;
+      text-align: right;
+      color: rgba(255,255,255,.94);
+      font-weight: 500;
+    }
+
+    .eid-highlight {
+      color: #ffb0a8;
+      font-weight: 900;
+    }
+
+    .eid-final {
+      text-align: center;
+      font-weight: 900;
+      font-size: 1.18rem;
+      color: var(--gold-soft);
+      margin-top: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .hero-title { font-size: 1.7rem; }
+      .profile-img { width: 145px; height: 145px; }
+      .num { font-size: 1.65rem; }
+      .memory-text { font-size: 1.03rem; }
+      .eid-title { font-size: 1.7rem; }
+      .eid-content { font-size: .98rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-blur"></div>
+  <canvas id="particles"></canvas>
+
+  <section id="page1" style="display: flex;">
+    <div class="hero-shell glass">
+      <img src="https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795371396/heartlink_tpl8/nla4vfznowxgs4wowjwq.jpg" alt="حكايتنا القمر" class="profile-img">
+      <h1 class="hero-title"><span class="gradient-text">حكايتنا القمر</span> <span class="emoji-fix">❤</span></h1>
+      <div class="msg-box">
+        <div id="typing-text"></div>
+      </div>
+      <button id="start-btn" class="main-btn" style="display: none;" onclick="goToPage2()">دوسي هنا ❤</button>
+    </div>
+  </section>
+
+  <section id="page2">
+    <div class="section-wrap">
+      <h2 class="section-title reveal"><span class="gradient-text">من وقت ما عرفت القمر</span><span class="emoji-fix">❤🙈</span></h2>
+
+      <div class="timer-grid reveal">
+        <div class="counter-card"><span class="num" id="y">0</span><span class="label">سنين</span></div>
+        <div class="counter-card"><span class="num" id="mo">0</span><span class="label">شهور</span></div>
+        <div class="counter-card"><span class="num" id="d">0</span><span class="label">أيام</span></div>
+        <div class="counter-card"><span class="num" id="h">00</span><span class="label">ساعات</span></div>
+        <div class="counter-card"><span class="num" id="m">00</span><span class="label">دقائق</span></div>
+        <div class="counter-card"><span class="num" id="s">00</span><span class="label">ثواني</span></div>
+      </div>
+
+      <p class="caption-line reveal">كل ثانية معاكي هيا عمر❤🫂</p>
+
+      <div class="ios-player reveal">
+        <button class="play-btn" onclick="togglePlay()" id="pBtn" aria-label="تشغيل أو إيقاف الأغنية"><i class="fa-solid fa-play"></i></button>
+        <div class="player-info">
+          <div class="song-title">أغنيتنا القمر</div>
+          <div class="song-sub">شغالة دلوقتي ليكي 🌚❤</div>
+        </div>
+        <div class="player-icon"><i class="fa-solid fa-music"></i></div>
+      </div>
+
+      <div class="photo-container reveal">
+        <img src="https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795371396/heartlink_tpl8/nla4vfznowxgs4wowjwq.jpg" alt="بداية حكايتنا" class="img-frame" loading="lazy">
+        <div class="photo-overlay-caption">
+          <span class="photo-date">24/8/2024</span>
+          <span class="photo-desc">من يوم ما عرفتك وحياتي اتغيرت❤🫂</span>
+        </div>
+      </div>
+
+      <div style="margin-top: 44px; padding-bottom: 40px;" class="reveal">
+        <button id="toPage3Btn" class="main-btn" onclick="goToPage3()">اضغطي هنا❤🤭</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="page3">
+    <h1 class="reveal section-title" style="font-size:2.35rem; margin-bottom:42px;"><span class="gradient-text">ذكرياتنا</span> <span class="emoji-fix">🌚❤</span></h1>
+
+    <div class="memory-container">
+      <div class="memory-item reveal">
+        <img src="https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795371397/heartlink_tpl8/qam2lrffnln2y4k13pkk.jpg" alt="أحلى صدفة في حياتي" class="memory-img" loading="lazy">
+        <p class="memory-text">أحلى صدفة في حياتي ❤</p>
+      </div>
+
+      <div class="memory-item reveal">
+        <img src="https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795371399/heartlink_tpl8/ed4enh0gycq0yll1lbdr.jpg" alt="ذكرياتنا 2" class="memory-img" loading="lazy">
+        <p class="memory-text">بموت فيكى يا ام ليال♥️🫀</p>
+      </div>
+
+      <div class="memory-item reveal">
+        <img src="https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795371401/heartlink_tpl8/mbt2pijef5p5emuvx8ts.jpg" alt="ذكرياتنا 3" class="memory-img" loading="lazy">
+        <p class="memory-text">هفضل سندك فى كل وقت🫂❤</p>
+      </div>
+
+      <div class="memory-item reveal">
+        <img src="https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795371402/heartlink_tpl8/wkid6l7slj8f4aiz8mx1.jpg" alt="ذكرياتنا 4" class="memory-img" loading="lazy">
+        <p class="memory-text">بحب تفاصيلك كلها♥️ ومش هسيبك ابدا🫂</p>
+      </div>
+
+      <div class="memory-item reveal">
+        <img src="https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795371403/heartlink_tpl8/smn9gju8neljinzgkdiv.jpg" alt="ذكرياتنا 5" class="memory-img" loading="lazy">
+        <p class="memory-text">هكون دايما امانك وجنبك🫂🫀</p>
+      </div>
+
+      <div class="memory-item reveal">
+        <img src="https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795371409/heartlink_tpl8/l9p40jamidijopt0097r.jpg" alt="ذكرياتنا 6" class="memory-img" loading="lazy">
+        <p class="memory-text">بحبك اوي❤💋</p>
+      </div>
+    </div>
+
+    <div style="text-align:center; padding-bottom:70px;">
+      <button class="main-btn reveal" onclick="goToPage4()">حاجة اخيرة ليكي 🙈</button>
+    </div>
+  </section>
+
+  <section id="page4">
+    <div class="eid-container">
+      <h2 class="eid-title">يا بسبوستي 🥰</h2>
+      <div class="eid-content">
+        بمناسبة إن العيد قرب، حبيت أقولك إني داخل العيد وأنا معايا أحلى بنت وأجمل بنت عرفتها في حياتي ❤️ <br><br>
+        <span class="eid-highlight">أول عيد لينا مع بعض</span>، ودي حاجة مفرحاني ومخلية العيد ليه طعم تاني خالص معاكِ 🌙✨<br><br>
+        كل عيد وإنتي عيدي ومعايا ❤️ وكل عيد وإنتي فرحتي وضحكتي وحاجتي الحلوة في الدنيا 💫 ربنا يخليكي ليا دايمًا وما يحرمنيش منك أبدًا 🤲 بجد أنا بحبك أوي 🥹 <br><br>
+        إنتي بتفهمي كلامي من غير ما أتكلم أصلاً، ودايمًا عايزك تبقي أحسن من أي حد… حتى لو مني أنا، عشان إنتي تستاهلي كل حاجة حلوة في الدنيا 🌹 <br><br>
+        إنتي بجد كل حاجة ليا، وإحنا الاتنين واحد 🤍 وأنا عارف إني بزعلِك كتير وبضايقك أوقات 😔 بس والله ما بيكون قصدي أزعلك أبدًا. حقك عليا يا نور عيني 🫶 وأوعدك أحاول أبقى أحسن عشانك دايمًا 💖<br><br>
+        <div class="eid-final">
+          كل سنة وإنتي طيبة يا بطايتي 🐣💕<br>
+          وكل عيد وإنتي معايا ومنورة حياتي ❤😍
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 30px;">
+        <button class="main-btn" onclick="location.reload()">بحبك ❤</button>
+      </div>
+    </div>
+  </section>
+
+  <audio id="music" loop preload="metadata" src="https://res.cloudinary.com/vtc84ghj/video/upload/v1795371411/heartlink_tpl8/nz1wf8yteyxs1cf7ri17.mp3"></audio>
+
+  <script>
+    const textChars = Array.from("متفكريش كتير وخشي❤🙈");
+    const typingElement = document.getElementById('typing-text');
+    const startBtn = document.getElementById('start-btn');
+    const musicEl = document.getElementById('music');
+    const playBtnEl = document.getElementById('pBtn');
+    let index = 0;
+    let typingStarted = false;
+    let counterTimer = null;
+
+    function syncPlayBtn() {
+      if (!playBtnEl || !musicEl) return;
+      playBtnEl.innerHTML = musicEl.paused
+        ? '<i class="fa-solid fa-play"></i>'
+        : '<i class="fa-solid fa-pause"></i>';
+    }
+
+    if (musicEl) {
+      musicEl.addEventListener('play', syncPlayBtn);
+      musicEl.addEventListener('pause', syncPlayBtn);
+      musicEl.addEventListener('ended', syncPlayBtn);
+    }
+
+    function typeWriter() {
+      if (index < textChars.length) {
+        typingElement.textContent += textChars[index];
+        index++;
+        setTimeout(typeWriter, 75);
+      } else {
+        startBtn.style.display = 'inline-block';
+      }
+    }
+
+    function startIntroTyping() {
+      if (typingStarted) return;
+      typingStarted = true;
+      typeWriter();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', startIntroTyping, { once: true });
+    } else {
+      startIntroTyping();
+    }
+
+    const startTimestamp = new Date("2024-08-25T00:00:00").getTime();
+
+    function updateCounter() {
+      const now = new Date().getTime();
+      const diff = Math.max(0, now - startTimestamp);
+      const years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365.25));
+      const months = Math.floor((diff / (1000 * 60 * 60 * 24 * 30.44)) % 12);
+      const days = Math.floor((diff / (1000 * 60 * 60 * 24)) % 30.44);
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('y').innerText = years;
+      document.getElementById('mo').innerText = months;
+      document.getElementById('d').innerText = days;
+      document.getElementById('h').innerText = String(hours).padStart(2, '0');
+      document.getElementById('m').innerText = String(mins).padStart(2, '0');
+      document.getElementById('s').innerText = String(secs).padStart(2, '0');
+    }
+
+    function handleReveal() {
+      const reveals = document.querySelectorAll('.reveal');
+      const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+      reveals.forEach(element => {
+        if (element.offsetParent === null) return;
+        const elementTop = element.getBoundingClientRect().top;
+        if (elementTop < windowHeight + 40) {
+          element.classList.add('active');
+        }
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, { threshold: 0.05, rootMargin: '0px 0px 40px 0px' });
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    }
+
+    function goToPage2() {
+      document.getElementById('page1').style.display = 'none';
+      document.getElementById('page2').style.display = 'block';
+      if (musicEl) {
+        musicEl.play().then(syncPlayBtn).catch(syncPlayBtn);
+      }
+      if (!counterTimer) {
+        counterTimer = setInterval(updateCounter, 1000);
+      }
+      updateCounter();
+      window.scrollTo(0, 0);
+      requestAnimationFrame(handleReveal);
+      setTimeout(handleReveal, 140);
+    }
+
+    function goToPage3() {
+      document.getElementById('page2').style.display = 'none';
+      document.getElementById('page3').style.display = 'block';
+      window.scrollTo(0, 0);
+      requestAnimationFrame(handleReveal);
+      setTimeout(handleReveal, 140);
+    }
+
+    function goToPage4() {
+      document.getElementById('page3').style.display = 'none';
+      document.getElementById('page4').style.display = 'flex';
+      window.scrollTo(0, 0);
+    }
+
+    window.addEventListener('scroll', handleReveal, { passive: true });
+    window.addEventListener('touchmove', handleReveal, { passive: true });
+    window.addEventListener('resize', handleReveal, { passive: true });
+
+    function togglePlay() {
+      if (!musicEl) return;
+      if (musicEl.paused) {
+        musicEl.play().then(syncPlayBtn).catch(syncPlayBtn);
+      } else {
+        musicEl.pause();
+        syncPlayBtn();
+      }
+    }
+
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let hearts = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.onresize = resize;
+    resize();
+
+    class Heart {
+      constructor() {
+        this.reset(true);
+      }
+
+      reset(first = false) {
+        this.x = Math.random() * canvas.width;
+        this.y = first ? Math.random() * canvas.height : canvas.height + 20;
+        this.size = Math.random() * 16 + 6;
+        this.speed = Math.random() * 0.9 + 0.35;
+        this.opacity = Math.random() * 0.45 + 0.08;
+      }
+
+      draw() {
+        ctx.fillStyle = `rgba(255, 82, 82, ${this.opacity})`;
+        ctx.font = `${this.size}px serif`;
+        ctx.fillText('❤', this.x, this.y);
+      }
+
+      update() {
+        this.y -= this.speed;
+        this.x += Math.sin(this.y * 0.01) * 0.18;
+        if (this.y < -20) this.reset(false);
+      }
+    }
+
+    for (let i = 0; i < 36; i++) hearts.push(new Heart());
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      hearts.forEach(h => {
+        h.update();
+        h.draw();
+      });
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+<script>
+  window.HEARTLINK_GIFT_ID = "gift-huawei";
+</script>
+
+<script defer src="/scripts/image-compat.js"></script>
+<script defer src="/scripts/template-bridge.js"></script>
+</body>
+</html>

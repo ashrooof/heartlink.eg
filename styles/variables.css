@@ -1,0 +1,155 @@
+/* ==========================================================================
+   HeartLink Editorial Brand Design Tokens
+   Calm, tactile, modern brand system — zero neon, zero blur-blobs.
+   - Light Mode (Default): Warm Off-White #FAF9F6 + Deep Burgundy #8B1E3F
+   - Dark Mode:            Matte Charcoal #111113 + Muted Rose-Burgundy #C84368
+   - Burgundy Mode:        Matte Wine Charcoal #171013 + Muted Rose-Burgundy #C84368
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* --- Core Calm Surfaces --- */
+  --bg-primary: #FAF9F6;
+  --bg-secondary: #F3F1EC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-card: #FFFFFF;
+  --bg-surface-elevated: #F6F4EF;
+  --bg-glass: rgba(250, 249, 246, 0.86);
+  --bg-glass-strong: rgba(250, 249, 246, 0.94);
+  --bg-nav-pill: rgba(139, 30, 63, 0.08);
+
+  /* --- Single Considered Brand Accent (Refined Burgundy) --- */
+  --color-primary: #8B1E3F;
+  --color-primary-light: #A62B50;
+  --color-primary-dark: #6E1530;
+  --color-accent: #8B1E3F;
+  --color-gold: #8B1E3F;
+  --color-whatsapp: #15803D;
+  --color-success: #15803D;
+
+  /* --- Flat Refined Surfaces (No Loud Gradients) --- */
+  --gradient-primary: #8B1E3F;
+  --gradient-primary-hover: #721633;
+  --gradient-text: none;
+  --gradient-card: #FFFFFF;
+
+  /* --- High-Contrast Editorial Typography Ink --- */
+  --text-primary: #141416;
+  --text-secondary: #5A5854;
+  --text-muted: #7C7973;
+  --text-on-primary: #FAF9F6;
+
+  /* --- 1px Hairline Borders & Subtle Tactile Elevation --- */
+  --border-soft: #E6E3DC;
+  --border-accent: rgba(139, 30, 63, 0.24);
+  --border-strong: rgba(139, 30, 63, 0.45);
+  --border-subtle: #ECE9E2;
+  --shadow-card: 0 1px 2px rgba(20, 20, 22, 0.04);
+  --shadow-card-hover: 0 8px 24px -12px rgba(20, 20, 22, 0.12);
+  --shadow-glow: 0 2px 8px rgba(139, 30, 63, 0.16);
+  --shadow-glow-lg: 0 6px 18px rgba(139, 30, 63, 0.20);
+  --shadow-float: 0 10px 28px -10px rgba(20, 20, 22, 0.14);
+  --focus-ring: 0 0 0 3px rgba(139, 30, 63, 0.18);
+
+  /* --- Clean Aliases --- */
+  --hero-fade-bottom: none;
+  --hero-fade-text: none;
+  --star-color: transparent;
+  --hearty-glow: rgba(139, 30, 63, 0.14);
+  --primary: var(--color-primary);
+  --secondary: var(--color-primary-dark);
+  --accent: var(--color-accent);
+  --gold: var(--color-gold);
+  --text: var(--text-primary);
+  --text-dim: var(--text-secondary);
+  --glass-border: var(--border-soft);
+
+  /* --- Typography (Modern Arabic Editorial: IBM Plex Sans Arabic) --- */
+  --font-display: "IBM Plex Sans Arabic", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-pixel: "IBM Plex Sans Arabic", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* --- Layout & Spacing --- */
+  --container-max: 1160px;
+  --header-height-mobile: 60px;
+  --header-height-desktop: 68px;
+  --bottom-nav-height: 64px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* --- Crisp Architectural Radii --- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  /* --- Fast, Restrained Interactive Motion --- */
+  --ios-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ios-spring-bounce: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ios-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ios-dur-tap: 140ms;
+  --ios-dur-nav: 220ms;
+  --ios-dur-sheet: 240ms;
+  --ios-dur-reveal: 240ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 160ms;
+  --dur-base: 220ms;
+  --dur-slow: 280ms;
+
+  /* --- Z-Index Scale --- */
+  --z-base: 1;
+  --z-header: 900;
+  --z-bottom-nav: 920;
+  --z-hearty: 960;
+  --z-hearty-popover: 980;
+  --z-drawer: 1020;
+  --z-modal: 1060;
+  --z-preview: 1100;
+}
+
+/* ==========================================================================
+   Dark Mode — Matte Architectural Charcoal (#111113)
+   ========================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-primary: #111113;
+  --bg-secondary: #161619;
+  --bg-surface: #18181B;
+  --bg-surface-card: #18181B;
+  --bg-surface-elevated: #202024;
+  --bg-glass: rgba(17, 17, 19, 0.86);
+  --bg-glass-strong: rgba(17, 17, 19, 0.94);
+  --bg-nav-pill: rgba(200, 67, 104, 0.14);
+
+  --color-primary: #C84368;
+  --color-primary-light: #D95B7E;
+  --color-primary-dark: #A62F52;
+  --color-accent: #C84368;
+  --color-gold: #C84368;
+  --color-whatsapp: #22C55E;
+  --color-success: #22C55E;
+
+  --gradient-primary: #C84368;
+  --gradient-primary-hover: #D95B7E;
+  --gradient-text: none;
+  --gradient-card: #18181B;
+
+  --text-primary: #F4F3EE;
+  --text-secondary: #A4A39D;
+  --text-muted: #787771;
+  --text-on-primary: #FFFFFF;
+
+  --border-soft: rgba(255, 255, 255, 0.09);
+  --border-accent: rgba(200, 67, 104, 0.28);
+  --border-strong: rgba(200, 67, 104, 0.48);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-card-hover: 0 10px 28px -12px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 2px 10px rgba(0, 0, 0, 0.36);
+  --shadow-glow-lg: 0 8px 20px rgba(0, 0, 0, 0.45);
+  --shadow-float: 0 12px 32px -10px rgba(0, 0, 0, 0.62);
+  --focus-ring: 0 0 0 3px rgba(200, 67, 104, 0.24);
+}

@@ -1,88 +1,2018 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fffaf7"><meta name="description" content="HeartLink — حوّل ذكرياتكم إلى هدية رقمية تعيش معاكم.">
-<title>HeartLink — More Than a Gift</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
-:root{--bg:#fffaf7;--paper:#fff;--ink:#29201f;--muted:#8b7b78;--line:#f0e6e1;--rose:#bd6d76;--rose2:#9f4f5c;--soft:#f9eeec;--gold:#b68a59;--shadow:0 18px 55px #57352a12;--radius:24px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo, sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
-header{height:76px;display:flex;align-items:center;position:sticky;top:0;z-index:10;background:#fffaf7eF;backdrop-filter:blur(16px);border-bottom:1px solid #f0e6e180}.nav{display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font:800 21px 'DM Sans';letter-spacing:-.8px;direction:ltr}.mark{width:38px;height:38px;border-radius:14px;background:linear-gradient(145deg,#d99aa0,#a95060);display:grid;place-items:center;color:white;box-shadow:0 8px 18px #bd6d7638}.mark svg{width:22px}.navlinks{display:flex;align-items:center;gap:25px;color:#786966;font-size:13px;font-weight:700}.actions{display:flex;gap:9px;align-items:center}.btn{border:0;border-radius:14px;padding:11px 18px;font-weight:800;font-size:13px;transition:.2s}.btn:hover{transform:translateY(-2px)}.primary{background:var(--rose);color:#fff;box-shadow:0 8px 20px #bd6d7630}.secondary{background:var(--soft);color:var(--rose2)}.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.iconbtn{width:42px;height:42px;border:1px solid var(--line);border-radius:14px;background:white;color:var(--ink);display:grid;place-items:center}.hero{padding:78px 0 64px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:45px}.eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--rose2);background:var(--soft);padding:7px 13px;border-radius:30px;font-size:11px;font-weight:800}.eyebrow i{width:6px;height:6px;background:var(--rose);border-radius:50%}h1{font-size:clamp(36px,5vw,62px);line-height:1.35;letter-spacing:-1.5px;margin:20px 0 14px;font-weight:900}.grad{color:var(--rose)}.lead{font-size:15px;line-height:2.1;color:var(--muted);max-width:520px}.heroBtns{display:flex;gap:11px;margin-top:26px;flex-wrap:wrap}.heroVisual{min-height:390px;position:relative;display:grid;place-items:center}.orb{width:min(390px,90%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 8%,#f8e6e3 45%,#efd4d0 100%);position:relative;box-shadow:inset -20px -25px 60px #bd6d7620,0 25px 70px #a75e5c18}.gift{position:absolute;inset:18%;border-radius:28px;background:linear-gradient(145deg,#fff,#fff7f4);box-shadow:0 25px 60px #75413b20;transform:rotate(-7deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px}.gift .heart{font-size:65px;color:var(--rose);line-height:1}.gift strong{font-size:22px;margin-top:12px}.gift small{color:var(--muted);font-size:11px}.float{position:absolute;background:#fff;border:1px solid #f5e8e4;border-radius:16px;padding:12px 16px;box-shadow:var(--shadow);font-size:12px;font-weight:800}.float.one{top:14%;right:0}.float.two{bottom:12%;left:0}.section{padding:65px 0}.sectionHead{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}.kicker{color:var(--rose);font-size:11px;font-weight:900}.section h2{font-size:30px;margin:5px 0;font-weight:900}.sub{color:var(--muted);font-size:13px;line-height:1.9}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.chip{border:1px solid var(--line);background:white;color:#796a67;padding:8px 15px;border-radius:30px;font-size:12px;font-weight:800}.chip.active{background:var(--ink);border-color:var(--ink);color:white}.search{width:min(300px,100%);border:1px solid var(--line);background:white;border-radius:14px;padding:11px 14px;outline:none;font-size:12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.template{background:white;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 7px 24px #57352a08;transition:.2s}.template:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.cover{height:185px;display:grid;place-items:center;position:relative;overflow:hidden}.cover:before,.cover:after{content:"";position:absolute;border-radius:50%;border:1px solid #ffffff90;width:190px;height:190px}.cover:after{width:130px;height:130px}.cover span{font-size:56px;z-index:1;filter:drop-shadow(0 9px 12px #0002)}.cover.c1{background:linear-gradient(135deg,#f3d5d0,#d99da2)}.cover.c2{background:linear-gradient(135deg,#f5e8cf,#d5b78b)}.cover.c3{background:linear-gradient(135deg,#d7e2dc,#93b1a4)}.cover.c4{background:linear-gradient(135deg,#e4d8f0,#b5a0ce)}.cover.c5{background:linear-gradient(135deg,#f3dce5,#d99ab3)}.cover.c6{background:linear-gradient(135deg,#dce5f1,#9cabc9)}.tag{position:absolute;top:12px;right:12px;background:#ffffffd9;color:var(--rose2);border-radius:20px;padding:5px 10px;font-size:10px;font-weight:900}.templateBody{padding:16px}.templateBody h3{margin:0 0 5px;font-size:15px}.templateBody p{margin:0;color:var(--muted);font-size:11px;line-height:1.8;min-height:40px}.templateFoot{display:flex;justify-content:space-between;align-items:center;margin-top:13px}.free{color:#53846b;font-size:11px;font-weight:900}.templateFoot button{padding:8px 13px;font-size:11px}.featureBand{background:#2d2423;color:white;border-radius:30px;padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center;overflow:hidden;position:relative}.featureBand:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff12;border-radius:50%;left:-100px;top:-140px}.featureBand h2{font-size:29px;margin:0 0 10px}.featureBand p{color:#d2c4c1;font-size:13px;line-height:2}.featureList{display:grid;grid-template-columns:1fr 1fr;gap:12px}.feature{border:1px solid #ffffff20;background:#ffffff09;border-radius:16px;padding:15px;font-size:12px;font-weight:700}.feature b{display:block;color:#e5b5b4;font-size:18px;margin-bottom:5px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.step{background:white;border:1px solid var(--line);border-radius:20px;padding:22px}.step em{font:800 27px 'DM Sans';color:#d8a3a4}.step h3{font-size:15px;margin:9px 0 5px}.step p{color:var(--muted);font-size:12px;line-height:1.9;margin:0}footer{padding:35px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}
-.modal{position:fixed;inset:0;background:#2119188c;z-index:30;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(7px)}.modal.show{display:flex}.dialog{width:min(460px,100%);max-height:90vh;overflow:auto;background:white;border-radius:26px;padding:26px;box-shadow:0 30px 100px #0003;position:relative}.close{position:absolute;left:17px;top:17px;border:0;background:var(--soft);width:34px;height:34px;border-radius:11px;font-size:18px}.dialog h2{font-size:23px;margin:4px 0}.dialog .sub{margin-bottom:20px}.field{margin:13px 0}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:13px;padding:12px 13px;background:#fffdfc;outline:none;font-size:13px}.field input:focus,.field textarea:focus{border-color:var(--rose)}.switchline{display:flex;justify-content:center;gap:6px;color:var(--muted);font-size:12px;margin-top:16px}.switchline button{border:0;background:none;color:var(--rose2);font-weight:900}.wide{width:100%;margin-top:9px}.hint{font-size:10px;color:var(--muted);line-height:1.8;margin-top:10px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#2d2423;color:white;padding:12px 18px;border-radius:13px;font-size:12px;z-index:60;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
-.appview{display:none;min-height:75vh;padding:35px 0 70px}.appview.active{display:block}.dashHead{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}.dashHead h2{margin:0;font-size:25px}.dashGrid{display:grid;grid-template-columns:220px 1fr;gap:18px}.side,.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:18px}.side button{display:flex;width:100%;text-align:right;background:transparent;border:0;border-radius:12px;padding:11px;color:#766967;font-size:12px;font-weight:800;margin:3px 0}.side button.active,.side button:hover{background:var(--soft);color:var(--rose2)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:15px}.stat{padding:17px;border:1px solid var(--line);border-radius:17px}.stat b{font:800 24px 'DM Sans';display:block}.stat span{font-size:11px;color:var(--muted)}.empty{padding:45px 15px;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--ink);margin:8px}.panel h3{margin:0 0 15px;font-size:16px}.accountContent{display:none}.accountContent.active{display:block}.pill{display:inline-block;border-radius:20px;background:#eaf4ed;color:#548166;padding:5px 10px;font-size:10px;font-weight:900}
-@media(max-width:800px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:48px 0 25px;gap:15px}.heroVisual{min-height:300px}.orb{width:290px}.gift{inset:17%}.grid{grid-template-columns:repeat(2,1fr)}.featureBand{grid-template-columns:1fr;padding:27px}.dashGrid{grid-template-columns:1fr}.side{display:flex;overflow:auto;gap:4px;padding:8px}.side button{white-space:nowrap;width:auto}.steps{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:12px}.stat b{font-size:20px}}
-@media(max-width:480px){.wrap{width:min(100% - 26px,1120px)}header{height:65px}.brand{font-size:18px}.actions .ghost{display:none}.hero h1{font-size:39px}.heroVisual{min-height:260px}.orb{width:250px}.float{font-size:10px;padding:9px 11px}.section{padding:43px 0}.sectionHead{align-items:start;flex-direction:column}.grid{gap:10px}.cover{height:135px}.cover span{font-size:44px}.templateBody{padding:12px}.templateBody h3{font-size:13px}.templateBody p{font-size:10px}.templateFoot{align-items:start;gap:5px;flex-direction:column}.featureList{gap:8px}.feature{padding:11px;font-size:10px}.foot{align-items:start;flex-direction:column}.dashHead{align-items:start;flex-direction:column}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>HeartLink</title>
+  <meta name="description" content="منصة HeartLink الرسمية | الجيل الجديد من الهدايا الرقمية في مصر. نبتكر مواقع شخصية، تطبيقات هواتف، وبطاقات QR تفاعلية">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="language" content="Arabic">
+  <meta name="theme-color" content="#FAF9F6">
+  <meta name="application-name" content="HeartLink">
+  <meta name="apple-mobile-web-app-title" content="HeartLink">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <link rel="canonical" href="https://heartlinkeg.com/">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HeartLink">
+  <meta property="og:title" content="HeartLink — أول منصة للهدايا الرقمية في مصر">
+  <meta property="og:description" content="منصة HeartLink الرسمية | الجيل الجديد من الهدايا الرقمية في مصر. نبتكر مواقع شخصية، تطبيقات هواتف، وبطاقات QR تفاعلية">
+  <meta property="og:url" content="https://heartlinkeg.com/">
+  <meta property="og:image" content="https://heartlinkeg.com/assets/heartlink-og-v2.jpg">
+  <meta property="og:image:secure_url" content="https://heartlinkeg.com/assets/heartlink-og-v2.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1058">
+  <meta property="og:image:height" content="476">
+  <meta property="og:image:alt" content="HeartLink - أول منصة للهدايا الرقمية في مصر">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HeartLink — أول منصة للهدايا الرقمية في مصر">
+  <meta name="twitter:description" content="منصة HeartLink الرسمية | الجيل الجديد من الهدايا الرقمية في مصر. نبتكر مواقع شخصية، تطبيقات هواتف، وبطاقات QR تفاعلية">
+  <meta name="twitter:image" content="https://heartlinkeg.com/assets/heartlink-og-v2.jpg">
+  <meta name="twitter:image:alt" content="HeartLink - أول منصة للهدايا الرقمية في مصر">
+
+  <!-- Modern Arabic Editorial Typography (IBM Plex Sans Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- HeartLink Design System + Modern Editorial Brand Theme (v105) -->
+  <link rel="stylesheet" href="/styles/splash.css?v=104">
+  <link rel="stylesheet" href="/styles/variables.css?v=105">
+  <link rel="stylesheet" href="/styles/main.css?v=104">
+  <link rel="stylesheet" href="/styles/pixel-ui.css?v=104">
+  <link rel="stylesheet" href="/styles/ui-moments.css?v=104">
+  <link rel="stylesheet" href="/styles/rtl-ltr.css?v=106">
+  <link rel="stylesheet" href="/styles/hearty.css?v=104">
+  <link rel="stylesheet" href="/styles/account.css?v=106">
+  <link rel="stylesheet" href="/styles/studio.css?v=104">
+  <link rel="stylesheet" href="/styles/editorial-brand.css?v=112">
+
+  <!-- Synchronous Pre-Paint Splash Session Guard (Strict CSP Safe, Zero FOUC) -->
+  <script src="/scripts/splash.js?v=99"></script>
+
+  <!-- OneSignal Web Push SDK v16 (Configured cleanly inside scripts/notifications.js) -->
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "HeartLink",
+    "alternateName": "أول منصة للهدايا الرقمية في مصر",
+    "description": "منصة HeartLink الرسمية | الجيل الجديد من الهدايا الرقمية في مصر. نبتكر مواقع شخصية، تطبيقات هواتف، وبطاقات QR تفاعلية",
+    "url": "https://heartlinkeg.com/",
+    "inLanguage": "ar-EG",
+    "image": "https://heartlinkeg.com/assets/heartlink-og-v2.jpg",
+    "publisher": {
+      "@type": "Organization",
+      "name": "HeartLink",
+      "url": "https://heartlinkeg.com/",
+      "logo": "https://heartlinkeg.com/assets/heartlink-og-v2.jpg"
+    }
+  }
+  </script>
 </head>
 <body>
-<header><div class="wrap nav">
-<a class="brand" href="#" onclick="goHome()"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg></span>HeartLink</a>
-<nav class="navlinks"><a href="#templates">القوالب</a><a href="#features">المميزات</a><a href="#how">طريقة الاستخدام</a></nav>
-<div class="actions"><button class="btn ghost" onclick="openAuth('login')">دخول</button><button class="btn primary" onclick="openAuth('register')">ابدأ مجانًا</button></div>
-</div></header>
-<main id="home">
-<section class="wrap hero"><div><span class="eyebrow"><i></i> تجربة رقمية مختلفة.. بكل تفاصيلها</span><h1>مش مجرد هدية،<br><span class="grad">دي حكاية بتتحكي.</span></h1><p class="lead">حوّل ذكرياتكم وتفاصيل حكايتكم إلى تجربة رقمية خاصة — موقع، ألبوم، أو بطاقة تفاعلية. صمّمها بنفسك وشاركها مع اللي بتحبهم.</p><div class="heroBtns"><button class="btn primary" onclick="document.querySelector('#templates').scrollIntoView({behavior:'smooth'})">اكتشف القوالب <span>←</span></button><button class="btn secondary" onclick="openAuth('register')">أنشئ حسابك مجانًا</button></div></div>
-<div class="heroVisual"><div class="orb"><div class="gift"><div class="heart">♡</div><strong>Our Story</strong><small>A little place for your memories</small></div></div><div class="float one">✦ كل مميزات VIP مجانًا</div><div class="float two">♥ خصوصيتكم أولويتنا</div></div></section>
-<section class="section" id="templates"><div class="wrap"><div class="sectionHead"><div><span class="kicker">اكتشف عالمك</span><h2>اختار شكل الحكاية</h2><p class="sub">قوالب وتجارب متنوعة، وكل الأدوات متاحة ليك من غير اشتراك.</p></div><input class="search" id="search" placeholder="ابحث عن قالب أو مناسبة..." oninput="renderTemplates()"></div>
-<div class="filters"><button class="chip active" data-filter="all" onclick="setFilter('all',this)">كل القوالب</button><button class="chip" data-filter="love" onclick="setFilter('love',this)">حب ورومانسية</button><button class="chip" data-filter="birthday" onclick="setFilter('birthday',this)">أعياد ومناسبات</button><button class="chip" data-filter="memories" onclick="setFilter('memories',this)">ذكريات</button></div>
-<div class="grid" id="templateGrid"></div></div></section>
-<section class="section" id="features"><div class="wrap"><div class="featureBand"><div><span class="kicker" style="color:#e5b5b4">كل حاجة مفتوحة</span><h2>VIP مش باقة.. دي تجربتك كلها.</h2><p>مش هنقيد إبداعك بخطة مدفوعة. خصّص الألوان والأقسام، ارفع صورك وفيديوهاتك، واستخدم أدوات التصميم المتاحة بدون رسوم داخل المنصة.</p><button class="btn" style="background:#fff;color:#9f4f5c" onclick="openAuth('register')">ابدأ تجربتك</button></div><div class="featureList"><div class="feature"><b>✦</b>تخصيص كامل للألوان</div><div class="feature"><b>♡</b>كل قوالب VIP مفتوحة</div><div class="feature"><b>▧</b>صور وفيديو وذكريات</div><div class="feature"><b>⌘</b>استوديو التصميم</div><div class="feature"><b>∞</b>بدون اشتراك</div><div class="feature"><b>⌑</b>مناسبات ومفضلة</div></div></div></div></section>
-<section class="section" id="how"><div class="wrap"><div class="sectionHead"><div><span class="kicker">ببساطة</span><h2>هديتك في 3 خطوات</h2><p class="sub">من الفكرة للمشاركة، كل حاجة واضحة وسهلة.</p></div></div><div class="steps"><article class="step"><em>01</em><h3>اختار القالب</h3><p>ابدأ بتصميم يناسب مناسبتك أو الحكاية اللي عايز تحكيها.</p></article><article class="step"><em>02</em><h3>ضيف تفاصيلك</h3><p>اكتب رسائلك، أضف الصور والتواريخ، وعدّل الألوان والأقسام.</p></article><article class="step"><em>03</em><h3>شارك اللحظة</h3><p>جهّز رابط تجربتك وشاركها مع الشخص اللي الهدية معمولة عشانه.</p></article></div></div></section>
-</main>
-<section class="wrap appview" id="accountView"><div class="dashHead"><div><span class="kicker">مساحتك الخاصة</span><h2 id="welcome">أهلاً بيك في HeartLink</h2></div><button class="btn ghost" onclick="logout()">تسجيل الخروج</button></div>
-<div class="dashGrid"><aside class="side"><button class="active" onclick="showTab('overview',this)">⌂ نظرة عامة</button><button onclick="showTab('gifts',this)">♡ هداياي</button><button onclick="showTab('favorites',this)">☆ المفضلة</button><button onclick="showTab('events',this)">◷ مناسباتي</button><button onclick="showTab('profile',this)">◎ بيانات الحساب</button></aside>
-<div><div class="accountContent active" id="tab-overview"><div class="stats"><div class="stat"><b id="giftCount">0</b><span>هداياي</span></div><div class="stat"><b id="favCount">0</b><span>المفضلة</span></div><div class="stat"><b>VIP</b><span>كل المميزات مفتوحة</span></div></div><div class="panel"><h3>ابدأ هديتك الأولى</h3><div class="empty">♡<b>كل حكاية حلوة تستاهل تتوثق</b><p>اختار قالب وابدأ تخصّص تجربتك.</p><button class="btn primary" onclick="goTemplates()">تصفح القوالب</button></div></div></div>
-<div class="accountContent" id="tab-gifts"><div class="panel"><h3>هداياي</h3><div id="myGifts" class="empty">لسه مفيش هدايا. اختار قالب وابدأ.</div><button class="btn primary" onclick="goTemplates()">إنشاء هدية</button></div></div>
-<div class="accountContent" id="tab-favorites"><div class="panel"><h3>القوالب المفضلة</h3><div id="myFavs" class="empty">لسه مفيش قوالب في المفضلة.</div></div></div>
-<div class="accountContent" id="tab-events"><div class="panel"><h3>مفكرة المناسبات</h3><div class="field"><label>اسم المناسبة</label><input id="eventName" placeholder="مثال: عيد ميلاد سارة"></div><div class="field"><label>التاريخ</label><input id="eventDate" type="date"></div><button class="btn primary" onclick="addEvent()">+ إضافة مناسبة</button><div id="eventList" style="margin-top:18px"></div></div></div>
-<div class="accountContent" id="tab-profile"><div class="panel"><h3>بيانات الحساب</h3><div class="field"><label>الاسم</label><input id="profileName"></div><div class="field"><label>رقم الموبايل</label><input id="profilePhone" readonly></div><button class="btn primary" onclick="saveProfile()">حفظ البيانات</button><p class="hint">إعدادات الحساب في هذه النسخة تجريبية ومحفوظة على نفس الجهاز.</p></div></div>
-</div></div></section>
-<footer><div class="wrap foot"><a class="brand" href="#"><span class="mark">♡</span>HeartLink</a><span>© 2026 HeartLink — More Than a Gift</span><span>صُنع بكل عناية في مصر</span></div></footer>
-<div class="modal" id="authModal" onclick="if(event.target===this)closeModal()"><div class="dialog"><button class="close" onclick="closeModal()">×</button><div class="brand" style="margin-bottom:22px"><span class="mark">♡</span>HeartLink</div><h2 id="authTitle">أهلاً بيك من جديد</h2><p class="sub" id="authSub">سجّل دخولك وكمل حكايتك.</p><div id="registerName" class="field" style="display:none"><label>اسمك</label><input id="authName" placeholder="اكتب اسمك"></div><div class="field"><label>رقم الموبايل</label><input id="authPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"></div><div class="field"><label>كلمة المرور</label><input id="authPassword" type="password" placeholder="6 أحرف أو أرقام على الأقل" autocomplete="current-password"></div><button class="btn primary wide" id="authSubmit" onclick="submitAuth()">تسجيل الدخول</button><div class="switchline"><span id="switchText">لسه معندكش حساب؟</span><button id="switchBtn" onclick="toggleAuth()">إنشاء حساب جديد</button></div><p class="hint">نسخة أولية للواجهة: بيانات الحساب تُحفظ محليًا على جهازك فقط. لا تستخدم كلمة مرور مهمة قبل ربط قاعدة البيانات.</p></div></div>
-<div class="modal" id="giftModal" onclick="if(event.target===this)closeGift()"><div class="dialog"><button class="close" onclick="closeGift()">×</button><span class="eyebrow">كل المميزات متاحة مجانًا</span><h2 id="giftTitle" style="margin-top:16px">صمّم هديتك</h2><p class="sub">املأ التفاصيل الأولية، وتقدر تعدّل باقي التفاصيل في الاستوديو بعد ربط قاعدة البيانات.</p><div class="field"><label>أسماء أصحاب الحكاية</label><input id="giftNames" placeholder="مثال: أحمد & سارة"></div><div class="field"><label>اسم رابط الهدية</label><input id="giftSlug" placeholder="ahmed-sara"></div><div class="field"><label>رسالة قصيرة</label><textarea id="giftMessage" rows="3" placeholder="اكتب أول سطر في حكايتكم..."></textarea></div><button class="btn primary wide" onclick="saveGift()">حفظ مسودة الهدية</button><p class="hint">الحفظ هنا محلي تجريبي، ولن يتم نشر رابط فعلي قبل توصيل قاعدة البيانات والاستضافة.</p></div></div>
-<div class="toast" id="toast"></div>
-<script>
-const templates=[
-{id:'classic',name:'كلاسيك فينيل',desc:'ألبوم ذكريات بتجربة تفاعلية ولمسة كلاسيكية.',cat:'memories',emoji:'♫',color:'c1'},
-{id:'loveletter',name:'رسالة حب',desc:'رسالة شخصية بتفاصيل دافئة وهادية.',cat:'love',emoji:'💌',color:'c5'},
-{id:'ourstory',name:'حكايتنا',desc:'اجمع محطات رحلتكم في تجربة واحدة.',cat:'love',emoji:'♡',color:'c4'},
-{id:'birthday',name:'يوم مميز',desc:'احتفل بعيد الميلاد بطريقة مختلفة.',cat:'birthday',emoji:'🎂',color:'c2'},
-{id:'memories',name:'صندوق الذكريات',desc:'صور ورسائل ولحظات تستحق تفضل معاك.',cat:'memories',emoji:'▣',color:'c3'},
-{id:'celebrate',name:'لحظة احتفال',desc:'مساحة رقمية للمناسبات والتهاني.',cat:'birthday',emoji:'✦',color:'c6'}
-];
-let filter='all',authMode='login',selectedTemplate=null;
-const $=id=>document.getElementById(id);
-const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('hl_'+k))??d}catch{return d}};
-const put=(k,v)=>localStorage.setItem('hl_'+k,JSON.stringify(v));
-function renderTemplates(){const q=$('search').value.trim().toLowerCase();const fav=get('favs',[]);const items=templates.filter(t=>(filter==='all'||t.cat===filter)&&(!q||(t.name+' '+t.desc).toLowerCase().includes(q)));$('templateGrid').innerHTML=items.map(t=>`<article class="template"><div class="cover ${t.color}"><span>${t.emoji}</span><small class="tag">VIP مجانًا</small></div><div class="templateBody"><h3>${t.name}</h3><p>${t.desc}</p><div class="templateFoot"><span class="free">متاح مجانًا</span><div><button class="iconbtn" style="display:inline-grid;width:34px;height:34px" onclick="toggleFav('${t.id}')" title="المفضلة">${fav.includes(t.id)?'♥':'♡'}</button> <button class="btn primary" onclick="startGift('${t.id}')">اختار القالب</button></div></div></div></article>`).join('')||'<div class="empty">مفيش قوالب مطابقة للبحث.</div>'}
-function setFilter(f,b){filter=f;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderTemplates()}
-function toggleFav(id){let a=get('favs',[]);a=a.includes(id)?a.filter(x=>x!==id):[...a,id];put('favs',a);renderTemplates();updateDashboard();toast(a.includes(id)?'اتضاف للمفضلة':'اتشال من المفضلة')}
-function openAuth(mode){authMode=mode;updateAuthUI();$('authModal').classList.add('show')}
-function closeModal(){$('authModal').classList.remove('show')}
-function toggleAuth(){authMode=authMode==='login'?'register':'login';updateAuthUI()}
-function updateAuthUI(){let reg=authMode==='register';$('authTitle').textContent=reg?'إنشاء حساب جديد':'أهلاً بيك من جديد';$('authSub').textContent=reg?'اعمل حسابك برقم موبايلك وابدأ مجانًا.':'سجّل دخولك وكمل حكايتك.';$('registerName').style.display=reg?'block':'none';$('authSubmit').textContent=reg?'إنشاء الحساب':'تسجيل الدخول';$('switchText').textContent=reg?'عندك حساب بالفعل؟':'لسه معندكش حساب؟';$('switchBtn').textContent=reg?'تسجيل الدخول':'إنشاء حساب جديد'}
-function normalizePhone(p){return p.replace(/[\s()-]/g,'')}
-function submitAuth(){const phone=normalizePhone($('authPhone').value.trim()),pass=$('authPassword').value;const users=get('users',{});if(!/^\+?[0-9]{10,15}$/.test(phone)){toast('اكتب رقم موبايل صحيح');return}if(pass.length<6){toast('كلمة المرور لازم تكون 6 أحرف على الأقل');return}
-if(authMode==='register'){if(users[phone]){toast('الرقم مسجل بالفعل، سجّل دخولك');return}const name=$('authName').value.trim();if(!name){toast('اكتب اسمك الأول');return}users[phone]={name,phone,password:pass};put('users',users);put('session',phone);toast('حسابك التجريبي اتعمل بنجاح')}
-else{if(!users[phone]||users[phone].password!==pass){toast('رقم الموبايل أو كلمة المرور غير صحيحة');return}put('session',phone);toast('أهلاً بيك في HeartLink')}
-closeModal();showAccount()}
-function currentUser(){const p=get('session',null);return p?get('users',{})[p]:null}
-function showAccount(){const u=currentUser();if(!u){openAuth('login');return}$('home').style.display='none';$('accountView').classList.add('active');$('welcome').textContent='أهلاً بيك، '+u.name;$('profileName').value=u.name;$('profilePhone').value=u.phone;updateDashboard();window.scrollTo({top:0,behavior:'smooth'})}
-function goHome(){$('home').style.display='block';$('accountView').classList.remove('active');window.scrollTo({top:0,behavior:'smooth'})}
-function goTemplates(){goHome();$('templates').scrollIntoView({behavior:'smooth'})}
-function logout(){localStorage.removeItem('hl_session');goHome();toast('تم تسجيل الخروج')}
-function showTab(tab,b){document.querySelectorAll('.accountContent').forEach(x=>x.classList.remove('active'));$('tab-'+tab).classList.add('active');document.querySelectorAll('.side button').forEach(x=>x.classList.remove('active'));b.classList.add('active');updateDashboard()}
-function updateDashboard(){const gifts=get('gifts',[]),favs=get('favs',[]);$('giftCount').textContent=gifts.length;$('favCount').textContent=favs.length;$('myGifts').innerHTML=gifts.length?gifts.map(g=>'<p>♡ '+escapeHtml(g.names)+' — '+escapeHtml(g.slug)+'</p>').join(''):'لسه مفيش هدايا. اختار قالب وابدأ.';$('myFavs').innerHTML=favs.length?favs.map(id=>{let t=templates.find(x=>x.id===id);return t?'<p>♡ '+t.name+'</p>':''}).join(''):'لسه مفيش قوالب في المفضلة.';renderEvents()}
-function startGift(id){if(!currentUser()){openAuth('register');return}selectedTemplate=templates.find(t=>t.id===id);$('giftTitle').textContent='قالب '+selectedTemplate.name;$('giftModal').classList.add('show')}
-function closeGift(){$('giftModal').classList.remove('show')}
-function saveGift(){const names=$('giftNames').value.trim(),slug=$('giftSlug').value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'-').replace(/-+/g,'-'),message=$('giftMessage').value.trim();if(!names||!slug){toast('اكتب الأسماء ورابط الهدية');return}let gifts=get('gifts',[]);gifts.push({template:selectedTemplate.id,names,slug,message,createdAt:new Date().toISOString()});put('gifts',gifts);closeGift();$('giftNames').value=$('giftSlug').value=$('giftMessage').value='';showAccount();showTab('gifts',document.querySelectorAll('.side button')[1]);toast('اتحفظت مسودة الهدية على جهازك')}
-function addEvent(){const name=$('eventName').value.trim(),date=$('eventDate').value;if(!name||!date){toast('اكتب اسم المناسبة واختار التاريخ');return}let a=get('events',[]);a.push({name,date});put('events',a);$('eventName').value='';$('eventDate').value='';renderEvents();toast('اتضافت المناسبة')}
-function renderEvents(){let a=get('events',[]);$('eventList').innerHTML=a.map((e,i)=>'<div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px"><span>'+escapeHtml(e.name)+'</span><span>'+e.date+' <button class="chip" onclick="removeEvent('+i+')">حذف</button></span></div>').join('')||'<p class="hint">مفيش مناسبات مضافة لسه.</p>'}
-function removeEvent(i){let a=get('events',[]);a.splice(i,1);put('events',a);renderEvents()}
-function saveProfile(){let u=currentUser();if(!u)return;u.name=$('profileName').value.trim()||u.name;let users=get('users',{});users[u.phone]=u;put('users',users);$('welcome').textContent='أهلاً بيك، '+u.name;toast('تم حفظ الاسم')}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-let toastTimer;function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2400)}
-renderTemplates();if(currentUser()){$('actions')?.remove()}
-</script>
-</body></html>
+  <!-- ======================================================================
+       HeartLink Minimal Editorial Splash Screen (Once Per Session)
+       ====================================================================== -->
+  <div id="heartlink-splash" class="hl-splash" role="status" aria-live="polite" aria-label="جاري تحميل منصة HeartLink">
+    <button class="hl-splash-skip-btn" id="hl-splash-skip-btn" type="button" aria-label="تخطي المقدمة">تخطي</button>
+
+    <div class="hl-splash-inner">
+      <div class="hl-splash-hero">
+        <div class="hl-splash-brand">
+          <span class="hl-splash-wordmark" dir="ltr">HeartLink</span>
+          <span class="hl-splash-sub">More Than a Gift</span>
+        </div>
+      </div>
+
+      <p class="hl-splash-slogan">إنت تخيلها وإحنا نصنعها</p>
+
+      <div class="hl-splash-bar-track" aria-hidden="true">
+        <div class="hl-splash-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       HeartLink Uniform 24x24 Lucide-Style Line Icon Sprite Sheet (1.75px)
+       ====================================================================== -->
+  <svg id="heartlink-pixel-sprites" style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="px-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+    <symbol id="px-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></symbol>
+    <symbol id="px-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></symbol>
+    <symbol id="px-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+    <symbol id="px-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="12" r="1.5"/></symbol>
+    <symbol id="px-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="px-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="px-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="px-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+    <symbol id="px-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="px-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="px-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="px-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="px-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="px-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="px-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+    <symbol id="px-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="px-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+    <symbol id="px-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></symbol>
+    <symbol id="px-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="px-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+    <symbol id="px-headset" viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/></symbol>
+    <symbol id="px-sparkle" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></symbol>
+    <symbol id="px-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="px-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="px-list" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></symbol>
+    <symbol id="px-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+    <symbol id="px-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="px-crown" viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></symbol>
+    <symbol id="px-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+    <symbol id="px-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="px-key" viewBox="0 0 24 24"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></symbol>
+    <symbol id="px-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="px-link" viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></symbol>
+    <symbol id="px-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="px-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="px-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></symbol>
+    <symbol id="px-sliders" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></symbol>
+    <symbol id="px-whatsapp" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.5 9.5c.3 1.4 1.6 2.9 3.2 3.7l1-.7a.8.8 0 0 1 .9 0l1.4.8a.8.8 0 0 1 .3 1.1c-.5.8-1.4 1.2-2.4 1-2.5-.5-5.3-3.2-5.9-5.8-.2-1 .2-1.9 1-2.4a.8.8 0 0 1 1.1.3l.7 1.3a.8.8 0 0 1 0 .9Z"/></symbol>
+    <symbol id="px-tiktok" viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></symbol>
+    <symbol id="px-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+    <symbol id="px-video" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+    <symbol id="px-warn" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="px-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="px-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="px-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></symbol>
+    <symbol id="px-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></symbol>
+    <symbol id="px-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></symbol>
+    <symbol id="px-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+  </svg>
+
+  <!-- Live Template Preview Modal -->
+  <div id="preview-modal" role="dialog" aria-modal="true" aria-label="معاينة تجربة HeartLink">
+    <button class="close-btn" type="button" aria-label="إغلاق المعاينة" data-action="close-preview">
+      <svg class="px-icon px-icon--md" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-close"></use></svg>
+    </button>
+    <iframe id="preview-frame" title="معاينة تجربة HeartLink" sandbox="allow-scripts allow-forms allow-popups allow-downloads allow-same-origin" referrerpolicy="strict-origin-when-cross-origin" style="width:100%; height:100%; border:none;"></iframe>
+  </div>
+
+  <!-- ======================================================================
+       Header — Calm Sticky Editorial Navigation (Minimal Glassmorphism)
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="/" data-scroll-to="home" aria-label="HeartLink - العودة للرئيسية">
+        <span class="brand-hearty-slot" data-hearty-brand-slot="header" aria-hidden="true">
+          <svg class="brand-hearty-emblem" viewBox="0 0 48 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path class="hl-emblem-crown" d="M20 5.4C18.9 3.6 16.1 3.8 16.1 6.2C16.1 8.3 18.3 9.8 20 11C21.7 9.8 23.9 8.3 23.9 6.2C23.9 3.8 21.1 3.6 20 5.4Z"/>
+            <path class="hl-emblem-ribbon" d="M33.2 21.2C36 16.6 40.4 14 46 14.5C44.4 18.6 40.8 21.6 34.4 23.1Z"/>
+            <path class="hl-emblem-ribbon" d="M33.8 22.9C38.4 23.2 42.8 25.8 45 30.4C40.4 29.8 36.1 27.3 33.4 23.8Z"/>
+            <circle class="hl-emblem-mask" cx="34.4" cy="22.1" r="2.4"/>
+            <path class="hl-emblem-body" d="M20 16.2C17.4 11.5 9.6 11.2 6.2 15.8C2.9 20.2 4.1 27.6 10.2 32.8C14.1 36.1 17.8 38.2 20 39.4C22.2 38.2 25.9 36.1 29.8 32.8C35.9 27.6 37.1 20.2 33.8 15.8C30.4 11.2 22.6 11.5 20 16.2Z"/>
+            <path class="hl-emblem-mask" d="M4.9 19.6C10.3 18 15.4 18.6 20 21C24.6 18.6 29.7 18 35.1 19.6C35.6 21.2 35.5 23.2 34.7 24.8C30.1 28.4 24.4 28.5 20 25.9C15.6 28.5 9.9 28.4 5.3 24.8C4.5 23.2 4.4 21.2 4.9 19.6Z"/>
+            <ellipse class="hl-emblem-eye" cx="13.5" cy="22.8" rx="2.15" ry="2.65"/>
+            <ellipse class="hl-emblem-eye" cx="26.5" cy="22.8" rx="2.15" ry="2.65"/>
+            <path class="hl-emblem-smile" d="M17.2 30.8Q20 33.1 22.8 30.8" stroke-width="1.95" stroke-linecap="round" fill="none"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">HeartLink</span>
+          <span class="brand-tagline">More Than a Gift</span>
+        </span>
+      </a>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <button class="hl-lang-toggle-btn" type="button" data-action="toggle-lang" aria-label="Switch to English" title="Switch to English">EN</button>
+
+        <button class="header-bare-btn" type="button" data-action="open-search" aria-label="البحث في القوالب">
+          <svg class="px-icon px-icon--md" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-search"></use></svg>
+        </button>
+
+        <button class="header-bare-btn header-tablet-up" type="button" data-action="toggle-theme" aria-label="تبديل المظهر (فاتح / داكن)" aria-pressed="false">
+          <svg id="theme-icon" class="px-icon px-icon--md" viewBox="0 0 24 24" aria-hidden="true">
+            <use id="theme-icon-use" href="#px-moon"></use>
+          </svg>
+        </button>
+
+        <button class="heartlink-install-btn heartlink-install-hidden header-desktop-only" id="heartlink-install-btn" type="button" aria-label="ثبّت HeartLink على جهازك" title="ثبّت HeartLink">
+          <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-phone"></use></svg>
+          <span>تثبيت</span>
+        </button>
+
+        <button class="header-login-btn header-tablet-up" id="hl-header-account-btn" type="button" data-action="open-account" aria-label="تسجيل الدخول">
+          <img class="hl-account-avatar-sm" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="صورة الحساب" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          <svg class="px-icon px-icon--sm hl-account-default-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-user"></use></svg>
+          <span class="hl-account-btn-label">تسجيل الدخول</span>
+          <span class="hl-acc-unread-dot" hidden aria-label="إشعارات غير مقروءة">0</span>
+        </button>
+
+        <button class="header-bare-btn header-mobile-only" type="button" data-action="open-drawer" aria-label="فتح القائمة الجانبية" aria-controls="mobile-drawer-overlay" aria-expanded="false">
+          <svg class="px-icon px-icon--lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         VIEW 1: HOME (#home) — Editorial Split Hero & Asymmetric Bento Layout
+         ==================================================================== -->
+    <div class="page-view is-active" data-view="home" id="home">
+      <section class="hero-stage" aria-labelledby="hero-main-heading">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1 class="hero-title" id="hero-main-heading">
+              مش مجرد هدية..
+              <span class="hero-title-accent">دي حكاية بتتحكي</span>
+            </h1>
+
+            <p class="hero-description">
+              حوّل ذكرياتكم وتفاصيل حكايتكم إلى موقع شخصي أو تطبيق هاتف أو بطاقة QR تفاعلية — مصمّمة بعناية وهدوء لتدوم.
+            </p>
+
+            <div class="hero-cta-group">
+              <button class="btn btn-primary" type="button" data-scroll-to="demo">
+                <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-grid"></use></svg>
+                <span>استكشف القوالب</span>
+                <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-arrow-left"></use></svg>
+              </button>
+              <button class="btn btn-secondary" type="button" data-scroll-to="new-order" data-preset-order-mode="self-design">
+                <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-sliders"></use></svg>
+                <span>صمّم هديتك بنفسك</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hl-hero-sub-grid">
+            <div class="hl-hero-mini-tile">
+              <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-lock"></use></svg>
+              <div>
+                <strong>خصوصية بكلمة مرور</strong>
+                <span>مخصصة لكما فقط</span>
+              </div>
+            </div>
+            <div class="hl-hero-mini-tile">
+              <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-phone"></use></svg>
+              <div>
+                <strong>رابط أو تطبيق أو QR</strong>
+                <span>يعمل على كل الأجهزة</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Bar (Asymmetric Hairline Value Strip) -->
+      <section id="features" class="features-section" aria-label="مميزات منصة HeartLink">
+        <div class="container">
+          <div class="features-bar">
+            <div class="feature-pill-item">
+              <span class="feature-pill-icon-wrap" aria-hidden="true"><svg class="px-icon px-icon--md" viewBox="0 0 24 24"><use href="#px-gem"></use></svg></span>
+              <div class="feature-pill-text">
+                <strong>تصميمات فريدة</strong>
+                <span>هوية بصرية نظيفة وعصرية</span>
+              </div>
+            </div>
+            <div class="feature-pill-item">
+              <span class="feature-pill-icon-wrap" aria-hidden="true"><svg class="px-icon px-icon--md" viewBox="0 0 24 24"><use href="#px-shield"></use></svg></span>
+              <div class="feature-pill-text">
+                <strong>أمان وخصوصية</strong>
+                <span>حماية كاملة للصور والبيانات</span>
+              </div>
+            </div>
+            <div class="feature-pill-item">
+              <span class="feature-pill-icon-wrap" aria-hidden="true"><svg class="px-icon px-icon--md" viewBox="0 0 24 24"><use href="#px-bolt"></use></svg></span>
+              <div class="feature-pill-text">
+                <strong>إنشاء سريع وسهل</strong>
+                <span>معاينة حية وتجهيز في دقائق</span>
+              </div>
+            </div>
+            <div class="feature-pill-item">
+              <span class="feature-pill-icon-wrap" aria-hidden="true"><svg class="px-icon px-icon--md" viewBox="0 0 24 24"><use href="#px-headset"></use></svg></span>
+              <div class="feature-pill-text">
+                <strong>دعم فني متميز</strong>
+                <span>متابعة وتعديل على مدار الساعة</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         VIEW 2: LIVE FIREBASE TEMPLATES (#demo)
+         ==================================================================== -->
+    <div class="page-view" data-view="demo" id="demo" aria-hidden="true">
+      <section class="subview-section" aria-labelledby="demo-title">
+        <div class="container">
+          <div class="subview-topbar">
+            <button class="back-home-pill" type="button" data-scroll-to="home">
+              <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-arrow-right"></use></svg>
+              <span>العودة للرئيسية</span>
+            </button>
+            <button class="back-home-pill" type="button" data-scroll-to="new-order" data-preset-order-mode="by-heartlink">
+              <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-gift"></use></svg>
+              <span>اطلب هديتك الآن</span>
+            </button>
+          </div>
+
+          <div class="ramadan-bar" role="region" aria-label="عروض HeartLink">
+            <div class="ramadan-track">
+              <span class="ramadan-item">عروض مميزة لفترة محدودة على كافة خدمات HeartLink.. اطلب هديتك الآن واستمتع بالخصم!</span>
+              <span class="ramadan-item">عروض مميزة لفترة محدودة على كافة خدمات HeartLink.. اطلب هديتك الآن واستمتع بالخصم!</span>
+              <span class="ramadan-item" aria-hidden="true">عروض مميزة لفترة محدودة على كافة خدمات HeartLink.. اطلب هديتك الآن واستمتع بالخصم!</span>
+              <span class="ramadan-item" aria-hidden="true">عروض مميزة لفترة محدودة على كافة خدمات HeartLink.. اطلب هديتك الآن واستمتع بالخصم!</span>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <h2 class="section-title" id="demo-title">نماذج من أعمالنا</h2>
+            <p class="section-subtitle">عاين القوالب لايف مباشرة على جهازك، واضغط "اطلب القالب" لتجهيزه بتفاصيلكم الخاصة</p>
+          </div>
+
+          <div class="templates-toolbar">
+            <div class="templates-toolbar-right">
+              <div class="filter-chips" role="group" aria-label="تصفية القوالب حسب التصنيف">
+                <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">الكل</button>
+                <button class="filter-chip" type="button" data-filter="vip" aria-pressed="false">قوالب <span class="pixel-badge-en">VIP</span></button>
+                <button class="filter-chip" type="button" data-filter="love" aria-pressed="false">حب ورومانسية</button>
+                <button class="filter-chip" type="button" data-filter="occasions" aria-pressed="false">مناسبات وأعياد</button>
+              </div>
+              <button class="hl-desktop-refresh-btn" type="button" data-action="refresh-view" aria-label="تحديث القوالب والأسعار">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+                <span>تحديث</span>
+              </button>
+            </div>
+            <div class="templates-search-inline">
+              <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-search"></use></svg>
+              <input id="templates-search-input" type="search" placeholder="ابحث عن قالب (عيد ميلاد، خطوبة، حب...)" aria-label="ابحث في قوالب HeartLink">
+            </div>
+          </div>
+
+          <!-- [FIREBASE DYNAMIC BINDING: /demos] -->
+          <div class="demo-grid" aria-live="polite"></div>
+
+          <div class="demo-empty-state" id="demo-empty-state" hidden>
+            <p style="margin-bottom: 12px;">لا توجد قوالب مطابقة لهذا الفلتر حالياً.</p>
+            <button class="btn btn-secondary" id="demo-reset-filter" type="button">عرض كل القوالب</button>
+          </div>
+
+          <div class="demo-custom-strip">
+            <div>
+              <h3>عندك فكرة خاصة غير موجودة في القوالب؟</h3>
+              <p>نقدر نصمملك تجربة مخصصة من الصفر أو نجهزلك أي قالب مع لوحة تحكم تعدّل فيها محتواك بنفسك.</p>
+            </div>
+            <button class="btn btn-primary" type="button" data-scroll-to="new-order" data-preset-order-mode="self-design">
+              <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-sliders"></use></svg>
+              <span>اطلب تصميم مخصص</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         VIEW 3: INTERNAL ORDER & SELF-DESIGN BUILDER (#new-order)
+         ==================================================================== -->
+    <div class="page-view" data-view="new-order" id="new-order" aria-hidden="true">
+      <section class="subview-section" aria-labelledby="order-title">
+        <div class="container">
+          <div class="subview-topbar">
+            <button class="back-home-pill" type="button" data-scroll-to="home">
+              <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-arrow-right"></use></svg>
+              <span>العودة للرئيسية</span>
+            </button>
+            <button class="back-home-pill" type="button" data-scroll-to="demo">
+              <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-grid"></use></svg>
+              <span>تصفح كل القوالب</span>
+            </button>
+          </div>
+
+          <div class="section-heading">
+            <h2 class="section-title" id="order-title">اطلب هديتك الرقمية</h2>
+            <p class="section-subtitle">اختر القالب وحدد نظام التنفيذ المناسب لك، ثم أرسل بياناتك مباشرة لفريقنا عبر واتساب</p>
+          </div>
+
+          <div class="order-stepper" aria-label="خطوات إتمام الطلب">
+            <div class="order-stepper-item is-highlight">
+              <span class="order-stepper-dot pixel-num">1</span>
+              <span>اختيار القالب</span>
+            </div>
+            <div class="order-stepper-item">
+              <span class="order-stepper-dot pixel-num">2</span>
+              <span>نظام التنفيذ</span>
+            </div>
+            <div class="order-stepper-item">
+              <span class="order-stepper-dot pixel-num">3</span>
+              <span>تأكيد عبر واتساب</span>
+            </div>
+          </div>
+
+          <div class="order-shell">
+            <div class="order-step-label">
+              <span class="order-step-num pixel-num">1</span>
+              <span>القالب المختار</span>
+            </div>
+
+            <div class="order-selected-template" id="order-selected-template-card">
+              <div class="order-template-media" id="order-template-media">
+                <img id="order-template-img" src="/assets/templates/tpl-1.jpg" alt="صورة القالب المختار" loading="lazy" decoding="async">
+                <div class="order-template-fallback" id="order-template-icon-fallback" hidden>
+                  <svg class="px-icon px-icon--lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-gift"></use></svg>
+                </div>
+              </div>
+              <div class="order-template-info">
+                <div class="order-template-head-row">
+                  <strong id="order-template-title">كلاسيك فينيل (Classic Vinyl)</strong>
+                  <span class="order-template-vip pixel-badge-en" id="order-template-vip" hidden><svg class="px-icon px-icon--xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-crown"></use></svg>VIP</span>
+                </div>
+                <p id="order-template-desc">ألبوم ذكريات بقفل كتاب تفاعلي، مشغل أسطوانات كلاسيكي، وكارت خدش للمفاجأة.</p>
+                <div class="order-template-controls">
+                  <select class="order-select" id="order-template-select" aria-label="تغيير القالب المختار"></select>
+                  <button class="order-preview-mini-btn" id="order-template-preview-btn" type="button">
+                    <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-eye"></use></svg>
+                    <span>معاينة</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="order-step-label">
+              <span class="order-step-num pixel-num">2</span>
+              <span>اختر نظام التنفيذ المناسب</span>
+            </div>
+
+            <div class="order-mode-grid" id="order-mode-selector" role="radiogroup" aria-label="طريقة التنفيذ">
+              <button class="order-mode-card is-active" type="button" data-order-mode="by-heartlink" aria-pressed="true">
+                <div class="order-mode-top">
+                  <div class="order-mode-head-left">
+                    <div class="order-mode-icon"><svg class="px-icon px-icon--md" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-sparkle"></use></svg></div>
+                    <div class="order-mode-copy">
+                      <span class="order-mode-tag">الأكثر طلبًا • قوالب جاهزة</span>
+                      <strong>تنفيذ بواسطة HeartLink</strong>
+                    </div>
+                  </div>
+                  <span class="order-mode-check"><svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-check"></use></svg></span>
+                </div>
+                <div class="order-mode-copy">
+                  <span>أرسل تفاصيلك وصورك وفريقنا يجهّز القالب بالكامل ويبعتهولك جاهز للمشاركة.</span>
+                </div>
+                <ul class="order-mode-bullets">
+                  <li><svg class="px-icon px-icon--xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-check"></use></svg><span>تنفيذ كامل + معاينة قبل التسليم النهائي</span></li>
+                  <li><svg class="px-icon px-icon--xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-check"></use></svg><span>استلام كرابط خاص، تطبيق موبايل، أو QR</span></li>
+                </ul>
+              </button>
+
+              <button class="order-mode-card" type="button" data-order-mode="self-design" aria-pressed="false">
+                <div class="order-mode-top">
+                  <div class="order-mode-head-left">
+                    <div class="order-mode-icon is-self"><svg class="px-icon px-icon--md" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-sliders"></use></svg></div>
+                    <div class="order-mode-copy">
+                      <span class="order-mode-tag is-self">جديد • استوديو تفاعلي</span>
+                      <strong>استوديو التصميم (صمّم بنفسك)</strong>
+                    </div>
+                  </div>
+                  <span class="order-mode-check"><svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-check"></use></svg></span>
+                </div>
+                <div class="order-mode-copy">
+                  <span>صمّم هديتك بنفسك الآن مع معاينة حية، رفع الصور والفيديو والأغنية، وحجز رابطك الخاص على heartlinkeg.com فوراً.</span>
+                </div>
+                <ul class="order-mode-bullets">
+                  <li><svg class="px-icon px-icon--xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-check"></use></svg><span>رابط مخصص فوري: heartlinkeg.com/اسمك</span></li>
+                  <li><svg class="px-icon px-icon--xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-check"></use></svg><span>معاينة حية ورفع مباشر للصور والفيديو والصوت</span></li>
+                </ul>
+              </button>
+            </div>
+
+            <div class="order-custom-idea-banner">
+              <div class="order-custom-idea-copy">
+                <svg class="px-icon px-icon--md" style="color:var(--color-gold);" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-bulb"></use></svg>
+                <span><strong>تصميم مخصص من الصفر؟</strong>عندك فكرة مختلفة غير موجودة في القوالب؟ بننفذها لك خصيصًا حسب طلبك.</span>
+              </div>
+              <a class="order-custom-idea-link" data-dynamic-whatsapp href="https://wa.me/201125674359" target="_blank" rel="noopener noreferrer">
+                <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-whatsapp"></use></svg>
+                <span>ناقش فكرتك على واتساب</span>
+              </a>
+            </div>
+
+            <div class="order-mode-panel" id="order-panel-by-heartlink">
+              <div class="hl-abandoned-banner" id="hl-abandoned-banner" hidden role="status"></div>
+              <div class="order-autofill-bar" id="order-account-autofill-bar" hidden>
+                <div class="order-autofill-info">
+                  <span class="order-autofill-badge">بيانات حسابك مفعّلة تلقائياً</span>
+                  <span class="order-autofill-summary" id="order-autofill-summary"></span>
+                </div>
+                <button class="order-autofill-edit-btn" id="order-autofill-edit-btn" type="button">تعديل بياناتي</button>
+              </div>
+              <form id="heartlink-order-form" class="order-form-grid">
+                <div class="order-field">
+                  <label for="order-gift-names">الأسماء (اسمك &amp; اسمها)<span class="order-req">*</span></label>
+                  <input class="order-input" id="order-gift-names" type="text" required maxlength="120" placeholder="مثال: أحمد &amp; سارة">
+                </div>
+                <div class="order-field">
+                  <label for="order-site-password">باسورد فتح الموقع<span class="order-req">*</span></label>
+                  <input class="order-input" id="order-site-password" type="text" required maxlength="120" placeholder="رقم سري أو تاريخ مميز يفتح الموقع">
+                </div>
+                <div class="order-field">
+                  <label for="order-dates">التواريخ المميزة (للعداد وداخل الموقع)</label>
+                  <input class="order-input" id="order-dates" type="text" maxlength="300" placeholder="تاريخ بداية ارتباطكم + أي تواريخ تانية مهمة بمناسبتها">
+                </div>
+                <div class="order-field">
+                  <label for="order-song">الأغنية المفضلة</label>
+                  <input class="order-input" id="order-song" type="text" maxlength="200" placeholder="اسم الأغنية أو لينك ليها (أو ابعتها في الواتساب)">
+                </div>
+                <div class="order-field order-field-full">
+                  <label for="order-messages">الرسائل والكلام جوه الموقع</label>
+                  <textarea class="order-textarea" id="order-messages" rows="2" maxlength="1200" placeholder="اكتب رسالتك الأساسية أو أي جمل تحب نضيفها (أو سيبها علينا)"></textarea>
+                </div>
+                <div class="order-field order-field-full">
+                  <label for="order-custom-details">تفاصيل أو إضافات خاصة (اختياري)</label>
+                  <textarea class="order-textarea" id="order-custom-details" rows="2" maxlength="800" placeholder="اكتب اي تفاصيل محتاجه تاني"></textarea>
+                </div>
+                <div class="order-field order-field-full" id="hl-direct-promo-mount"></div>
+                <p class="order-simple-hint order-field-full">الصور والفيديوهات هتبعتها في شات الواتساب بعد إرسال الطلب.</p>
+                <div class="order-field-full">
+                  <button class="order-whatsapp-submit" type="submit">
+                    <svg class="px-icon px-icon--md" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-whatsapp"></use></svg>
+                    <span>إرسال الطلب عبر واتساب</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="order-mode-panel" id="order-panel-self-design" hidden>
+              <div class="hl-studio-wrap" id="hl-gift-studio-root">
+                <!-- Compact Launch Card (visible only when user exits full-screen mode) -->
+                <div class="hl-studio-launch-card" id="hl-studio-launch-card">
+                  <div class="hl-studio-launch-info">
+                    <span class="hl-studio-launch-badge">محرر مرئي بملء الشاشة</span>
+                    <h4 id="hl-launch-template-title">استوديو HeartLink الاحترافي</h4>
+                    <p id="hl-launch-package-meta">اضغط مباشرة على أي نص أو صورة أو فيديو أو كارت داخل القالب لتعديله فوراً.</p>
+                  </div>
+                  <div class="hl-studio-launch-actions">
+                    <button class="hl-studio-launch-btn" id="hl-studio-enter-fs" type="button">فتح المحرر بملء الشاشة</button>
+                    <button class="hl-studio-mini-btn" id="hl-studio-launch-settings" type="button">إعدادات الهدية</button>
+                  </div>
+                </div>
+
+                <!-- Pro Full-Screen Visual Canvas Workspace (100% Viewport) -->
+                <div class="hl-fs-studio" id="hl-studio-workspace" data-fullscreen="0">
+                  <!-- Sleek Floating Top Bar -->
+                  <header class="hl-fs-topbar" id="hl-studio-topbar" role="toolbar" aria-label="أدوات الاستوديو">
+                    <div class="hl-fs-topbar-group hl-fs-topbar-start">
+                      <button class="hl-fs-icon-btn" id="hl-studio-exit-fs" type="button" title="خروج من ملء الشاشة" aria-label="خروج من ملء الشاشة"></button>
+
+                      <div class="hl-studio-autosave-pill is-idle" id="hl-studio-autosave-pill" role="status" aria-live="polite" hidden>
+                        <span class="hl-autosave-dot" aria-hidden="true"></span>
+                        <span id="hl-studio-autosave-text">تم الحفظ تلقائياً</span>
+                      </div>
+
+                      <div class="hl-fs-history-group">
+                        <button class="hl-fs-tool-btn" id="hl-dyn-undo-btn" type="button" disabled title="تراجع (Ctrl+Z)" aria-label="تراجع">
+                          <span class="hl-fs-btn-label">تراجع</span><span class="hl-fs-count" id="hl-dyn-undo-count"></span>
+                        </button>
+                        <button class="hl-fs-tool-btn" id="hl-dyn-redo-btn" type="button" disabled title="إعادة (Ctrl+Y)" aria-label="إعادة">
+                          <span class="hl-fs-btn-label">إعادة</span><span class="hl-fs-count" id="hl-dyn-redo-count"></span>
+                        </button>
+                        <button class="hl-fs-tool-btn is-del-pill" id="hl-dyn-deleted-toggle" type="button" hidden title="استرجاع العناصر المحذوفة">
+                          <span>المحذوفات:</span> <span id="hl-dyn-deleted-count">0</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="hl-fs-topbar-group hl-fs-topbar-end">
+                      <button class="hl-fs-tool-btn is-preview-btn" id="hl-dyn-mode-toggle" type="button" aria-pressed="false" title="معاينة صافية للهدية">
+                        <span>معاينة</span>
+                      </button>
+
+                      <button class="hl-fs-tool-btn is-settings-btn" id="hl-studio-settings-btn" type="button" aria-haspopup="dialog" aria-controls="hl-studio-settings-drawer">
+                        <span>إعدادات الهدية</span>
+                        <span class="hl-settings-overlimit-dot" id="hl-settings-overlimit-dot" hidden aria-label="تجاوز حد الباقة"></span>
+                      </button>
+
+                      <button class="hl-fs-submit-btn" id="hl-studio-submit-btn" type="button">
+                        تأكيد وإنشاء الهدية 
+                      </button>
+                    </div>
+                  </header>
+
+                  <!-- Deleted Items Quick Popover -->
+                  <div class="hl-dyn-deleted-drawer hl-fs-deleted-popover" id="hl-dyn-deleted-drawer" hidden></div>
+
+                  <!-- Floating Overlays Strip (Draft Restore / Over-Limit Alert / Errors) -->
+                  <div class="hl-fs-notices" id="hl-studio-floating-notices">
+                    <!-- Smart Restore Draft Card (Shown when heartlink_studio_draft exists) -->
+                    <div class="hl-draft-restore-card" id="hl-studio-draft-banner" hidden role="region" aria-label="استرجاع مسودة الهدية">
+                      <div class="hl-draft-restore-main">
+                        <span class="hl-draft-restore-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg></span>
+                        <div class="hl-draft-restore-copy">
+                          <strong>وجدنا مسودة غير مكتملة من زيارتك السابقة — هل تريد استكمال التعديل من مكان ما توقفت؟</strong>
+                          <span class="hl-draft-restore-meta" id="hl-studio-draft-meta"></span>
+                        </div>
+                      </div>
+                      <div class="hl-draft-restore-actions">
+                        <button class="hl-draft-btn is-restore" id="hl-studio-draft-restore" type="button">استكمال المسودة</button>
+                        <button class="hl-draft-btn is-discard" id="hl-studio-draft-discard" type="button">بدء من جديد</button>
+                      </div>
+                    </div>
+
+                    <!-- Floating Over-Limit Package Alert Pill -->
+                    <div class="hl-fs-overlimit-toast" id="hl-studio-floating-overlimit" hidden role="alert">
+                      <span id="hl-floating-overlimit-text"></span>
+                      <button class="hl-fs-toast-link" id="hl-floating-overlimit-upgrade" type="button">تغيير الباقة</button>
+                    </div>
+
+                    <p class="hl-media-error hl-fs-toast-error" id="hl-dyn-upload-error" hidden></p>
+                    <p class="hl-media-error hl-fs-toast-error" id="hl-studio-submit-error" hidden></p>
+                  </div>
+
+                  <!-- 100% Viewport Live Template Canvas -->
+                  <div class="hl-fs-canvas-stage" id="hl-studio-canvas-stage">
+                    <iframe class="hl-fs-iframe" id="hl-studio-live-iframe" src="/templates/1.html?studioPreview=1" title="محرر القالب بملء الشاشة" loading="lazy"></iframe>
+                  </div>
+
+                  <!-- Hidden Cloudinary Direct File Pickers -->
+                  <input id="hl-dyn-file-image" type="file" accept="image/*" hidden>
+                  <input id="hl-dyn-file-video" type="file" accept="video/*" hidden>
+                  <input id="hl-dyn-file-audio" type="file" accept="audio/*" hidden>
+
+                  <!-- Global Gift Settings Drawer / Modal (إعدادات الهدية ) -->
+                  <div class="hl-settings-backdrop" id="hl-studio-settings-backdrop" hidden></div>
+                  <aside class="hl-settings-drawer" id="hl-studio-settings-drawer" role="dialog" aria-modal="true" aria-labelledby="hl-settings-drawer-title" hidden>
+                    <div class="hl-settings-drawer-head">
+                      <div>
+                        <h3 id="hl-settings-drawer-title">إعدادات الهدية العامة</h3>
+                        <p>الرابط المخصص، الباسورد، الأغنية، تاريخ العدّاد، الباقة والقالب</p>
+                      </div>
+                      <button class="hl-settings-close-btn" id="hl-studio-settings-close" type="button" aria-label="إغلاق الإعدادات"></button>
+                    </div>
+
+                    <div class="hl-settings-drawer-body">
+                      <!-- Account / Guest Status -->
+                      <div class="hl-studio-identity-bar" id="hl-studio-identity-bar"></div>
+
+                      <!-- 1. Custom Gift Link (Slug) + Customer Name + Password -->
+                      <div class="hl-studio-card" id="hl-settings-slug-section">
+                        <div class="hl-studio-card-head">
+                          <h4><span class="hl-studio-step-num">1</span>رابط الهدية والباسورد</h4>
+                        </div>
+
+                        <div class="hl-studio-field">
+                          <label for="hl-studio-slug">رابط هديتك على الدومين (حروف إنجليزية وأرقام وشرطات فقط) *</label>
+                          <div class="hl-slug-box" id="hl-slug-box">
+                            <span class="hl-slug-prefix">heartlinkeg.com/</span>
+                            <input class="hl-slug-input" id="hl-studio-slug" type="text" dir="ltr" autocomplete="off" spellcheck="false" maxlength="48" placeholder="ahmed-sara">
+                          </div>
+                          <div class="hl-slug-status is-idle" id="hl-slug-status" role="status" aria-live="polite">
+                            اختر اسماً بالإنجليزية ليكون رابط هديتك على الدومين مباشرة مثل: ahmed-sara
+                          </div>
+                        </div>
+
+                        <div class="hl-studio-fields">
+                          <div class="hl-studio-field">
+                            <label for="hl-studio-password">باسورد دخول الهدية (اختياري)</label>
+                            <input class="hl-studio-input" id="hl-studio-password" type="text" maxlength="80" placeholder="اتركه فارغاً للفتح المباشر">
+                          </div>
+                          <div class="hl-studio-field">
+                            <label for="hl-studio-customer-name">اسمك (للتواصل والمتابعة)</label>
+                            <input class="hl-studio-input" id="hl-studio-customer-name" type="text" maxlength="120" placeholder="مثلاً: مصطفى جبر">
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- 2. Background Song / Audio (Cloudinary) & Counter Date -->
+                      <div class="hl-studio-card">
+                        <div class="hl-studio-card-head">
+                          <h4><span class="hl-studio-step-num">2</span>الأغنية الخلفية وتاريخ العدّاد</h4>
+                        </div>
+
+                        <div class="hl-settings-audio-box">
+                          <div class="hl-dyn-item-head">
+                            <span class="hl-dyn-item-tag" id="hl-studio-audio-status">موسيقى القالب الافتراضية</span>
+                            <button class="hl-dyn-act-btn is-del" id="hl-studio-audio-delete-btn" type="button">كتم الصوت</button>
+                          </div>
+                          <input class="hl-studio-input" id="hl-studio-audio-title" type="text" maxlength="120" placeholder="اسم الأغنية الظاهر في المشغل (مثلاً: أغنيتنا المفضلة )">
+                          <button class="hl-upload-trigger-btn" id="hl-studio-audio-upload-btn" type="button">
+                            ⬆️ رفع أغنية / صوت من جهازك (حتى 15MB / 6 دقائق)
+                          </button>
+                          <div class="hl-upload-progress" id="hl-dyn-upload-progress" hidden>
+                            <div class="hl-upload-progress-meta">
+                              <span data-progress-label>جاري الرفع إلى Cloudinary...</span>
+                              <span data-progress-pct>0%</span>
+                            </div>
+                            <div class="hl-upload-progress-track"><div class="hl-upload-progress-fill" data-progress-fill></div></div>
+                          </div>
+                        </div>
+
+                        <div class="hl-studio-field" id="hl-studio-counter-field">
+                          <label for="hl-studio-counter-date">تاريخ العدّاد المباشر (للباقة المميزة و VIP)</label>
+                          <input class="hl-studio-input" id="hl-studio-counter-date" type="date">
+                          <p class="hl-studio-hint">يُحدّث عدّاد السنوات والأيام في القالب لحظياً.</p>
+                        </div>
+                      </div>
+
+                      <!-- 3. Dynamic Packages Picker & Live Quota Bar -->
+                      <div class="hl-studio-card" id="hl-settings-packages-section">
+                        <div class="hl-studio-card-head">
+                          <h4><span class="hl-studio-step-num">3</span>اختيار الباقة والأسعار</h4>
+                        </div>
+                        <div class="hl-pkg-grid" id="hl-studio-packages-grid" role="radiogroup" aria-label="اختيار باقة الهدية"></div>
+
+                        <div class="hl-pkg-sticky-bar" id="hl-pkg-sticky-bar">
+                          <div class="hl-pkg-sticky-top">
+                            <strong id="hl-pkg-sticky-title">الباقة المميزة  — 350 ج</strong>
+                            <span class="hl-pkg-usage-pill" id="hl-pkg-sticky-usage">الصور: 0/7 • الفيديو: 0/1</span>
+                          </div>
+                          <p class="hl-pkg-sticky-desc" id="hl-pkg-sticky-desc"></p>
+                          <div class="hl-pkg-overlimit-alert" id="hl-pkg-overlimit-alert" hidden role="alert">
+                            <strong>تنبيه: لقد تجاوزت الحد المجاني لباقتك الحالية — سيتم احتساب تكلفة إضافية على العناصر الزيادة وتحديد السعر النهائي عند التواصل عبر واتساب.</strong>
+                            <span class="hl-pkg-overlimit-badge" id="hl-pkg-overlimit-count"></span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- 4. VIP Exclusive Theme Colors & Section Toggles (VIP Only) -->
+                      <div class="hl-vip-exclusive-box" id="hl-studio-vip-card" hidden>
+                        <div class="hl-vip-exclusive-head">
+                          <strong>تخصيص باقة VIP (ألوان وأقسام القالب)</strong>
+                          <span>تحكم كامل في الألوان الأساسية وإظهار أو إخفاء أقسام VIP</span>
+                        </div>
+                        <div class="hl-vip-colors-row">
+                          <div class="hl-studio-field">
+                            <label for="hl-vip-color-accent">اللون الرئيسي</label>
+                            <input class="hl-studio-color-input" id="hl-vip-color-accent" type="color" value="#e85d88">
+                          </div>
+                          <div class="hl-studio-field">
+                            <label for="hl-vip-color-bg">لون الخلفية</label>
+                            <input class="hl-studio-color-input" id="hl-vip-color-bg" type="color" value="#14091e">
+                          </div>
+                          <button class="hl-studio-mini-btn" id="hl-vip-reset-colors" type="button">استعادة ألوان القالب</button>
+                        </div>
+                        <div class="hl-vip-toggles-grid">
+                          <label class="hl-vip-toggle"><input id="hl-vip-show-counter" type="checkbox" checked><span>إظهار عدّاد الذكريات</span></label>
+                          <label class="hl-vip-toggle"><input id="hl-vip-show-promises" type="checkbox" checked><span>إظهار كروت الوعود</span></label>
+                          <label class="hl-vip-toggle"><input id="hl-vip-show-qr" type="checkbox" checked><span>إظهار باركود QR Code</span></label>
+                        </div>
+                      </div>
+
+                      <!-- 5. Template Switcher (22 Templates) -->
+                      <div class="hl-studio-card">
+                        <div class="hl-studio-card-head">
+                          <h4><span class="hl-studio-step-num">4</span>تغيير القالب (24 قالب)</h4>
+                        </div>
+                        <select class="hl-studio-input" id="hl-studio-tpl-select" aria-label="اختيار القالب"></select>
+                        <div class="hl-studio-templates-grid hl-studio-templates-grid--22" id="hl-studio-templates-grid"></div>
+                      </div>
+                    </div>
+
+                    <div class="hl-settings-drawer-foot">
+                      <button class="hl-dyn-tool-btn is-subtle" id="hl-dyn-reset-btn" type="button">استعادة القالب الأصلي</button>
+                      <button class="hl-studio-submit-btn hl-drawer-submit-btn" id="hl-drawer-submit-btn" type="button">تأكيد وإنشاء الهدية</button>
+                    </div>
+                  </aside>
+                </div>
+
+                <!-- Order Completion / Locked Link Confirmation Screen -->
+                <div class="hl-studio-success" id="hl-studio-success" hidden>
+                  <div class="hl-studio-success-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+                  <h3>تم إنشاء هديتك وحجز الرابط بنجاح!</h3>
+                  <div class="hl-studio-success-url-box">
+                    <a id="hl-studio-success-link" href="#" target="_blank" rel="noopener noreferrer">https://heartlinkeg.com/</a>
+                    <button class="hl-studio-mini-btn" id="hl-studio-success-copy" type="button">نسخ الرابط</button>
+                  </div>
+                  <div class="hl-studio-success-summary" id="hl-studio-success-summary"></div>
+                  <p class="hl-studio-success-notice">
+                    هديتك جاهزة ومحفوظة على هذا الرابط، لكنها مقفولة حالياً  — يرجى التواصل عبر واتساب للدفع والتفعيل خلال 24 ساعة وإلا سيتم حذفها تلقائياً.
+                  </p>
+                  <div class="hl-studio-success-timer">
+                    <span>الوقت المتبقي قبل الحذف التلقائي:</span>
+                    <strong id="hl-studio-success-timer-text" dir="ltr">24:00:00</strong>
+                  </div>
+                  <div class="hl-studio-success-actions">
+                    <a class="hl-studio-wa-cta" id="hl-studio-success-wa" href="https://wa.me/201125674359" target="_blank" rel="noopener noreferrer">
+                      تفعيل الهدية عبر واتساب 
+                    </a>
+                    <button class="hl-studio-mini-btn" id="hl-studio-success-account" type="button" hidden>عرضها في حسابي</button>
+                    <button class="hl-studio-mini-btn" id="hl-studio-success-new" type="button">تصميم هدية أخرى</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         VIEW 4: CUSTOMER REVIEWS RAINBOW ARC & STATS TICKER (#reviews)
+         ==================================================================== -->
+    <div class="page-view" data-view="reviews" id="reviews" aria-hidden="true">
+      <section class="subview-section" aria-labelledby="reviews-title">
+        <div class="container">
+          <div class="subview-topbar">
+            <button class="back-home-pill" type="button" data-scroll-to="home">
+              <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-arrow-right"></use></svg>
+              <span>العودة للرئيسية</span>
+            </button>
+            <button class="back-home-pill" type="button" data-scroll-to="new-order">
+              <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-gift"></use></svg>
+              <span>اطلب هديتك الآن</span>
+            </button>
+          </div>
+
+          <div class="section-heading">
+            <h2 class="section-title" id="reviews-title">آراء العملاء</h2>
+          </div>
+
+          <!-- Deduplicated Calm 3-Metric Summary Bar -->
+          <div class="reviews-stats-bar" aria-label="إحصائيات رضا عملاء HeartLink">
+            <div class="reviews-stat-item">
+              <span class="reviews-stat-val pixel-num">+300</span>
+              <span class="reviews-stat-label">تصميم مكتمل</span>
+            </div>
+            <div class="reviews-stat-item">
+              <span class="reviews-stat-val pixel-num">100%</span>
+              <span class="reviews-stat-label">رضا العملاء</span>
+            </div>
+            <div class="reviews-stat-item">
+              <span class="reviews-stat-val pixel-num">24/7</span>
+              <span class="reviews-stat-label">دعم وتجاوب فوري</span>
+            </div>
+          </div>
+
+          <div class="reviews-arc-slider" id="reviews-arc-slider" aria-label="معرض آراء العملاء المتحرك">
+            <!-- [FIREBASE DYNAMIC BINDING: /reviews] -->
+            <div class="reviews-grid reviews-arc-track" id="reviews-arc-track"></div>
+          </div>
+          <div class="badge-separator">ثقتكم هي سر نجاحنا</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         VIEW 5: WHY HEARTLINK (#details)
+         ==================================================================== -->
+    <div class="page-view" data-view="details" id="details" aria-hidden="true">
+      <section class="subview-section" aria-labelledby="details-title">
+        <div class="container">
+          <div class="subview-topbar">
+            <button class="back-home-pill" type="button" data-scroll-to="home">
+              <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-arrow-right"></use></svg>
+              <span>العودة للرئيسية</span>
+            </button>
+            <button class="back-home-pill" type="button" data-action="open-more">
+              <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-more"></use></svg>
+              <span>باقي الأقسام</span>
+            </button>
+          </div>
+
+          <div class="section-heading">
+            <h2 class="section-title" id="details-title">ليه تختار <bdi dir="ltr">HeartLink</bdi>&rlm;؟</h2>
+            <p class="section-subtitle">كل ما تحتاجه لتقديم هدية رقمية آمنة ومميزة بأسلوب احترافي</p>
+          </div>
+
+          <div class="details-shell">
+            <div class="details-group">
+              <span class="details-group-label">المزايا الأساسية</span>
+              <div class="feature-row">
+                <div class="icon-circle"><svg class="px-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-lock"></use></svg></div>
+                <div>
+                  <strong>خصوصية تامة محمية بكلمة سر</strong>
+                  <small>موقعكم محمي بكلمة سر خاصة بكم، إنتو بس اللي تقدروا تشوفوه وتستمتعوا به.</small>
+                </div>
+              </div>
+
+              <div class="feature-row">
+                <div class="icon-circle is-gold"><svg class="px-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-share"></use></svg></div>
+                <div>
+                  <strong>رابط دائم أو تطبيق موبايل أو QR</strong>
+                  <small>اختار طريقة الإهداء اللي تناسبك: لينك خاص دائم، تطبيق هاتف، أو بطاقة QR تفاعلية.</small>
+                </div>
+              </div>
+
+              <div class="feature-row is-dashed-accent">
+                <div class="icon-circle"><svg class="px-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-bulb"></use></svg></div>
+                <div>
+                  <strong>قوالب جاهزة، تحكم ذاتي، أو تنفيذ من الصفر</strong>
+                  <small>اختر من قوالبنا، أو استلم لوحة تحكم تعدّل بها بنفسك، أو نفّذ فكرتك الخاصة من الصفر.</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="details-group">
+              <span class="details-group-label">معايير الجودة والخدمة</span>
+              <div class="details-standards-grid">
+                <div class="feature-box"><svg class="px-icon px-icon--md" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-clock"></use></svg><span>استلام سريع</span></div>
+                <div class="feature-box"><svg class="px-icon px-icon--md" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-award"></use></svg><span>ضمان جودة ومعاينة</span></div>
+                <div class="feature-box"><svg class="px-icon px-icon--md is-gold" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-bolt"></use></svg><span>رد ودعم سريع 24/7</span></div>
+                <div class="feature-box"><svg class="px-icon px-icon--md" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-pen"></use></svg><span>تعديل حر</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         VIEW 6: ORDER STEPS (#steps)
+         ==================================================================== -->
+    <div class="page-view" data-view="steps" id="steps" aria-hidden="true">
+      <section class="subview-section" aria-labelledby="steps-title">
+        <div class="container">
+          <div class="subview-topbar">
+            <button class="back-home-pill" type="button" data-scroll-to="home">
+              <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-arrow-right"></use></svg>
+              <span>العودة للرئيسية</span>
+            </button>
+            <button class="back-home-pill" type="button" data-scroll-to="new-order">
+              <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-gift"></use></svg>
+              <span>ابدأ طلبك الآن</span>
+            </button>
+          </div>
+
+          <div class="section-heading">
+            <h2 class="section-title" id="steps-title">اطلب هديتك في 3 خطوات واضحة</h2>
+            <p class="section-subtitle">تسلسل بسيط وواضح من اختيار القالب وحتى استلام هديتك جاهزة للمشاركة</p>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-card-head">
+                <div class="step-number pixel-num">01</div>
+                <span class="step-icon-badge" aria-hidden="true"><svg class="px-icon px-icon--md" style="color: var(--color-gold);" viewBox="0 0 24 24"><use href="#px-bulb"></use></svg></span>
+              </div>
+              <div class="step-text">
+                <strong>استكشف واختار</strong>
+                <p>تصفّح القوالب الجاهزة وعاينها مباشرة، أو شاركنا فكرة مخصصة من الصفر تناسب مناسبتكم.</p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-card-head">
+                <div class="step-number pixel-num">02</div>
+                <span class="step-icon-badge" aria-hidden="true"><svg class="px-icon px-icon--md" style="color: var(--color-primary-light);" viewBox="0 0 24 24"><use href="#px-sliders"></use></svg></span>
+              </div>
+              <div class="step-text">
+                <strong>حدد نظام التنفيذ</strong>
+                <p>اختار تنفيذ كامل بواسطة فريق HeartLink، أو اطلب القالب مزودًا بأداة تحكم خاصة تعدّل فيها بنفسك.</p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-card-head">
+                <div class="step-number pixel-num">03</div>
+                <span class="step-icon-badge" aria-hidden="true"><svg class="px-icon px-icon--md" style="color: var(--color-accent);" viewBox="0 0 24 24"><use href="#px-gift"></use></svg></span>
+              </div>
+              <div class="step-text">
+                <strong>عاين واستلم هديتك</strong>
+                <p>راجع الهدية وتأكد من كل تفصيلة قبل التسليم، واستلمها كرابط خاص أو تطبيق موبايل أو QR جاهز للمشاركة.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="steps-cta-box">
+            <h3>جاهز نبدأ أول خطوة في هديتك؟</h3>
+            <p>اختار من بين القوالب الجاهزة أو ابعتلنا فكرتك الخاصة وهنجهزها بأعلى دقة.</p>
+            <div class="steps-cta-actions">
+              <button class="btn btn-primary" type="button" data-scroll-to="new-order" data-preset-order-mode="by-heartlink">
+                <svg class="px-icon px-icon--md" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-gift"></use></svg>
+                <span>اطلب هديتك الآن</span>
+              </button>
+              <button class="btn btn-secondary" type="button" data-scroll-to="demo">
+                <svg class="px-icon px-icon--md" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-grid"></use></svg>
+                <span>تصفح القوالب</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         VIEW 7: HEARTLINK REWARDS (#rewards)
+         ==================================================================== -->
+    <div class="page-view" data-view="rewards" id="rewards" aria-hidden="true">
+      <section class="subview-section" aria-labelledby="rewards-title">
+        <div class="container">
+          <div class="subview-topbar">
+            <button class="back-home-pill" type="button" data-scroll-to="home">
+              <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-arrow-right"></use></svg>
+              <span>العودة للرئيسية</span>
+            </button>
+            <button class="back-home-pill" type="button" data-action="open-more">
+              <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-more"></use></svg>
+              <span>باقي الأقسام</span>
+            </button>
+          </div>
+
+          <div class="rewards-hero">
+            <span class="section-pill"><svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-crown"></use></svg>مكافآت HeartLink</span>
+            <h2 class="section-title" id="rewards-title">اكسب هدية <span class="pixel-badge-en">VIP</span> مجانية</h2>
+            <p>عندك جمهور متفاعل؟ شارك فكرة الهدايا الرقمية أو اعمل فيديو تسويقي عن منصة HeartLink، واكسب هدية رقمية VIP مجانية بكامل المميزات تهديها لمن تحب</p>
+          </div>
+
+          <div class="rewards-grid--full">
+            <article class="rewards-panel rewards-panel--wide">
+              <div class="rewards-panel__heading">
+                <span class="rewards-panel__icon"><svg class="px-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-gift"></use></svg></span>
+                <h3>المكافأة</h3>
+              </div>
+              <p>بعد ما الفيديو يحقق الشروط المطلوبة، ابعتلنا رابطه على واتساب. هنراجعه، ولو مستوفي الشروط هنصمم لك هدية VIP مجانية بكامل المميزات.</p>
+            </article>
+
+            <article class="rewards-panel">
+              <div class="rewards-panel__heading">
+                <span class="rewards-panel__icon"><svg class="px-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-video"></use></svg></span>
+                <h3>المطلوب</h3>
+              </div>
+              <p>اعمل فيديو على تيك توك أو إنستجرام ريلز أو فيسبوك عن أحد الموضوعات التالية:</p>
+              <ul>
+                <li>فكرة الهدايا الرقمية</li>
+                <li>تجربة HeartLink</li>
+                <li>شرح فكرة المنصة</li>
+                <li>فيديو تسويقي يعرف الناس بـ HeartLink</li>
+              </ul>
+            </article>
+
+            <article class="rewards-panel">
+              <div class="rewards-panel__heading">
+                <span class="rewards-panel__icon"><svg class="px-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-whatsapp"></use></svg></span>
+                <h3>طريقة التقديم</h3>
+              </div>
+              <p>بعد تحقيق الشروط، ابعتلنا رابط الفيديو على واتساب. هنراجعه، وبعد الموافقة هنجهز لك هدية VIP مجانية</p>
+              <a class="rewards-whatsapp" data-dynamic-whatsapp href="https://wa.me/201125674359" target="_blank" rel="noopener noreferrer">
+                <svg class="px-icon px-icon--md" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-whatsapp"></use></svg>
+                <span>ابعت رابط الفيديو على واتساب</span>
+              </a>
+            </article>
+
+            <article class="rewards-panel rewards-panel--wide">
+              <div class="rewards-panel__heading">
+                <span class="rewards-panel__icon"><svg class="px-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-list"></use></svg></span>
+                <h3>الشروط</h3>
+              </div>
+              <ul>
+                <li>يكون عندك 10 آلاف متابع على الأقل.</li>
+                <li>الفيديو يحقق 5 آلاف مشاهدة على الأقل.</li>
+                <li>يكون محتوى الفيديو متعلق بـ HeartLink أو فكرة الهدايا الرقمية.</li>
+                <li>يجب وضع رابط HeartLink في البايو أو في أول تعليق مثبت.</li>
+                <li>يمنع استخدام المشاهدات أو المتابعين الوهميين.</li>
+                <li>يتم مراجعة إحصائيات الفيديو يدويًا.</li>
+                <li>يجب أن يظل الفيديو متاحًا للعامة.</li>
+              </ul>
+            </article>
+
+            <article class="rewards-panel rewards-panel--wide rewards-panel--rules">
+              <div class="rewards-panel__heading">
+                <span class="rewards-panel__icon"><svg class="px-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-warn"></use></svg></span>
+                <h3>الأحكام</h3>
+              </div>
+              <p>إذا تم حذف الفيديو أو جعله خاصًا بعد تفعيل الهدية المجانية، سيتم إيقاف رابط الهدية وحذف الطلب.</p>
+            </article>
+          </div>
+
+          <p class="rewards-signature">HeartLink — حوّل لحظاتكم لهدية رقمية فريدة</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         VIEW 8: FAQ ACCORDION (#faq — Live Firebase /faq)
+         ==================================================================== -->
+    <div class="page-view" data-view="faq" id="faq" aria-hidden="true">
+      <section class="subview-section" aria-labelledby="faq-title">
+        <div class="container">
+          <div class="subview-topbar">
+            <button class="back-home-pill" type="button" data-scroll-to="home">
+              <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-arrow-right"></use></svg>
+              <span>العودة للرئيسية</span>
+            </button>
+            <button class="back-home-pill" type="button" data-action="open-more">
+              <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-more"></use></svg>
+              <span>باقي الأقسام</span>
+            </button>
+          </div>
+
+          <div class="section-heading">
+            <h2 class="section-title" id="faq-title">الأسئلة الشائعة</h2>
+            <p class="section-subtitle">كل الإجابات اللي ممكن تحتاجها قبل ما تطلب هديتك الرقمية من HeartLink.</p>
+          </div>
+
+          <!-- [FIREBASE DYNAMIC BINDING: /faq] -->
+          <div class="faq-list"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         VIEW 9: DEDICATED CONTACT PAGE (#contact)
+         ==================================================================== -->
+    <div class="page-view" data-view="contact" id="contact" aria-hidden="true">
+      <section class="subview-section" aria-labelledby="contact-title">
+        <div class="container">
+          <div class="subview-topbar">
+            <button class="back-home-pill" type="button" data-scroll-to="home">
+              <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-arrow-right"></use></svg>
+              <span>العودة للرئيسية</span>
+            </button>
+            <button class="back-home-pill" type="button" data-scroll-to="new-order">
+              <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-gift"></use></svg>
+              <span>نموذج الطلب السريع</span>
+            </button>
+          </div>
+
+          <div class="contact-hero-card">
+            <div class="contact-orb" aria-hidden="true">
+              <svg class="px-icon" viewBox="0 0 24 24"><use href="#px-send"></use></svg>
+            </div>
+            <h2 class="section-title" id="contact-title">جاهز تبهرهم؟</h2>
+            <p>اطلب هديتك الرقمية دلوقتي<br>وسيب الباقي علينا</p>
+
+            <div class="contact-cta-stack">
+              <a class="order-btn order-btn--whatsapp" data-dynamic-whatsapp href="https://wa.me/201125674359" target="_blank" rel="noopener noreferrer">
+                <svg class="px-icon px-icon--lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-whatsapp"></use></svg>
+                <span>اطلب عبر الواتساب</span>
+              </a>
+              <a class="order-btn order-btn--tiktok" data-dynamic-tiktok href="https://www.tiktok.com/@ba7bak.28" target="_blank" rel="noopener noreferrer">
+                <svg class="px-icon px-icon--lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-tiktok"></use></svg>
+                <span>شاهد باقي أعمالنا</span>
+              </a>
+            </div>
+
+            <div class="badge-separator" style="margin-bottom:0;">HeartLink Experience</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ======================================================================
+       Ultra-Clean Minimalist Footer Bar (Clears Floating Bottom Dock)
+       ====================================================================== -->
+  <footer class="site-footer" aria-label="تذييل منصة HeartLink">
+    <div class="container">
+      <div class="footer-bottom-bar">
+        <p class="footer-copyright-tag">
+          © 2026 <bdi dir="ltr">HeartLink</bdi>. جميع الحقوق محفوظة — صُنع بكل عناية في مصر.
+        </p>
+
+        <div class="footer-bottom-actions">
+          <a class="footer-mini-action" href="#terms" data-open-legal="terms">الشروط والأحكام</a>
+          <span class="sep" aria-hidden="true">•</span>
+          <a class="footer-mini-action" href="#privacy" data-open-legal="privacy">سياسة الخصوصية</a>
+          <span class="sep" aria-hidden="true">•</span>
+          <a class="footer-mini-action" href="/contact" data-scroll-to="contact">تواصل معنا</a>
+          <span class="sep" aria-hidden="true">•</span>
+          <button class="footer-mini-action" type="button" data-action="open-install">تثبيت التطبيق</button>
+
+          <div class="footer-mini-socials" aria-label="حسابات HeartLink">
+            <a class="footer-top-btn is-wa" data-dynamic-whatsapp href="https://wa.me/201125674359" target="_blank" rel="noopener noreferrer" aria-label="واتساب HeartLink" title="واتساب">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.52-5.25c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7.01c0 5.46-4.44 9.87-9.9 9.87zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+            </a>
+            <a class="footer-top-btn" data-dynamic-tiktok href="https://www.tiktok.com/@ba7bak.28" target="_blank" rel="noopener noreferrer" aria-label="تيك توك HeartLink" title="تيك توك">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+            </a>
+            <a class="footer-top-btn" href="/" data-scroll-to="home" aria-label="العودة للأعلى" title="العودة للأعلى">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="18 15 12 9 6 15"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       Desktop & Tablet Floating Liquid Glass Bottom Dock (>= 768px)
+       ====================================================================== -->
+  <nav class="desktop-nav" id="desktop-bottom-dock" aria-label="التنقل الرئيسي للكمبيوتر">
+    <!-- Drop-Up Menu under "المزيد" -->
+    <div class="nav-dropdown-wrap" id="desktop-more-dropdown">
+      <button class="desktop-nav-link" id="desktop-more-trigger" type="button" data-action="toggle-more-dropdown" data-nav-target="more" aria-haspopup="menu" aria-expanded="false" aria-controls="desktop-more-menu">
+        <svg class="hl-nav-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="5.5" cy="12" r="2"/>
+          <circle cx="12" cy="12" r="2"/>
+          <circle cx="18.5" cy="12" r="2"/>
+        </svg>
+        <span>المزيد</span>
+        <svg class="hl-nav-chevron nav-dropdown-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+      <div class="nav-dropdown-menu hl-app-popover" id="desktop-more-menu" role="menu" aria-label="قائمة المزيد" aria-hidden="true">
+        <div class="hl-app-menu-group">
+          <div class="hl-app-menu-section-label">استكشاف المنصة</div>
+          <button class="nav-dropdown-item hl-app-menu-row" type="button" role="menuitem" data-scroll-to="details">
+            <span class="nav-dropdown-icon" aria-hidden="true"><svg class="px-icon px-icon--sm" viewBox="0 0 24 24"><use href="#px-gem"></use></svg></span>
+            <span class="nav-dropdown-copy">
+              <strong>ليه تختار <bdi dir="ltr">HeartLink</bdi>&rlm;؟</strong>
+              <small>الخصوصية، الجودة، وطرق التسليم</small>
+            </span>
+            <span class="hl-app-menu-chevron" aria-hidden="true"><svg class="px-icon px-icon--xs" viewBox="0 0 24 24"><use href="#px-chevron-left"></use></svg></span>
+          </button>
+          <button class="nav-dropdown-item hl-app-menu-row" type="button" role="menuitem" data-scroll-to="steps">
+            <span class="nav-dropdown-icon" aria-hidden="true"><svg class="px-icon px-icon--sm" viewBox="0 0 24 24"><use href="#px-list"></use></svg></span>
+            <span class="nav-dropdown-copy">
+              <strong>خطوات الطلب</strong>
+              <small>رحلة طلب هديتك في 3 خطوات</small>
+            </span>
+            <span class="hl-app-menu-chevron" aria-hidden="true"><svg class="px-icon px-icon--xs" viewBox="0 0 24 24"><use href="#px-chevron-left"></use></svg></span>
+          </button>
+          <button class="nav-dropdown-item hl-app-menu-row" type="button" role="menuitem" data-scroll-to="rewards">
+            <span class="nav-dropdown-icon" aria-hidden="true"><svg class="px-icon px-icon--sm" viewBox="0 0 24 24"><use href="#px-crown"></use></svg></span>
+            <span class="nav-dropdown-copy">
+              <strong>مكافآت HeartLink</strong>
+              <small>اكسب هدية VIP مجانية لصنّاع المحتوى</small>
+            </span>
+            <span class="hl-app-menu-chevron" aria-hidden="true"><svg class="px-icon px-icon--xs" viewBox="0 0 24 24"><use href="#px-chevron-left"></use></svg></span>
+          </button>
+        </div>
+
+        <div class="hl-app-menu-divider" role="separator"></div>
+
+        <div class="hl-app-menu-group">
+          <div class="hl-app-menu-section-label">المساعدة والتفضيلات</div>
+          <button class="nav-dropdown-item hl-app-menu-row" type="button" role="menuitem" data-scroll-to="faq">
+            <span class="nav-dropdown-icon" aria-hidden="true"><svg class="px-icon px-icon--sm" viewBox="0 0 24 24"><use href="#px-question"></use></svg></span>
+            <span class="nav-dropdown-copy">
+              <strong>الأسئلة الشائعة</strong>
+              <small>التنفيذ، التعديل، وطرق الدفع</small>
+            </span>
+            <span class="hl-app-menu-chevron" aria-hidden="true"><svg class="px-icon px-icon--xs" viewBox="0 0 24 24"><use href="#px-chevron-left"></use></svg></span>
+          </button>
+          <button class="nav-dropdown-item hl-app-menu-row" type="button" role="menuitem" data-scroll-to="contact">
+            <span class="nav-dropdown-icon" aria-hidden="true"><svg class="px-icon px-icon--sm" viewBox="0 0 24 24"><use href="#px-chat"></use></svg></span>
+            <span class="nav-dropdown-copy">
+              <strong>تواصل معنا</strong>
+              <small>واتساب مباشر ودعم على مدار الساعة</small>
+            </span>
+            <span class="hl-app-menu-chevron" aria-hidden="true"><svg class="px-icon px-icon--xs" viewBox="0 0 24 24"><use href="#px-chevron-left"></use></svg></span>
+          </button>
+          <button class="nav-dropdown-item hl-app-menu-row hl-app-menu-toggle-row push-menu-toggle" type="button" role="menuitem" data-push-toggle="true" aria-pressed="false">
+            <span class="nav-dropdown-icon" aria-hidden="true"><svg class="px-icon px-icon--sm" viewBox="0 0 24 24"><use href="#px-bell"></use></svg></span>
+            <span class="nav-dropdown-copy">
+              <strong data-push-title>تفعيل الإشعارات</strong>
+              <small data-push-sub>أحدث القوالب والعروض الحصرية</small>
+            </span>
+            <span class="hl-app-switch" aria-hidden="true"><span class="hl-app-switch-thumb"></span></span>
+            <span class="push-status-pill sr-only" data-push-pill>تفعيل</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <span class="desktop-nav-divider" aria-hidden="true"></span>
+    <a class="desktop-nav-link" href="/reviews" data-scroll-to="reviews" data-nav-target="reviews">
+      <svg class="hl-nav-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3.4l2.55 5.18 5.72.83-4.14 4.03.98 5.7L12 16.45l-5.11 2.69.98-5.7-4.14-4.03 5.72-.83L12 3.4z"/>
+      </svg>
+      <span>آراء العملاء</span>
+    </a>
+    <a class="desktop-nav-link" href="/new-order" data-scroll-to="new-order" data-preset-order-mode="by-heartlink" data-nav-target="new-order">
+      <svg class="hl-nav-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3.5" y="8" width="17" height="4" rx="1.5"/>
+        <path d="M5.5 12v7a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-7"/>
+        <path d="M12 8v13"/>
+        <path d="M12 8H8.6a2.3 2.3 0 1 1 0-4.6C10.9 3.4 12 8 12 8z"/>
+        <path d="M12 8h3.4a2.3 2.3 0 1 0 0-4.6C13.1 3.4 12 8 12 8z"/>
+      </svg>
+      <span>اطلب الآن</span>
+    </a>
+    <a class="desktop-nav-link" href="/demo" data-scroll-to="demo" data-nav-target="demo">
+      <svg class="hl-nav-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3.5" y="3.5" width="7" height="7" rx="2"/>
+        <rect x="13.5" y="3.5" width="7" height="7" rx="2"/>
+        <rect x="3.5" y="13.5" width="7" height="7" rx="2"/>
+        <rect x="13.5" y="13.5" width="7" height="7" rx="2"/>
+      </svg>
+      <span>القوالب</span>
+    </a>
+    <a class="desktop-nav-link is-active" href="/" data-scroll-to="home" data-nav-target="home">
+      <svg class="hl-nav-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.2 10.6L11 4.4a1.5 1.5 0 0 1 2 0l6.8 6.2a1.5 1.5 0 0 1 .48 1.25l-.82 6.8a1.8 1.8 0 0 1-1.78 1.58H6.32a1.8 1.8 0 0 1-1.78-1.58l-.82-6.8a1.5 1.5 0 0 1 .48-1.25z"/>
+        <circle cx="12" cy="13.5" r="2.1"/>
+      </svg>
+      <span>الرئيسية</span>
+    </a>
+  </nav>
+
+  <!-- ======================================================================
+       Mobile Floating Liquid Glass Bottom Navigation (< 768px ONLY)
+       ====================================================================== -->
+  <nav class="sticky-bottom-nav" id="site-bottom-nav" aria-label="التنقل السفلي للموبايل">
+    <button class="bottom-nav-item is-active" type="button" data-section="home" data-scroll-to="home" data-nav-target="home" aria-label="الرئيسية" aria-current="page">
+      <svg class="hl-nav-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.2 10.6L11 4.4a1.5 1.5 0 0 1 2 0l6.8 6.2a1.5 1.5 0 0 1 .48 1.25l-.82 6.8a1.8 1.8 0 0 1-1.78 1.58H6.32a1.8 1.8 0 0 1-1.78-1.58l-.82-6.8a1.5 1.5 0 0 1 .48-1.25z"/>
+        <circle cx="12" cy="13.5" r="2.1"/>
+      </svg>
+      <span>الرئيسية</span>
+    </button>
+    <button class="bottom-nav-item" type="button" data-section="demo" data-scroll-to="demo" data-nav-target="demo" aria-label="القوالب">
+      <svg class="hl-nav-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3.5" y="3.5" width="7" height="7" rx="2"/>
+        <rect x="13.5" y="3.5" width="7" height="7" rx="2"/>
+        <rect x="3.5" y="13.5" width="7" height="7" rx="2"/>
+        <rect x="13.5" y="13.5" width="7" height="7" rx="2"/>
+      </svg>
+      <span>القوالب</span>
+    </button>
+    <button class="bottom-nav-item is-order-pill" type="button" data-section="new-order" data-scroll-to="new-order" data-preset-order-mode="by-heartlink" data-nav-target="new-order" aria-label="اطلب الآن">
+      <svg class="hl-nav-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3.5" y="8" width="17" height="4" rx="1.5"/>
+        <path d="M5.5 12v7a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-7"/>
+        <path d="M12 8v13"/>
+        <path d="M12 8H8.6a2.3 2.3 0 1 1 0-4.6C10.9 3.4 12 8 12 8z"/>
+        <path d="M12 8h3.4a2.3 2.3 0 1 0 0-4.6C13.1 3.4 12 8 12 8z"/>
+      </svg>
+      <span>اطلب الآن</span>
+    </button>
+    <button class="bottom-nav-item" type="button" data-section="reviews" data-scroll-to="reviews" data-nav-target="reviews" aria-label="آراء العملاء">
+      <svg class="hl-nav-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3.4l2.55 5.18 5.72.83-4.14 4.03.98 5.7L12 16.45l-5.11 2.69.98-5.7-4.14-4.03 5.72-.83L12 3.4z"/>
+      </svg>
+      <span>آراء العملاء</span>
+    </button>
+    <button class="bottom-nav-item" id="hl-bottom-account-btn" type="button" data-action="open-account" aria-label="حسابي">
+      <img class="hl-account-avatar-sm" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="صورة الحساب" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+      <svg class="hl-nav-svg hl-account-default-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8.5" r="3.6"/>
+        <path d="M5.2 19.6c1.2-3.2 3.8-4.8 6.8-4.8s5.6 1.6 6.8 4.8"/>
+      </svg>
+      <span>حسابي</span>
+    </button>
+  </nav>
+
+  <!-- ======================================================================
+       Full "المزيد" Menu Sheet (#more-menu-overlay)
+       ====================================================================== -->
+  <div id="more-menu-overlay" aria-hidden="true">
+    <section class="more-menu-sheet" role="dialog" aria-modal="true" aria-labelledby="more-menu-title">
+      <div class="more-menu-heading">
+        <div>
+          <h2 id="more-menu-title">المزيد — أقسام HeartLink</h2>
+          <p>انتقل مباشرة إلى أي قسم داخل المنصة</p>
+        </div>
+        <button class="icon-btn" type="button" aria-label="إغلاق قائمة المزيد" data-action="close-more">
+          <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-close"></use></svg>
+        </button>
+      </div>
+      <div class="more-menu-grid" id="more-menu-grid">
+        <button class="more-menu-item" type="button" data-section-id="details">
+          <span class="more-menu-icon"><svg class="px-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-gem"></use></svg></span>
+          <span>ليه تختار <bdi dir="ltr">HeartLink</bdi>&rlm;؟</span>
+        </button>
+        <button class="more-menu-item" type="button" data-section-id="steps">
+          <span class="more-menu-icon"><svg class="px-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-list"></use></svg></span>
+          <span>خطوات الطلب</span>
+        </button>
+        <button class="more-menu-item" type="button" data-section-id="rewards">
+          <span class="more-menu-icon"><svg class="px-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-crown"></use></svg></span>
+          <span>مكافآت HeartLink</span>
+        </button>
+        <button class="more-menu-item" type="button" data-section-id="faq">
+          <span class="more-menu-icon"><svg class="px-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-question"></use></svg></span>
+          <span>الأسئلة الشائعة</span>
+        </button>
+        <button class="more-menu-item" type="button" data-section-id="contact">
+          <span class="more-menu-icon"><svg class="px-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-chat"></use></svg></span>
+          <span>تواصل معنا</span>
+        </button>
+        <button class="more-menu-item" type="button" data-action="open-install">
+          <span class="more-menu-icon"><svg class="px-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-phone"></use></svg></span>
+          <span>تثبيت التطبيق</span>
+        </button>
+        <button class="more-menu-item push-menu-toggle" type="button" data-push-toggle="true" aria-pressed="false">
+          <span class="more-menu-icon"><svg class="px-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-bell"></use></svg></span>
+          <span data-push-title>تفعيل الإشعارات</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Mobile Slide-Out Pixel Drawer -->
+  <div class="drawer-overlay" id="mobile-drawer-overlay" aria-hidden="true">
+    <aside class="mobile-drawer" role="dialog" aria-modal="true" aria-label="قائمة التنقل الجانبية">
+      <div class="drawer-head">
+        <span class="drawer-brand-lockup">
+          <span class="brand-hearty-slot brand-hearty-slot--sm" data-hearty-brand-slot="drawer" aria-hidden="true">
+            <svg class="brand-hearty-emblem brand-hearty-emblem--sm" viewBox="0 0 48 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path class="hl-emblem-crown" d="M20 5.4C18.9 3.6 16.1 3.8 16.1 6.2C16.1 8.3 18.3 9.8 20 11C21.7 9.8 23.9 8.3 23.9 6.2C23.9 3.8 21.1 3.6 20 5.4Z"/>
+              <path class="hl-emblem-ribbon" d="M33.2 21.2C36 16.6 40.4 14 46 14.5C44.4 18.6 40.8 21.6 34.4 23.1Z"/>
+              <path class="hl-emblem-ribbon" d="M33.8 22.9C38.4 23.2 42.8 25.8 45 30.4C40.4 29.8 36.1 27.3 33.4 23.8Z"/>
+              <circle class="hl-emblem-mask" cx="34.4" cy="22.1" r="2.4"/>
+              <path class="hl-emblem-body" d="M20 16.2C17.4 11.5 9.6 11.2 6.2 15.8C2.9 20.2 4.1 27.6 10.2 32.8C14.1 36.1 17.8 38.2 20 39.4C22.2 38.2 25.9 36.1 29.8 32.8C35.9 27.6 37.1 20.2 33.8 15.8C30.4 11.2 22.6 11.5 20 16.2Z"/>
+              <path class="hl-emblem-mask" d="M4.9 19.6C10.3 18 15.4 18.6 20 21C24.6 18.6 29.7 18 35.1 19.6C35.6 21.2 35.5 23.2 34.7 24.8C30.1 28.4 24.4 28.5 20 25.9C15.6 28.5 9.9 28.4 5.3 24.8C4.5 23.2 4.4 21.2 4.9 19.6Z"/>
+              <ellipse class="hl-emblem-eye" cx="13.5" cy="22.8" rx="2.15" ry="2.65"/>
+              <ellipse class="hl-emblem-eye" cx="26.5" cy="22.8" rx="2.15" ry="2.65"/>
+              <path class="hl-emblem-smile" d="M17.2 30.8Q20 33.1 22.8 30.8" stroke-width="1.95" stroke-linecap="round" fill="none"/>
+            </svg>
+          </span>
+          <span class="brand-name" style="color:var(--text-primary);">HeartLink</span>
+        </span>
+        <button class="icon-btn" id="drawer-close-btn" type="button" aria-label="إغلاق القائمة">
+          <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-close"></use></svg>
+        </button>
+      </div>
+
+      <nav class="drawer-nav" aria-label="جميع أقسام المنصة">
+        <span class="drawer-group-label">التنقل الرئيسي</span>
+        <a class="drawer-link is-active" href="/" data-scroll-to="home"><svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-home"></use></svg><span>الرئيسية</span></a>
+        <a class="drawer-link" href="/demo" data-scroll-to="demo"><svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-grid"></use></svg><span>القوالب والنماذج</span></a>
+        <a class="drawer-link" href="/new-order" data-scroll-to="new-order" data-preset-order-mode="by-heartlink"><svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-gift"></use></svg><span>اطلب هديتك الآن</span></a>
+        <a class="drawer-link" href="/reviews" data-scroll-to="reviews"><svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-star"></use></svg><span>آراء العملاء</span></a>
+
+        <span class="drawer-group-label">عن المنصة والمساعدة</span>
+        <a class="drawer-link" href="/details" data-scroll-to="details"><svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-gem"></use></svg><span>ليه تختار <bdi dir="ltr">HeartLink</bdi>&rlm;؟</span></a>
+        <a class="drawer-link" href="/steps" data-scroll-to="steps"><svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-list"></use></svg><span>خطوات الطلب</span></a>
+        <a class="drawer-link" href="/rewards" data-scroll-to="rewards"><svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-crown"></use></svg><span>مكافآت HeartLink</span></a>
+        <a class="drawer-link" href="/faq" data-scroll-to="faq"><svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-question"></use></svg><span>الأسئلة الشائعة</span></a>
+        <a class="drawer-link" href="/contact" data-scroll-to="contact"><svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-chat"></use></svg><span>تواصل معنا</span></a>
+      </nav>
+
+      <div class="drawer-push-group">
+        <button class="drawer-push-toggle hl-app-menu-toggle-row push-menu-toggle" type="button" data-push-toggle="true" aria-pressed="false">
+          <span class="drawer-push-icon" aria-hidden="true">
+            <svg class="px-icon px-icon--sm" viewBox="0 0 24 24"><use href="#px-bell"></use></svg>
+          </span>
+          <span class="drawer-push-copy">
+            <strong data-push-title>تفعيل الإشعارات</strong>
+            <small data-push-sub>أحدث القوالب والعروض الحصرية</small>
+          </span>
+          <span class="hl-app-switch" aria-hidden="true"><span class="hl-app-switch-thumb"></span></span>
+          <span class="push-status-pill sr-only" data-push-pill>تفعيل</span>
+        </button>
+      </div>
+
+      <div class="drawer-theme-group">
+        <p class="drawer-theme-title">مظهر المنصة</p>
+        <div class="theme-pills" role="group" aria-label="اختيار ثيم المنصة">
+          <button class="theme-pill-btn is-active" type="button" data-set-theme="light" aria-pressed="true">فاتح</button>
+          <button class="theme-pill-btn" type="button" data-set-theme="dark" aria-pressed="false">داكن</button>
+        </div>
+      </div>
+
+      <div class="drawer-actions-stack">
+        <button class="btn btn-secondary" type="button" data-action="open-install">
+          <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-phone"></use></svg>
+          <span>تثبيت التطبيق على هاتفك</span>
+        </button>
+
+        <button class="btn btn-primary drawer-account-btn" id="hl-drawer-account-btn" type="button" data-action="open-account">
+          <img class="hl-account-avatar-sm" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="صورة الحساب" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          <svg class="px-icon px-icon--sm hl-account-default-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-user"></use></svg>
+          <span class="hl-account-btn-label">تسجيل الدخول بحساب Google</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="modal-overlay" id="search-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+      <div class="modal-header">
+        <h3 id="search-modal-title">ابحث في قوالب HeartLink</h3>
+        <button class="icon-btn" type="button" data-close-modal="search-modal" aria-label="إغلاق البحث">
+          <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-close"></use></svg>
+        </button>
+      </div>
+      <div class="templates-search-inline" style="width: 100%;">
+        <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-search"></use></svg>
+        <input id="modal-search-input" type="search" placeholder="اكتب اسم القالب أو المناسبة (حب، عيد، خطوبة...)" aria-label="ابحث عن قالب">
+      </div>
+      <div class="search-results-list" id="modal-search-results"></div>
+    </div>
+  </div>
+
+  <!-- Customer Account Soft-Card App Sheet (UI Redesign — Zero Logic Changes) -->
+  <div class="modal-overlay hl-account-overlay" id="account-modal" aria-hidden="true">
+    <div class="modal-card hl-account-modal-card" role="dialog" aria-modal="true" aria-labelledby="account-modal-title">
+      <div class="hl-sheet-grab" aria-hidden="true"><span></span></div>
+
+      <header class="hl-account-modal-top">
+        <div class="hl-top-capsule">
+          <button class="hl-sheet-close-btn" type="button" data-close-modal="account-modal" aria-label="إغلاق نافذة الحساب">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+          <h3 id="account-modal-title">تسجيل الدخول</h3>
+          <span class="hl-sheet-header-spacer" aria-hidden="true"></span>
+        </div>
+
+        <button class="hl-sheet-gear-btn hl-acc-tab-btn" type="button" data-acc-tab="settings" title="الإعدادات" aria-label="الإعدادات">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.2"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </header>
+
+      <div class="hl-account-modal-body">
+        <!-- Signed-Out View (Verified Google Sign-In Only + Smart TikTok/IG Tip) -->
+        <div class="hl-account-view hl-account-view--guest" id="hl-account-guest-view">
+          <div class="hl-account-guest-hero hl-soft-guest-card">
+            <div class="hl-inapp-tip" id="hl-inapp-browser-tip" hidden role="note">
+              <span>فاتح من داخل تيك توك أو إنستجرام؟ اضغط على الـ 3 نقط بالأعلى واختر<strong>«فتح في المتصفح» (Chrome / Safari)</strong>للدخول بحساب Google في ثانية واحدة.</span>
+            </div>
+
+            <div class="hl-account-guest-icon" id="coming-soon-hearty-slot" aria-hidden="true"></div>
+            <h4>أهلاً بيك في عالم HeartLink</h4>
+
+            <p class="hl-account-error" id="hl-account-error" hidden role="alert"></p>
+
+            <button class="hl-google-signin-btn" id="hl-google-signin-btn" type="button">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.55-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3a7.18 7.18 0 0 1-10.69-3.77H1.37v3.1A12 12 0 0 0 12 24z"/>
+                <path fill="#FBBC05" d="M5.37 14.32a7.2 7.2 0 0 1 0-4.64v-3.1H1.37a12 12 0 0 0 0 10.84l4-3.1z"/>
+                <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.37 6.58l4 3.1A7.16 7.16 0 0 1 12 4.75z"/>
+              </svg>
+              <span>متابعة سريعة بحساب Google</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Signed-In View (Modern Soft-Card App Redesign) -->
+        <div class="hl-account-view hl-account-view--user" id="hl-account-user-view" hidden>
+          <!-- 1. Profile Card (Clean & Slim: Avatar + Name + Tier + Email on Right, Brand Action on Left) -->
+          <section class="hl-soft-profile-card" id="hl-vip-card" aria-label="ملف الحساب والعضوية">
+            <div class="hl-soft-profile-main">
+              <div class="hl-soft-profile-identity">
+                <div class="hl-soft-avatar-frame">
+                  <img class="hl-account-avatar-lg" id="hl-account-avatar-lg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="صورة الحساب" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                </div>
+                <div class="hl-soft-profile-meta">
+                  <div class="hl-soft-name-line">
+                    <h4 class="hl-account-user-name" id="hl-account-user-name">عميل HeartLink</h4>
+                    <span class="hl-vip-tier-badge" id="hl-vip-tier-badge">عضو جديد</span>
+                  </div>
+                  <p class="hl-account-user-email" id="hl-account-user-email" dir="ltr"></p>
+                </div>
+              </div>
+
+              <button class="hl-soft-account-link" id="hl-vip-avatar-edit-btn" type="button" title="تعديل الحساب والصورة">
+                <span class="hl-soft-account-link-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <circle cx="12" cy="10" r="3"/>
+                    <path d="M7.5 18.2c1.1-1.9 2.7-2.9 4.5-2.9s3.4 1 4.5 2.9"/>
+                  </svg>
+                </span>
+                <span class="hl-soft-account-link-text">الحساب</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 2. Three Soft Pastel-Gradient Quick Cards Row (Gifts / Favorites / Occasions) -->
+          <nav class="hl-quick-cards-row" role="tablist" aria-label="أقسام حسابي السريعة">
+            <button class="hl-quick-card hl-quick-card--rose hl-acc-tab-btn is-active" type="button" role="tab" aria-selected="true" data-acc-tab="gifts">
+              <span class="hl-quick-card-count" id="hl-stat-gifts">0</span>
+              <span class="hl-quick-card-art" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+                  <rect x="6" y="16" width="28" height="19" rx="5" fill="url(#hlGiftBoxGrad)"/>
+                  <rect x="4" y="11" width="32" height="7" rx="3.5" fill="url(#hlGiftLidGrad)"/>
+                  <rect x="17.5" y="11" width="5" height="24" rx="1.5" fill="#FFF3F7"/>
+                  <path d="M20 11C18.5 7 13.5 5 11.8 7.6C10.5 9.6 13.5 11 20 11Z" fill="#FF7EA9"/>
+                  <path d="M20 11C21.5 7 26.5 5 28.2 7.6C29.5 9.6 26.5 11 20 11Z" fill="#D92D67"/>
+                  <defs>
+                    <linearGradient id="hlGiftBoxGrad" x1="6" y1="16" x2="34" y2="35" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#FF5C8D"/>
+                      <stop offset="1" stop-color="#C81E56"/>
+                    </linearGradient>
+                    <linearGradient id="hlGiftLidGrad" x1="4" y1="11" x2="36" y2="18" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#FF7AA8"/>
+                      <stop offset="1" stop-color="#E11D5A"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </span>
+              <span class="hl-quick-card-foot">
+                <span class="hl-quick-card-title">هداياي</span>
+                <span class="hl-quick-card-arrow" aria-hidden="true">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </span>
+              </span>
+            </button>
+
+            <button class="hl-quick-card hl-quick-card--sky hl-acc-tab-btn" type="button" role="tab" aria-selected="false" data-acc-tab="favorites">
+              <span class="hl-quick-card-count" id="hl-stat-favs">0</span>
+              <span class="hl-quick-card-art" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+                  <circle cx="14" cy="18" r="7" fill="#BFDBFE" opacity="0.75"/>
+                  <circle cx="27" cy="18" r="6" fill="#93C5FD" opacity="0.65"/>
+                  <path d="M20 33.5C19.5 33.5 8 26.4 8 16.8C8 12.6 11.2 9.5 15.1 9.5C17.4 9.5 19.2 10.7 20 12.3C20.8 10.7 22.6 9.5 24.9 9.5C28.8 9.5 32 12.6 32 16.8C32 26.4 20.5 33.5 20 33.5Z" fill="url(#hlFavHeartGrad)"/>
+                  <path d="M13.5 14.2C14.2 12.9 15.6 12.4 17 12.8" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" opacity="0.72"/>
+                  <defs>
+                    <linearGradient id="hlFavHeartGrad" x1="9" y1="10" x2="31" y2="33" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#FB7185"/>
+                      <stop offset="1" stop-color="#E11D48"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </span>
+              <span class="hl-quick-card-foot">
+                <span class="hl-quick-card-title">المفضلة</span>
+                <span class="hl-quick-card-arrow" aria-hidden="true">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </span>
+              </span>
+            </button>
+
+            <button class="hl-quick-card hl-quick-card--mint hl-acc-tab-btn" type="button" role="tab" aria-selected="false" data-acc-tab="occasions">
+              <span class="hl-quick-card-count" id="hl-stat-occasions">0</span>
+              <span class="hl-quick-card-art" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+                  <rect x="7" y="10" width="26" height="24" rx="6" fill="url(#hlCalBodyGrad)"/>
+                  <path d="M7 16C7 12.686 9.686 10 13 10H27C30.314 10 33 12.686 33 16V18H7V16Z" fill="url(#hlCalTopGrad)"/>
+                  <rect x="13" y="6" width="3.5" height="7" rx="1.75" fill="#0F766E"/>
+                  <rect x="23.5" y="6" width="3.5" height="7" rx="1.75" fill="#0F766E"/>
+                  <circle cx="15" cy="24" r="2.2" fill="#10B981"/>
+                  <circle cx="20" cy="24" r="2.2" fill="#F43F5E"/>
+                  <circle cx="25" cy="24" r="2.2" fill="#10B981"/>
+                  <rect x="13" y="29" width="14" height="2.4" rx="1.2" fill="#A7F3D0"/>
+                  <defs>
+                    <linearGradient id="hlCalBodyGrad" x1="7" y1="10" x2="33" y2="34" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#FFFFFF"/>
+                      <stop offset="1" stop-color="#D1FAE5"/>
+                    </linearGradient>
+                    <linearGradient id="hlCalTopGrad" x1="7" y1="10" x2="33" y2="18" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#34D399"/>
+                      <stop offset="1" stop-color="#059669"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </span>
+              <span class="hl-quick-card-foot">
+                <span class="hl-quick-card-title">مناسباتي</span>
+                <span class="hl-quick-card-arrow" aria-hidden="true">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </span>
+              </span>
+            </button>
+          </nav>
+
+          <!-- 3. Slim Banner Strip (HeartLink ID + Instant Copy & Share) -->
+          <div class="hl-soft-banner" aria-label="كود عضوية HeartLink">
+            <div class="hl-soft-banner-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2.5L4.5 5.6V11.4C4.5 16.3 7.7 20.6 12 22C16.3 20.6 19.5 16.3 19.5 11.4V5.6L12 2.5Z" fill="url(#hlShieldGrad)"/>
+                <path d="M12 9.2C11.4 8.2 9.8 8.2 9.2 9.4C8.7 10.5 9.5 12 12 13.8C14.5 12 15.3 10.5 14.8 9.4C14.2 8.2 12.6 8.2 12 9.2Z" fill="#FFFFFF"/>
+                <defs>
+                  <linearGradient id="hlShieldGrad" x1="4.5" y1="2.5" x2="19.5" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FF5C8D"/>
+                    <stop offset="1" stop-color="#C81E56"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+
+            <div class="hl-soft-banner-body">
+              <div class="hl-soft-banner-top">
+                <span class="hl-soft-banner-title">كود حسابك:</span>
+                <strong class="hl-id-code hl-soft-id-code" id="hl-account-heartlink-id" dir="ltr">HL-000000</strong>
+                <button class="hl-id-copy-icon-btn hl-soft-copy-btn" id="hl-account-copy-id" type="button" aria-label="نسخ HeartLink ID" title="نسخ الكود">
+                  <svg class="hl-copy-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2.5"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                  <svg class="hl-check-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6L9 17l-5-5"/>
+                  </svg>
+                </button>
+              </div>
+              <p class="hl-soft-banner-sub">شاركه عند الطلب لربط هداياك بحسابك تلقائياً.</p>
+            </div>
+
+            <button class="hl-soft-banner-cta" id="hl-account-share-id" type="button" title="مشاركة كود حسابك">
+              <span>مشاركة<br>الكود</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- 3B. Customer Portal Navigation Pills (Overview / Gifts / Notifications / Domains) -->
+          <nav class="hl-portal-nav-pills" aria-label="أقسام بوابة العميل">
+            <button class="hl-portal-pill" type="button" data-portal-tab="overview" data-i18n="portalOverview">الرئيسية</button>
+            <button class="hl-portal-pill is-active" type="button" data-portal-tab="gifts" data-i18n="portalGifts">هداياي ودعواتي</button>
+            <button class="hl-portal-pill" type="button" data-portal-tab="notifications">
+              <span data-i18n="portalNotifications">الإشعارات</span>
+              <span class="hl-portal-pill-badge" id="hl-portal-notif-count" hidden>0</span>
+            </button>
+            <button class="hl-portal-pill" type="button" data-portal-tab="domains" data-i18n="portalDomains">نطاق خاص</button>
+          </nav>
+
+          <!-- Portal Panels (Connected Live to /api/growth & /api/domains) -->
+          <section class="hl-acc-tab-panel hl-soft-panel-card" id="hl-tab-panel-overview" role="tabpanel" aria-label="ملخص الحساب" hidden>
+            <div class="hl-soft-section-head">
+              <h5 data-i18n="portalOverview">ملخص حسابك</h5>
+            </div>
+            <div id="hl-portal-overview-body"></div>
+          </section>
+
+          <section class="hl-acc-tab-panel hl-soft-panel-card" id="hl-tab-panel-notifications" role="tabpanel" aria-label="مركز الإشعارات" hidden>
+            <div class="hl-soft-section-head">
+              <h5 data-i18n="portalNotifications">مركز الإشعارات</h5>
+            </div>
+            <div id="hl-portal-notifications-list"></div>
+          </section>
+
+          <section class="hl-acc-tab-panel hl-soft-panel-card" id="hl-tab-panel-domains" role="tabpanel" aria-label="النطاقات الخاصة" hidden>
+            <div class="hl-soft-section-head">
+              <h5 data-i18n="portalDomains">النطاقات الخاصة (Custom Domains)</h5>
+            </div>
+            <div id="hl-portal-domains-body"></div>
+          </section>
+
+          <!-- 4. Active Section Panel (Cleanly Separated: Gifts / Favorites / Occasions / Profile Settings) -->
+          <section class="hl-acc-tab-panel hl-soft-panel-card is-active" id="hl-tab-panel-gifts" role="tabpanel" aria-label="هداياي وطلباتي">
+            <div class="hl-soft-section-head">
+              <h5>هداياي وطلباتي</h5>
+              <span class="hl-soft-count-pill" id="hl-account-gifts-count">0</span>
+            </div>
+            <div class="hl-my-gifts-list" id="hl-account-gifts-list"></div>
+          </section>
+
+          <section class="hl-acc-tab-panel hl-soft-panel-card" id="hl-tab-panel-favorites" role="tabpanel" aria-label="القوالب المفضلة" hidden>
+            <div class="hl-soft-section-head">
+              <h5>القوالب المفضلة</h5>
+              <span class="hl-soft-count-pill" id="hl-account-favs-count">0</span>
+            </div>
+            <div class="hl-favs-list" id="hl-account-favs-list"></div>
+          </section>
+
+          <section class="hl-acc-tab-panel hl-soft-panel-card" id="hl-tab-panel-occasions" role="tabpanel" aria-label="مفكرة المناسبات الخاصة" hidden>
+            <div class="hl-soft-section-head">
+              <h5>مفكرة المناسبات الخاصة</h5>
+              <span class="hl-settings-hint">عدّاد تنازلي عشان متنساش!</span>
+            </div>
+
+            <form class="hl-occasion-form" id="hl-occasion-form">
+              <input class="hl-auth-input" id="hl-occ-title" type="text" maxlength="80" required placeholder="مثال: عيد ميلاد سارة / ذكرى خطوبتنا">
+              <div class="hl-occ-row">
+                <input class="hl-auth-input" id="hl-occ-date" type="date" dir="ltr" required aria-label="تاريخ المناسبة">
+                <select class="hl-auth-input" id="hl-occ-type" aria-label="نوع المناسبة">
+                  <option value="birthday">عيد ميلاد</option>
+                  <option value="anniversary">ذكرى ارتباط</option>
+                  <option value="engagement">خطوبة</option>
+                  <option value="wedding">زواج</option>
+                  <option value="special">مناسبة خاصة</option>
+                </select>
+                <button class="hl-occ-add-btn" id="hl-occ-add-btn" type="submit">+ إضافة</button>
+              </div>
+            </form>
+
+            <div class="hl-occasions-list" id="hl-occasions-list"></div>
+          </section>
+
+          <section class="hl-acc-tab-panel hl-soft-panel-card" id="hl-tab-panel-settings" role="tabpanel" aria-label="بياناتي الشخصية والصورة" hidden>
+            <div class="hl-soft-section-head">
+              <h5>بيانات الحساب والصورة</h5>
+              <span class="hl-settings-hint">تُعبّأ تلقائياً عند الطلب</span>
+            </div>
+
+            <div class="hl-avatar-picker-block">
+              <span class="hl-settings-sublabel">اختر أفاتار أو ارفع صورتك:</span>
+              <div class="hl-avatar-presets-row" id="hl-avatar-presets-row">
+                <label class="hl-avatar-upload-chip" for="hl-avatar-file-input" title="رفع صورة من جهازك">
+                  <span>رفع صورة</span>
+                  <input id="hl-avatar-file-input" type="file" accept="image/*" hidden>
+                </label>
+                <button class="hl-avatar-preset-btn" type="button" data-avatar-preset="preset:heart" aria-label="أفاتار قلب">قلب</button>
+                <button class="hl-avatar-preset-btn" type="button" data-avatar-preset="preset:crown" aria-label="أفاتار تاج VIP">تاج</button>
+                <button class="hl-avatar-preset-btn" type="button" data-avatar-preset="preset:rose" aria-label="أفاتار وردة">وردة</button>
+                <button class="hl-avatar-preset-btn" type="button" data-avatar-preset="preset:star" aria-label="أفاتار نجمة">نجمة</button>
+                <button class="hl-avatar-preset-btn" type="button" data-avatar-preset="preset:moon" aria-label="أفاتار قمر">قمر</button>
+                <button class="hl-avatar-preset-btn" type="button" data-avatar-preset="preset:butterfly" aria-label="أفاتار فراشة">فراشة</button>
+              </div>
+            </div>
+
+            <form class="hl-profile-form" id="hl-profile-edit-form">
+              <div class="hl-settings-field">
+                <label for="hl-profile-name-input">الاسم</label>
+                <input class="hl-auth-input" id="hl-profile-name-input" type="text" maxlength="120" required placeholder="اسمك الذي يظهر في حسابك">
+              </div>
+              <div class="hl-settings-row-2">
+                <div class="hl-settings-field">
+                  <label for="hl-profile-whatsapp-input">رقم الواتساب</label>
+                  <input class="hl-auth-input" id="hl-profile-whatsapp-input" type="tel" dir="ltr" maxlength="30" placeholder="010xxxxxxxx">
+                </div>
+                <div class="hl-settings-field">
+                  <label for="hl-profile-country-select">الدولة</label>
+                  <select class="hl-auth-input" id="hl-profile-country-select">
+                    <option value="مصر">مصر</option>
+                    <option value="السعودية">السعودية</option>
+                    <option value="الإمارات">الإمارات</option>
+                    <option value="قطر">قطر</option>
+                    <option value="الكويت">الكويت</option>
+                    <option value="المغرب">المغرب</option>
+                    <option value="ليبيا">ليبيا</option>
+                    <option value="الأردن">الأردن</option>
+                    <option value="عُمان">عُمان</option>
+                    <option value="البحرين">البحرين</option>
+                    <option value="دولة أخرى">دولة أخرى</option>
+                  </select>
+                </div>
+              </div>
+              <button class="hl-settings-save-btn" id="hl-profile-save-btn" type="submit">حفظ بياناتي</button>
+            </form>
+          </section>
+
+          <!-- 5. Clean Organized Services List (خدمات أخرى — Account Settings, Support, Notifications, Theme, Sign Out) -->
+          <section class="hl-soft-list-container" aria-label="خدمات أخرى">
+            <h5 class="hl-soft-list-heading">خدمات أخرى</h5>
+            <div class="hl-soft-list-stack">
+              <button class="hl-soft-list-row hl-acc-tab-btn" type="button" data-acc-tab="settings">
+                <span class="hl-soft-row-leading">
+                  <span class="hl-soft-row-icon is-teal" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                      <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                  </span>
+                  <span class="hl-soft-row-label">إعدادات الحساب والصورة</span>
+                </span>
+                <svg class="hl-soft-row-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"/>
+                </svg>
+              </button>
+
+              <a class="hl-soft-list-row" id="hl-acc-vip-support-btn" href="https://wa.me/201125674359" target="_blank" rel="noopener noreferrer">
+                <span class="hl-soft-row-leading">
+                  <span class="hl-soft-row-icon is-rose" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+                      <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+                    </svg>
+                  </span>
+                  <span class="hl-soft-row-label">مساعدة ودعم VIP (واتساب)</span>
+                </span>
+                <svg class="hl-soft-row-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"/>
+                </svg>
+              </a>
+
+              <button class="hl-soft-list-row" id="hl-acc-notif-btn" type="button">
+                <span class="hl-soft-row-leading">
+                  <span class="hl-soft-row-icon is-amber" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                      <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                  </span>
+                  <span class="hl-soft-row-label" id="hl-acc-notif-label">تفعيل الإشعارات</span>
+                </span>
+                <svg class="hl-soft-row-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"/>
+                </svg>
+              </button>
+
+              <button class="hl-soft-list-row" id="hl-acc-theme-toggle" type="button">
+                <span class="hl-soft-row-leading">
+                  <span class="hl-soft-row-icon is-indigo" id="hl-acc-theme-icon" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                  </span>
+                  <span class="hl-soft-row-label" id="hl-acc-theme-label">تبديل المظهر</span>
+                </span>
+                <svg class="hl-soft-row-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"/>
+                </svg>
+              </button>
+
+              <button class="hl-soft-list-row" id="hl-acc-lang-toggle" type="button" data-action="toggle-lang">
+                <span class="hl-soft-row-leading">
+                  <span class="hl-soft-row-icon is-teal" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
+                  <span class="hl-soft-row-label">اللغة / Language (AR ↔ EN)</span>
+                </span>
+                <svg class="hl-soft-row-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"/>
+                </svg>
+              </button>
+
+              <button class="hl-soft-list-row hl-soft-list-row--danger" id="hl-account-signout-btn" type="button">
+                <span class="hl-soft-row-leading">
+                  <span class="hl-soft-row-icon is-danger" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                      <polyline points="16 17 21 12 16 7"/>
+                      <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                  </span>
+                  <span class="hl-soft-row-label">تسجيل الخروج</span>
+                </span>
+                <svg class="hl-soft-row-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"/>
+                </svg>
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="hl-account-toast" id="hl-account-toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Template Detail Modal (Editorial Showcase Sheet) -->
+  <div class="modal-overlay" id="template-detail-modal" aria-hidden="true">
+    <div class="modal-card hl-tpl-detail-card" role="dialog" aria-modal="true" aria-labelledby="template-detail-title">
+      <div id="template-detail-body"></div>
+    </div>
+  </div>
+
+  <!-- Legal Modal -->
+  <div class="modal-overlay" id="legal-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+      <div class="modal-header">
+        <h3 id="legal-modal-title">الشروط والأحكام</h3>
+        <button class="icon-btn" type="button" data-close-modal="legal-modal" aria-label="إغلاق">
+          <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-close"></use></svg>
+        </button>
+      </div>
+      <div id="legal-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Customer Reviews Lightbox -->
+  <div class="reviews-lightbox" id="reviews-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="عرض صورة تقييم العميل">
+    <div class="reviews-lightbox-backdrop" data-lightbox-action="close"></div>
+    <div class="reviews-lightbox-shell">
+      <div class="reviews-lightbox-topbar">
+        <button class="reviews-lightbox-close" type="button" data-lightbox-action="close" aria-label="إغلاق النافذة">
+          <svg class="px-icon px-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-close"></use></svg>
+        </button>
+        <div class="reviews-lightbox-meta">
+          <span class="reviews-lightbox-counter" id="reviews-lightbox-counter">1 / 35</span>
+          <span class="reviews-lightbox-caption" id="reviews-lightbox-caption">رأي عميل موثق</span>
+        </div>
+      </div>
+      <div class="reviews-lightbox-stage" id="reviews-lightbox-stage">
+        <button class="reviews-lightbox-nav is-prev" type="button" data-lightbox-action="prev" aria-label="الصورة السابقة">
+          <svg class="px-icon px-icon--md" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-chevron-right"></use></svg>
+        </button>
+        <figure class="reviews-lightbox-figure">
+          <img id="reviews-lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="صورة تقييم العميل" loading="lazy" decoding="async">
+        </figure>
+        <button class="reviews-lightbox-nav is-next" type="button" data-lightbox-action="next" aria-label="الصورة التالية">
+          <svg class="px-icon px-icon--md" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-chevron-left"></use></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PWA Install Guide Modal -->
+  <div class="heartlink-install-modal" id="heartlink-install-modal" aria-hidden="true">
+    <div class="heartlink-install-card" role="dialog" aria-modal="true" aria-labelledby="heartlink-install-title">
+      <div class="heartlink-install-icon"><svg class="px-icon px-icon--lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#px-download"></use></svg></div>
+      <h3 id="heartlink-install-title">ثبّت HeartLink على هاتفك</h3>
+      <p>أضف HeartLink للشاشة الرئيسية للوصول السريع مثل التطبيقات الأصلية:</p>
+      <ol>
+        <li>على iPhone: افتح زر المشاركة ثم اختر Add to Home Screen.</li>
+        <li>على Android: افتح قائمة المتصفح ثم اختر Install app أو Add to Home screen.</li>
+      </ol>
+      <button class="heartlink-install-close" type="button" id="heartlink-install-close">تمام</button>
+    </div>
+  </div>
+
+  <!-- Firebase 13.4.0 Compat SDK + HeartLink Modular Scripts (Strict CSP Safe) -->
+  <script defer src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/13.4.0/firebase-database-compat.js"></script>
+  <script defer src="/scripts/config/firebase-config.js"></script>
+  <script defer src="/scripts/services/firebase-service.js"></script>
+  <script defer src="/scripts/config/users-firebase-config.js"></script>
+  <script defer src="/scripts/studio-config.js?v=106"></script>
+  <script defer src="/scripts/studio-media.js?v=92"></script>
+  <script defer src="/scripts/content/default-content.js"></script>
+  <script defer src="/scripts/image-compat.js"></script>
+  <script defer src="/scripts/toast.js?v=100"></script>
+  <script defer src="/scripts/i18n.js?v=106"></script>
+  <script defer src="/scripts/ui-moments.js?v=106"></script>
+  <script defer src="/scripts/fluid-tabs.js?v=102"></script>
+  <script defer src="/scripts/ui.js?v=105"></script>
+  <script defer src="/scripts/account.js?v=106"></script>
+  <script defer src="/scripts/studio.js?v=100"></script>
+  <script defer src="/scripts/content/site-content.js?v=111"></script>
+  <script defer src="/scripts/platform-client.js?v=105"></script>
+  <script defer src="/scripts/hearty.js?v=107"></script>
+  <script defer src="/scripts/notifications.js?v=106"></script>
+</body>
+</html>

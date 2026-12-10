@@ -1,0 +1,450 @@
+/* ==========================================================================
+   HeartLink Phase 2–5 — Multi-Language (RTL/LTR) + Customer Portal + Commerce UI
+   - Language Switcher Pill & Clean LTR Direction Fixes
+   - Upgraded Customer Portal (Overview, 8-Stage Orders, Loyalty/Referrals,
+     Notification Center, Custom Domains)
+   - Promo Coupon Box & Order Price Summary (Order Form + Studio)
+   - Abandoned Checkout Recovery Banner
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Language Toggle Pill & LTR Directional Polish
+   ========================================================================== */
+.hl-lang-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 44px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-soft);
+  color: var(--text-primary);
+  font-family: var(--font-display, "Cairo", sans-serif);
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, transform 160ms ease;
+}
+
+.hl-lang-toggle-btn:hover {
+  border-color: var(--border-accent);
+  background: rgba(232, 93, 136, 0.12);
+}
+
+/* Header Notification Unread Dot on Account Button */
+.hl-acc-unread-dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #F43F5E;
+  color: #FFFFFF;
+  font-size: 0.66rem;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgba(244, 63, 94, 0.55);
+}
+
+.hl-acc-unread-dot[hidden] {
+  display: none !important;
+}
+
+/* Clean LTR Typography & Directional Icon Flipping */
+html[dir="ltr"] body {
+  font-family: "Tajawal", "Inter", system-ui, -apple-system, sans-serif;
+}
+
+html[dir="ltr"] .story-card-arrow svg,
+html[dir="ltr"] .hero-cta-group .btn svg:last-child,
+html[dir="ltr"] .hl-hero-frame-cta svg,
+html[dir="ltr"] .back-home-pill svg:first-child,
+html[dir="ltr"] .hl-quick-card-arrow svg,
+html[dir="ltr"] .hl-soft-row-chevron {
+  transform: scaleX(-1);
+}
+
+html[dir="ltr"] .demo-vip-badge {
+  right: auto;
+  left: 12px;
+}
+
+html[dir="ltr"] .demo-fav-btn {
+  left: auto;
+  right: 10px;
+}
+
+html[dir="ltr"] .demo-pass-chip {
+  left: auto;
+  right: 10px;
+}
+
+/* ==========================================================================
+   2. Upgraded Customer Portal Tabs, Overview, 8-Stage Orders, Loyalty,
+      Referrals, Notification Center & Custom Domains
+   ========================================================================== */
+.hl-portal-nav-pills {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 6px;
+  padding: 4px 2px 8px;
+  margin-bottom: 10px;
+  scrollbar-width: none;
+}
+
+.hl-portal-nav-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.hl-portal-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-soft);
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 180ms ease;
+}
+
+.hl-portal-pill:hover {
+  color: var(--text-primary);
+  border-color: var(--border-accent);
+}
+
+.hl-portal-pill.is-active {
+  background: var(--gradient-primary);
+  border-color: transparent;
+  color: #FFFFFF;
+  box-shadow: var(--shadow-glow);
+}
+
+.hl-portal-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 0.68rem;
+  font-weight: 900;
+}
+
+/* Portal Overview KPI Grid & Loyalty Card */
+.hl-portal-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 560px) {
+  .hl-portal-kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.hl-portal-kpi {
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+[data-theme="light"] .hl-portal-kpi {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.hl-portal-kpi span {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+.hl-portal-kpi strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--text-primary);
+}
+
+/* Custom Domain Cards inside Portal */
+.hl-domain-card {
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+[data-theme="light"] .hl-domain-card {
+  background: #FFFFFF;
+}
+
+.hl-domain-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hl-domain-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 800;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  color: #38BDF8;
+}
+
+.hl-domain-status-pill.is-done {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.36);
+  color: #10B981;
+}
+
+.hl-domain-status-pill.is-pending {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.38);
+  color: #F59E0B;
+}
+
+/* Custom Domain Registration Box inside Portal */
+.hl-ref-box {
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-accent);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.hl-ref-link-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hl-ref-link-input {
+  flex: 1;
+  min-width: 170px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: rgba(0, 0, 0, 0.16);
+  border: 1px solid var(--border-soft);
+  color: var(--text-primary);
+  font-family: monospace;
+  font-size: 0.78rem;
+}
+
+[data-theme="light"] .hl-ref-link-input {
+  background: #FAF5FA;
+}
+
+.hl-notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-soft);
+  margin-bottom: 8px;
+  transition: border-color 180ms ease;
+}
+
+.hl-notif-item.is-unread {
+  border-color: var(--border-accent);
+  background: rgba(232, 93, 136, 0.08);
+}
+
+.hl-notif-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hl-notif-body strong {
+  font-size: 0.84rem;
+  color: var(--text-primary);
+}
+
+.hl-notif-body p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.hl-notif-body small {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   3. Promo Coupon Engine & Server-Verified Price Summary Box
+   ========================================================================== */
+.hl-promo-box {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-accent);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+[data-theme="light"] .hl-promo-box {
+  background: linear-gradient(145deg, #FFFFFF 0%, #FDF4F9 100%);
+}
+
+.hl-promo-input-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hl-promo-input {
+  flex: 1;
+  min-width: 150px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-soft);
+  color: var(--text-primary);
+  font-family: monospace;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+[data-theme="light"] .hl-promo-input {
+  background: #FFFFFF;
+}
+
+.hl-promo-apply-btn {
+  min-height: 42px;
+  padding: 8px 18px;
+  border-radius: 12px;
+  background: var(--gradient-primary);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 800;
+  border: 0;
+  cursor: pointer;
+}
+
+.hl-promo-apply-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.hl-promo-feedback {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.hl-promo-feedback.is-ok { color: #10B981; }
+.hl-promo-feedback.is-err { color: #F43F5E; }
+
+.hl-price-summary-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-soft);
+  font-size: 0.84rem;
+}
+
+.hl-price-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--text-secondary);
+}
+
+.hl-price-summary-row.is-total {
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 900;
+  color: var(--text-primary);
+}
+
+.hl-price-summary-row.is-discount strong {
+  color: #10B981;
+}
+
+/* ==========================================================================
+   4. Abandoned Checkout Recovery Banner & Custom Domains Widget
+   ========================================================================== */
+.hl-abandoned-banner {
+  margin-bottom: 14px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(248, 201, 103, 0.16), rgba(232, 93, 136, 0.14));
+  border: 1px solid rgba(248, 201, 103, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hl-abandoned-banner[hidden] {
+  display: none !important;
+}
+
+.hl-domain-dns-box {
+  padding: 12px;
+  border-radius: 13px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--border-soft);
+  font-family: monospace;
+  font-size: 0.74rem;
+  line-height: 1.65;
+  direction: ltr;
+  text-align: left;
+  overflow-x: auto;
+}
+
+[data-theme="light"] .hl-domain-dns-box {
+  background: #F8F4FA;
+}

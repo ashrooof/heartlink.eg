@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>You are my life</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ff758f;
+            --gold: #d4af37;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --bg: #030303;
+            --glow-shadow: 0 0 20px rgba(255, 77, 109, 0.3);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body { 
+            margin: 0; 
+            background: radial-gradient(circle at center, #2b0b14 0%, #030303 100%);
+            color: #fff; 
+            font-family: 'Cairo', 'Segoe UI', sans-serif; 
+            overflow: hidden; 
+            height: 100vh;
+        }
+
+        body::before {
+            content: ""; position: fixed; inset: 0;
+            background:
+                radial-gradient(circle at 50% 28%, rgba(255, 77, 109, 0.30), transparent 30%),
+                radial-gradient(circle at 15% 80%, rgba(255, 117, 143, 0.18), transparent 28%),
+                radial-gradient(circle at 85% 75%, rgba(255, 77, 109, 0.14), transparent 25%);
+            z-index: -2; animation: softAura 6s ease-in-out infinite alternate; pointer-events: none;
+        }
+
+        body::after {
+            content: "♥"; position: fixed; font-size: 240px; color: rgba(255, 77, 109, 0.045);
+            top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-12deg); z-index: -1;
+            filter: blur(1px); pointer-events: none;
+        }
+
+        @keyframes softAura {
+            from { opacity: 0.75; transform: scale(1); }
+            to { opacity: 1; transform: scale(1.04); }
+        }
+
+        /* --- الأزرار --- */
+        .btn-style { background: linear-gradient(45deg, var(--primary), var(--secondary)); color: white; border: none; padding: 18px 30px; border-radius: 20px; font-weight: 900; cursor: pointer; width: 100%; transition: 0.3s; box-shadow: 0 10px 20px rgba(255,77,109,0.3); font-size: 16px; letter-spacing: 0.3px; }
+        .btn-style:hover { transform: scale(1.05); box-shadow: 0 15px 25px rgba(255,77,109,0.5); }
+        .btn-outline { background: none; border: 1px solid var(--gold); color: var(--gold); padding: 15px 35px; border-radius: 50px; cursor: pointer; margin-top: 40px; font-weight: 600; transition: 0.3s; display: inline-block; font-size: 15px;}
+        .btn-outline:hover { background: rgba(212, 175, 55, 0.1); transform: scale(1.05); box-shadow: 0 0 15px rgba(212, 175, 55, 0.2); }
+
+        /* --- الصفحة 1: الدخول --- */
+        #page-1 { height: 100vh; display: flex; align-items: center; justify-content: center; background: transparent; position: fixed; width: 100%; z-index: 9999; transition: 1.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        .login-card { background: var(--glass); backdrop-filter: blur(25px); padding: 48px 28px 36px; border-radius: 40px; border: 1px solid var(--glass-border); text-align: center; width: 90%; max-width: 410px; box-shadow: 0 0 40px rgba(255, 77, 109, 0.15), 0 18px 60px rgba(0,0,0,0.45); position: relative; overflow: hidden; }
+        .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(39px, 12vw, 61px); margin: 0 0 18px; font-weight: 900; background: linear-gradient(135deg, #ffffff 10%, #ffd1dc 44%, var(--primary) 84%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 20px rgba(255,77,109,0.32)); }
+        .hero-names { font-family: 'Playfair Display', serif; font-size: clamp(27px, 7.5vw, 42px); font-weight: 900; margin: 0; color: #fff; display: inline-block; padding: 12px 24px; border-radius: 999px; background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.10); box-shadow: inset 0 0 18px rgba(255,77,109,0.08), 0 0 25px rgba(255,77,109,0.12); }
+        .hero-heart { width: 46px; height: 46px; display: inline-flex; align-items: center; justify-content: center; margin: 14px auto 4px; border-radius: 50%; background: rgba(255, 77, 109, 0.12); color: var(--primary); box-shadow: 0 0 22px rgba(255,77,109,0.28); animation: heartBeat 1.7s ease-in-out infinite; }
+        @keyframes heartBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+        .hero-line { width: 92px; height: 3px; margin: 20px auto 26px; border-radius: 999px; background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), transparent); box-shadow: 0 0 16px rgba(255,77,109,0.48); }
+        
+        .password-container { margin-bottom: 20px; }
+        .pass-input { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 77, 109, 0.3); padding: 12px 20px; border-radius: 20px; color: #fff; font-family: 'Cairo', sans-serif; text-align: center; width: 80%; outline: none; transition: 0.3s; backdrop-filter: blur(5px); }
+        .pass-input:focus { border-color: var(--primary); box-shadow: 0 0 15px rgba(255, 77, 109, 0.4); background: rgba(255, 255, 255, 0.08); }
+        .error-msg { color: var(--primary); font-size: 13px; margin-top: 8px; font-weight: 600; display: none; text-shadow: 0 0 5px rgba(255, 77, 109, 0.5); }
+
+        /* --- الصفحة 2: العداد --- */
+        #page-2 { display: none; opacity: 0; height: 100vh; position: relative; z-index: 5; transition: 1s; background: transparent; flex-direction: column; align-items: center; justify-content: center; overflow-y: auto; }
+        .engagement-content { text-align: center; padding: 20px; width: 100%; max-width: 600px; margin: 0 auto; }
+        .eng-heart { color: var(--primary); font-size: 45px; margin-bottom: 10px; filter: drop-shadow(0 0 15px var(--primary)); animation: heartBeat 2s infinite ease-in-out; }
+        .eng-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 6vw, 38px); font-weight: 900; background: linear-gradient(45deg, #fff, var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0 0 5px; direction: ltr; filter: drop-shadow(0 0 10px rgba(255,77,109,0.2)); }
+        .eng-date { color: var(--gold); font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; letter-spacing: 3px; margin-bottom: 40px; text-shadow: 0 0 15px rgba(212, 175, 55, 0.4); direction: ltr; }
+        .new-counter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; direction: ltr; }
+        .glass-counter-card { background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01)); border: 1px solid var(--glass-border); border-radius: 25px; padding: 25px 5px; text-align: center; backdrop-filter: blur(15px); transition: 0.3s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.2), inset 0 0 15px rgba(255,77,109,0.05); }
+        .glass-counter-card:hover { border-color: var(--primary); transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.3), inset 0 0 20px rgba(255,77,109,0.15); }
+        .counter-val { display: inline-block; font-size: 36px; font-weight: 900; color: #fff; text-shadow: 0 0 15px var(--primary); font-family: 'Playfair Display', serif; }
+        .counter-label { display: block; font-size: 13px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 5px; font-weight: 600; }
+        .number-pop { animation: popTransition 0.3s ease-out; }
+        @keyframes popTransition { 0% { transform: scale(0.95); opacity: 0.8; } 50% { transform: scale(1.08); text-shadow: 0 0 25px var(--primary); color: var(--secondary); } 100% { transform: scale(1); opacity: 1; text-shadow: 0 0 15px var(--primary); color: #fff; } }
+
+        /* --- الصفحة 3: Our Story --- */
+        #page-3 { display: none; opacity: 0; height: 100vh; position: relative; z-index: 5; transition: 1s; background: transparent; overflow-y: auto; padding: 60px 0; scroll-behavior: smooth; }
+        .story-header { text-align: center; margin-bottom: 50px; }
+        .story-header i { font-size: 40px; color: var(--primary); margin-bottom: 15px; filter: drop-shadow(0 0 15px var(--primary)); animation: heartBeat 2s infinite ease-in-out; }
+        .story-title { font-family: 'Playfair Display', serif; font-size: clamp(35px, 8vw, 50px); font-weight: 900; background: linear-gradient(45deg, #fff, var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0; direction: ltr; filter: drop-shadow(0 0 10px rgba(255,77,109,0.2)); }
+        
+        .gallery-container { max-width: 550px; margin: 0 auto; padding: 0 20px; display: flex; flex-direction: column; gap: 45px; }
+        
+        .story-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 35px;
+            padding: 12px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3), inset 0 0 15px rgba(255,255,255,0.05);
+            opacity: 0;
+            transform: translateY(60px) scale(0.95);
+            transition: all 0.9s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+        }
+        .story-card.show { opacity: 1; transform: translateY(0) scale(1); }
+        .story-card:hover { transform: scale(1.02); border-color: rgba(255, 77, 109, 0.4); box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 25px rgba(255, 77, 109, 0.2); }
+        .story-card img { width: 100%; display: block; border-radius: 25px; transition: transform 0.6s ease; filter: brightness(0.95); cursor: pointer; }
+        .story-card:hover img { transform: scale(1.03); filter: brightness(1.05); }
+
+        /* --- الصفحة 4: الخطوبة --- */
+        #page-4 { display: none; opacity: 0; height: 100vh; position: relative; z-index: 5; transition: 1s; background: transparent; overflow-y: auto; flex-direction: column; align-items: center; justify-content: center; }
+        .engagement-day-content { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; text-align: center; width: 100%; }
+        .eng-day-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 40px; padding: 40px 20px; backdrop-filter: blur(20px); box-shadow: 0 15px 40px rgba(0,0,0,0.4), inset 0 0 20px rgba(212,175,55,0.05); max-width: 500px; width: 100%; }
+        .eng-main-img { width: 100%; max-width: 380px; border-radius: 20px; border: 2px solid rgba(212, 175, 55, 0.5); box-shadow: 0 0 25px rgba(212, 175, 55, 0.3); margin-top: 25px; cursor: pointer; transition: transform 0.4s ease; display: block; margin-left: auto; margin-right: auto; }
+        .eng-main-img:hover { transform: scale(1.03); box-shadow: 0 0 35px rgba(212, 175, 55, 0.6); }
+
+        /* --- الصفحة 5: الظرف والرسالة --- */
+        #page-5 { display: none; opacity: 0; height: 100vh; position: relative; z-index: 5; transition: 1s; background: transparent; overflow-y: auto; flex-direction: column; align-items: center; justify-content: center; }
+        
+        .envelope-wrapper { position: relative; width: 290px; height: 190px; margin: 40px auto; cursor: pointer; transition: transform 0.4s ease; perspective: 1000px; }
+        .envelope-wrapper:hover { transform: translateY(-10px) scale(1.02); }
+        .envelope-body { position: absolute; inset: 0; background: linear-gradient(135deg, var(--secondary), #e03c5b); border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.5), inset 0 0 25px rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; z-index: 2; border: 1px solid rgba(255,255,255,0.2); }
+        .envelope-flap { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #ff8fa3, var(--secondary)); clip-path: polygon(0 0, 50% 55%, 100% 0); transform-origin: top; transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); z-index: 3; border-radius: 12px 12px 0 0; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.2)); }
+        .envelope-text { color: white; font-weight: 800; font-size: 20px; z-index: 4; text-shadow: 0 3px 10px rgba(0,0,0,0.3); font-family: 'Playfair Display', serif; pointer-events: none; }
+        .envelope-wrapper.open .envelope-flap { transform: rotateX(180deg); z-index: 1; }
+        
+        .letter-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 100000; display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.5s ease; backdrop-filter: blur(15px); }
+        .letter-overlay.active { display: flex; opacity: 1; }
+        .letter-card { background: var(--glass); backdrop-filter: blur(40px); border: 1px solid var(--gold); border-radius: 25px; width: 92%; max-width: 500px; max-height: 85vh; overflow-y: auto; padding: 40px 25px; text-align: left; direction: ltr; color: #fff; box-shadow: 0 25px 60px rgba(0,0,0,0.6), inset 0 0 20px rgba(212,175,55,0.15); transform: scale(0.8) translateY(40px); opacity: 0; transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        .letter-overlay.active .letter-card { transform: scale(1) translateY(0); opacity: 1; }
+        
+        .letter-card::-webkit-scrollbar { width: 5px; }
+        .letter-card::-webkit-scrollbar-track { background: transparent; }
+        .letter-card::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        .letter-card p { font-size: 16px; line-height: 1.8; margin-bottom: 18px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-shadow: 0 1px 3px rgba(0,0,0,0.4); letter-spacing: 0.3px; }
+
+        /* --- الصفحة 6 الجديدة: Letter To My Love --- */
+        #page-6 { display: none; opacity: 0; height: 100vh; position: relative; z-index: 5; transition: 1s; background: transparent; overflow-y: auto; flex-direction: column; align-items: center; justify-content: center; padding: 40px 0; }
+        
+        .book-cover {
+            background: linear-gradient(135deg, rgba(212,175,55,0.2), rgba(212,175,55,0.05));
+            border: 1px solid var(--gold);
+            padding: 45px 55px;
+            border-radius: 20px;
+            cursor: pointer;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4), inset 0 0 25px rgba(212,175,55,0.15);
+            color: var(--gold);
+            font-size: 26px;
+            font-family: 'Playfair Display', serif;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .book-cover:hover {
+            transform: scale(1.05) translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6), inset 0 0 35px rgba(212,175,55,0.3);
+            background: linear-gradient(135deg, rgba(212,175,55,0.3), rgba(212,175,55,0.1));
+        }
+        .book-cover i { font-size: 60px; filter: drop-shadow(0 0 15px rgba(212,175,55,0.5)); animation: float 3s infinite ease-in-out; }
+
+        .grand-letter-wrapper {
+            background: #fcf9f2; /* شكل ورق قديم وراقي */
+            color: #2b1d16; /* لون حبر غامق */
+            padding: 50px 35px;
+            border-radius: 15px;
+            max-width: 650px;
+            width: 92%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.7), inset 0 0 40px rgba(212,175,55,0.15);
+            border: 1px solid #e0ce9a;
+            text-align: left;
+            direction: ltr;
+            position: relative;
+            transform: scale(0.9) translateY(30px);
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .grand-letter-wrapper.open {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+        
+        .grand-letter-wrapper::-webkit-scrollbar { width: 6px; }
+        .grand-letter-wrapper::-webkit-scrollbar-track { background: transparent; }
+        .grand-letter-wrapper::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 10px; }
+
+        .grand-letter-wrapper p {
+            font-size: 17px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+            font-family: 'Playfair Display', serif;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        .grand-letter-wrapper.open p {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .grand-signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: #d1304f;
+            text-align: right;
+            margin-top: 50px;
+            text-shadow: 0 0 15px rgba(255, 77, 109, 0.2);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        .grand-letter-wrapper.open .grand-signature {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- الصفحة 7: رسالة النهاية --- */
+        #page-7 { display: none; opacity: 0; position: fixed; inset: 0; z-index: 10000; background: transparent; transition: 1.5s; overflow-y: auto; }
+        .secret-content { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; text-align: center; }
+        .floating-message { background: rgba(255,255,255,0.03); border: 1px solid var(--gold); padding: 45px 30px; border-radius: 50px; backdrop-filter: blur(40px); box-shadow: 0 0 60px rgba(212, 175, 55, 0.15); max-width: 380px; animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        /* --- Lightbox للصور --- */
+        .lightbox { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); z-index: 100000; display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.4s ease; backdrop-filter: blur(15px); }
+        .lightbox.active { display: flex; opacity: 1; }
+        .lightbox img { max-width: 90%; max-height: 90%; border-radius: 15px; box-shadow: 0 0 40px rgba(255,77,109,0.5); transform: scale(0.8); transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        .lightbox.active img { transform: scale(1); }
+        .lightbox-close { position: absolute; top: 25px; right: 30px; color: #fff; font-size: 35px; cursor: pointer; text-shadow: 0 0 10px var(--primary); transition: 0.3s; z-index: 2; }
+        .lightbox-close:hover { color: var(--primary); transform: scale(1.1); }
+
+        /* خلفية القلوب */
+        .hearts-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+        .heart-particle { position: absolute; color: var(--primary); opacity: 0.4; animation: fall linear infinite; filter: drop-shadow(0 0 5px var(--primary)); }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+    </style>
+</head>
+<body>
+
+    <div class="hearts-bg" id="hearts-container"></div>
+
+    <section id="page-1">
+        <div id="loginCard" class="login-card animate__animated animate__zoomIn">
+            <h1 class="hero-title" style="margin-top: 4px;">You are my life</h1>
+            <div class="hero-heart"><i class="fa-solid fa-heart"></i></div>
+            <h2 class="hero-names">Rwan &amp; Malek</h2>
+            <div class="hero-line"></div>
+            
+            <div class="password-container">
+                <input type="password" id="passInput" class="pass-input" placeholder="أدخلي كلمة السر...">
+                <div id="errorMsg" class="error-msg">كلمة السر غير صحيحة 💔</div>
+            </div>
+
+            <button class="btn-style" onclick="checkPassword()">دوسي هنا♥🙈</button>
+        </div>
+    </section>
+
+    <section id="page-2">
+        <div class="engagement-content">
+            <div class="eng-heart animate__animated animate__fadeInDown animate__delay-1s"><i class="fa-solid fa-heart"></i></div>
+            <h2 class="eng-title animate__animated animate__fadeInUp animate__delay-1s">Days Since Our Engagement</h2>
+            <div class="eng-date animate__animated animate__fadeInUp" style="animation-delay: 1.2s;">08 May 2026</div>
+
+            <div class="new-counter-grid">
+                <div class="glass-counter-card animate__animated animate__zoomIn" style="animation-delay: 1.4s;"><span id="eng-years" class="counter-val">0</span><span class="counter-label">Years</span></div>
+                <div class="glass-counter-card animate__animated animate__zoomIn" style="animation-delay: 1.5s;"><span id="eng-months" class="counter-val">0</span><span class="counter-label">Months</span></div>
+                <div class="glass-counter-card animate__animated animate__zoomIn" style="animation-delay: 1.6s;"><span id="eng-days" class="counter-val">0</span><span class="counter-label">Days</span></div>
+                <div class="glass-counter-card animate__animated animate__zoomIn" style="animation-delay: 1.7s;"><span id="eng-hours" class="counter-val">0</span><span class="counter-label">Hours</span></div>
+                <div class="glass-counter-card animate__animated animate__zoomIn" style="animation-delay: 1.8s;"><span id="eng-minutes" class="counter-val">0</span><span class="counter-label">Minutes</span></div>
+                <div class="glass-counter-card animate__animated animate__zoomIn" style="animation-delay: 1.9s;"><span id="eng-seconds" class="counter-val">0</span><span class="counter-label">Seconds</span></div>
+            </div>
+
+            <div class="animate__animated animate__fadeInUp" style="animation-delay: 2.5s;">
+                <button class="btn-outline" onclick="goToPage3()">التالي <i class="fa-solid fa-arrow-left" style="margin-right: 5px;"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-3">
+        <div class="story-header animate__animated animate__fadeInDown">
+            <i class="fa-solid fa-heart"></i>
+            <h2 class="story-title">Our Story</h2>
+        </div>
+        
+        <div id="galleryContainer" class="gallery-container">
+        </div>
+        
+        <div style="text-align: center; padding-bottom: 50px;">
+            <button class="btn-outline" onclick="goToPage4()">التالي <i class="fa-solid fa-arrow-left" style="margin-right: 5px;"></i></button>
+        </div>
+    </section>
+
+    <section id="page-4">
+        <div class="engagement-day-content">
+            <div class="eng-day-card animate__animated animate__fadeInUp">
+                <i class="fa-solid fa-ring animate__animated animate__heartBeat" style="font-size: 45px; color: var(--gold); margin-bottom: 15px; filter: drop-shadow(0 0 15px var(--gold)); animation-iteration-count: infinite; animation-duration: 2s;"></i>
+                <h2 class="eng-title" style="font-size: clamp(30px, 7vw, 42px);">Our Engagement Day</h2>
+                <div class="eng-date" style="color: #fff; margin-bottom: 10px;">08 May 2026</div>
+                <img src="https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372254/heartlink_templates/e5ryvkt9au0nqpsyqyin.jpg" class="eng-main-img animate__animated animate__zoomIn" style="animation-delay: 0.5s;" onclick="openPhotoLightbox(this.src)" alt="Engagement Photo">
+                
+                <div class="animate__animated animate__fadeInUp" style="animation-delay: 1s;">
+                    <button class="btn-outline" onclick="goToPage5()">التالي <i class="fa-solid fa-arrow-left" style="margin-right: 5px;"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة 5: الظرف والرسالة -->
+    <section id="page-5">
+        <div style="text-align: center; padding: 20px; width: 100%;">
+            <h2 class="eng-title animate__animated animate__fadeInDown" style="font-size: clamp(30px, 8vw, 42px); margin-bottom: 30px;">Open When You Miss Me</h2>
+            
+            <div class="envelope-wrapper animate__animated animate__zoomIn" style="animation-delay: 0.4s;" onclick="openLetter()">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body">
+                    <div class="envelope-text">Open the Letter 💌</div>
+                </div>
+            </div>
+
+            <div class="animate__animated animate__fadeInUp" style="animation-delay: 1s; margin-top: 50px;">
+                <button class="btn-outline" onclick="goToPage6()">التالي <i class="fa-solid fa-arrow-left" style="margin-right: 5px;"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- تراكب الرسالة (Letter Overlay) -->
+    <div id="letter-overlay" class="letter-overlay">
+        <div class="letter-card">
+            <h3 style="color: var(--primary); font-family: 'Playfair Display', serif; font-size: 24px; margin-top: 0; margin-bottom: 20px;">My Love,</h3>
+            
+            <p>If you’re reading this, then maybe you’re missing me a little, so let me remind you of something…</p>
+            <p>You are the first person I think about when I wake up and the last person on my mind before I sleep.</p>
+            <p>No matter how busy my day gets, somehow my thoughts always find their way back to you.</p>
+            
+            <p>
+                I miss your smile.<br>
+                I miss your voice.<br>
+                I miss the way you make everything feel better without even trying.
+            </p>
+            
+            <p>You have become such a big part of my life that even the smallest moments feel incomplete when I can’t share them with you.</p>
+            <p>I don’t just love you because you’re beautiful.</p>
+            <p>I love you because you make my heart feel at home.</p>
+            <p>Because with you, I can be myself.</p>
+            <p>Because every dream I have for the future has your name written all over it.</p>
+            <p>And because every day I spend with you makes me more certain that choosing you was the best decision I have ever made.</p>
+            <p>So whenever you miss me, remember this:</p>
+            
+            <p>There is someone who loves you more than he can put into words.</p>
+            <p>Someone who feels lucky every single day because you exist.</p>
+            <p>Someone who looks at you and sees his whole future.</p>
+            
+            <p>You are my happiness.</p>
+            <p>You are my peace.</p>
+            <p>You are my life.</p>
+            
+            <p>And if I could choose again, I would still choose you.</p>
+            <p>Every day.</p>
+            <p>Every time.</p>
+            
+            <h3 style="color: var(--gold); font-family: 'Playfair Display', serif; font-size: 22px; text-align: right; margin-top: 30px;">❤️ Malek</h3>
+            
+            <div style="text-align: center; margin-top: 35px;">
+                <button class="btn-style" onclick="closeLetter()" style="font-family: 'Segoe UI', sans-serif;">Close Letter 💌</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- الصفحة 6 الجديدة: Letter To My Love -->
+    <section id="page-6">
+        <div style="text-align: center; width: 100%; padding: 20px;">
+            <div class="animate__animated animate__fadeInDown" style="margin-bottom: 50px;">
+                <i class="fa-solid fa-heart" style="font-size: 35px; color: var(--primary); filter: drop-shadow(0 0 15px var(--primary)); margin-bottom: 15px; animation: heartBeat 2s infinite;"></i>
+                <h2 class="eng-title">Letter To My Love</h2>
+            </div>
+            
+            <!-- الكتاب المغلق -->
+            <div id="book-cover-container" class="animate__animated animate__zoomIn" style="animation-delay: 0.5s;">
+                <div class="book-cover" onclick="openGrandLetter()">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Read My Letter</span>
+                </div>
+            </div>
+
+            <!-- الرسالة المفتوحة -->
+            <div id="grand-letter" class="grand-letter-wrapper" style="display:none; margin: 0 auto;">
+                <p>My Love,</p>
+                
+                <p>Sometimes I sit and think about how lucky I am to have you in my life, and honestly, I still can’t find the right words to describe what you mean to me.</p>
+                
+                <p>You came into my life and changed it in ways I never thought possible. You brought peace to my heart, happiness to my days, and a future that I look forward to every single morning.</p>
+                
+                <p>Before you, I used to dream about finding the right person. Someone who would understand me, support me, laugh with me, and make life feel lighter. Then you came along, and somehow you became everything I had ever hoped for and so much more.</p>
+                
+                <p>
+                    I love the way you smile.<br>
+                    I love the way you laugh.<br>
+                    I love the way you care.<br>
+                    I love the way you make ordinary moments feel unforgettable.
+                </p>
+                
+                <p>I love every little thing that makes you who you are.</p>
+                
+                <p>
+                    When I look at you, I don’t just see the woman I love.<br>
+                    I see my best friend.<br>
+                    My safe place.<br>
+                    My comfort.<br>
+                    My happiness.<br>
+                    My future.
+                </p>
+                
+                <p>
+                    You are the person I want to tell everything to.<br>
+                    The person I want beside me during every success and every challenge.<br>
+                    The person I want to create memories with for the rest of my life.
+                </p>
+                
+                <p>There are millions of people in this world, yet somehow my heart chose you, and if I had the chance to choose again, I would choose you every single time without hesitation.</p>
+                
+                <p>
+                    Thank you for loving me.<br>
+                    Thank you for believing in us.<br>
+                    Thank you for being patient with me, supporting me, and standing by my side.
+                </p>
+                
+                <p>You are not just someone I love.</p>
+                
+                <p>You are my life.</p>
+                
+                <p>You are the reason so many of my days begin with a smile and end with gratitude.</p>
+                
+                <p>And no matter how many years pass, no matter how much life changes around us, one thing will never change:</p>
+                
+                <p>My heart will always belong to you.</p>
+                
+                <p>
+                    I will always choose you.<br>
+                    I will always be proud of you.<br>
+                    I will always be grateful for you.<br>
+                    And I will always love you more than words could ever explain.
+                </p>
+                
+                <p>Forever wasn’t enough when I met you.</p>
+                
+                <p>I wanted every tomorrow with you.</p>
+
+                <div class="grand-signature">
+                    ❤️<br>Yours forever,<br>Malek
+                </div>
+                
+                <div style="text-align: center; margin-top: 50px;">
+                    <button class="btn-style" onclick="goToPage7()" style="width: auto; padding: 15px 40px; font-family: 'Cairo', sans-serif;">التالي <i class="fa-solid fa-arrow-left" style="margin-right: 8px;"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الصفحة 7: رسالة النهاية (المعدلة) -->
+    <section id="page-7">
+        <div class="secret-content">
+            <div class="floating-message animate__animated animate__fadeInUp" style="max-width: 650px; padding: 60px 40px; border-color: rgba(255, 77, 109, 0.4); box-shadow: 0 0 60px rgba(255, 77, 109, 0.25);">
+                <i class="fa-solid fa-heart" style="color:var(--primary); font-size:55px; margin-bottom:25px; filter: drop-shadow(0 0 20px var(--primary)); animation: heartBeat 2s infinite;"></i>
+                <h1 style="color:#fff; margin-bottom:40px; font-size: clamp(35px, 7vw, 55px); font-family: 'Playfair Display', serif; text-shadow: 0 0 25px rgba(255, 77, 109, 0.5); letter-spacing: 2px; direction: ltr; background: linear-gradient(45deg, #ffffff, var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    Forever Starts With Us ❤️
+                </h1>
+                <button class="btn-outline" onclick="location.reload()" style="font-family: 'Playfair Display', serif; font-size: 18px; padding: 15px 45px; letter-spacing: 1px; direction: ltr;">
+                    <i class="fa-solid fa-rotate-left" style="margin-right: 10px;"></i> Back To Beginning
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- نافذة عرض الصور بالحجم الكامل (Lightbox) -->
+    <div id="image-lightbox" class="lightbox" onclick="closePhotoLightbox(event)">
+        <i class="fa-solid fa-times lightbox-close" onclick="closePhotoLightbox(event)"></i>
+        <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Full Screen Photo">
+    </div>
+
+    <script>
+        const myPhotos = [
+            "https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372170/heartlink_templates/lhi4yx5ztijuvrsm5z1p.jpg",
+            "https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372185/heartlink_templates/maiqjeeijomshlgo2rov.jpg",
+            "https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372184/heartlink_templates/unahxh6jeyxtncjtetqx.jpg",
+            "https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372170/heartlink_templates/oh5gt1p0symmqvju272x.jpg",
+            "https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372195/heartlink_templates/yvhanvafwkg9deyqth1c.jpg",
+            "https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372169/heartlink_templates/qydgmw2cuhfivo9daxul.jpg",
+            "https://res.cloudinary.com/vtc84ghj/image/upload/f_auto,q_auto/v1795372170/heartlink_templates/molbwzdncllhzaq1cu4a.jpg"
+        ];
+
+        function checkPassword() {
+            const pass = document.getElementById('passInput').value;
+            const err = document.getElementById('errorMsg');
+            const card = document.getElementById('loginCard');
+            if (pass === '119') { err.style.display = 'none'; goToPage2(); } 
+            else {
+                err.style.display = 'block'; card.classList.remove('animate__zoomIn');
+                card.classList.add('animate__shakeX');
+                setTimeout(() => card.classList.remove('animate__shakeX'), 1000);
+            }
+        }
+        document.getElementById('passInput').addEventListener('keypress', e => { if(e.key === 'Enter') checkPassword(); });
+
+        function goToPage2() {
+            document.getElementById('page-1').style.transform = 'translateY(-100%) scale(0.9)';
+            document.getElementById('page-1').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('page-1').style.display = 'none';
+                document.getElementById('page-2').style.display = 'flex';
+                setTimeout(() => document.getElementById('page-2').style.opacity = '1', 50);
+                startEngagementCounter(); createHearts();
+            }, 800);
+        }
+
+        function goToPage3() {
+            document.getElementById('page-2').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('page-2').style.display = 'none';
+                document.getElementById('page-3').style.display = 'block';
+                window.scrollTo(0, 0);
+                setTimeout(() => document.getElementById('page-3').style.opacity = '1', 50);
+                buildGallery();
+            }, 800);
+        }
+
+        function goToPage4() {
+            document.getElementById('page-3').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('page-3').style.display = 'none';
+                const p4 = document.getElementById('page-4');
+                p4.style.display = 'flex';
+                window.scrollTo(0, 0);
+                setTimeout(() => p4.style.opacity = '1', 50);
+            }, 800);
+        }
+
+        function goToPage5() {
+            document.getElementById('page-4').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('page-4').style.display = 'none';
+                const p5 = document.getElementById('page-5');
+                p5.style.display = 'flex';
+                window.scrollTo(0, 0);
+                setTimeout(() => p5.style.opacity = '1', 50);
+            }, 800);
+        }
+
+        function goToPage6() {
+            document.getElementById('page-5').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('page-5').style.display = 'none';
+                const p6 = document.getElementById('page-6');
+                p6.style.display = 'flex';
+                window.scrollTo(0,0);
+                setTimeout(() => p6.style.opacity = '1', 50);
+            }, 800);
+        }
+
+        function goToPage7() {
+            document.getElementById('page-6').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('page-6').style.display = 'none';
+                const p7 = document.getElementById('page-7');
+                p7.style.display = 'block';
+                window.scrollTo(0,0);
+                setTimeout(() => p7.style.opacity = '1', 50);
+            }, 800);
+        }
+
+        function buildGallery() {
+            const container = document.getElementById('galleryContainer');
+            if(container.children.length > 0) return;
+
+            myPhotos.forEach((imgUrl) => {
+                const card = document.createElement('div');
+                card.className = 'story-card';
+                const img = document.createElement('img');
+                img.src = imgUrl;
+                img.loading = "lazy";
+                img.onclick = () => openPhotoLightbox(imgUrl);
+                card.appendChild(img);
+                container.appendChild(card);
+            });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+            document.querySelectorAll('.story-card').forEach(card => observer.observe(card));
+        }
+
+        // --- دوال فتح رسالة الظرف (Page 5) ---
+        function openLetter() {
+            const envelope = document.querySelector('.envelope-wrapper');
+            envelope.classList.add('open'); 
+            setTimeout(() => {
+                const overlay = document.getElementById('letter-overlay');
+                overlay.classList.add('active');
+            }, 500); 
+        }
+
+        function closeLetter() {
+            const overlay = document.getElementById('letter-overlay');
+            overlay.classList.remove('active'); 
+            setTimeout(() => {
+                const envelope = document.querySelector('.envelope-wrapper');
+                envelope.classList.remove('open');
+            }, 400);
+        }
+
+        // --- دوال فتح الكتاب والرسالة الكبيرة (Page 6) ---
+        function openGrandLetter() {
+            document.getElementById('book-cover-container').style.display = 'none';
+            const letter = document.getElementById('grand-letter');
+            letter.style.display = 'block';
+            
+            setTimeout(() => {
+                letter.classList.add('open');
+                
+                // أنيميشن تتابعي للفقرات والتوقيع
+                const paragraphs = letter.querySelectorAll('p, .grand-signature');
+                paragraphs.forEach((p, index) => {
+                    p.style.transitionDelay = `${(index * 0.25) + 0.5}s`;
+                });
+            }, 100);
+        }
+
+        // --- دوال Lightbox للصور ---
+        function openPhotoLightbox(src) {
+            const lb = document.getElementById('image-lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = src;
+            lb.classList.add('active');
+        }
+
+        function closePhotoLightbox(e) {
+            if(e.target.id === 'image-lightbox' || e.target.classList.contains('lightbox-close')) {
+                document.getElementById('image-lightbox').classList.remove('active');
+                setTimeout(() => document.getElementById('lightbox-img').src = "", 400); 
+            }
+        }
+
+        function startEngagementCounter() {
+            const startDate = new Date("2026-05-08T00:00:00");
+            setInterval(() => {
+                const now = new Date();
+                let y = now.getFullYear() - startDate.getFullYear(), m = now.getMonth() - startDate.getMonth();
+                let d = now.getDate() - startDate.getDate(), h = now.getHours() - startDate.getHours();
+                let min = now.getMinutes() - startDate.getMinutes(), s = now.getSeconds() - startDate.getSeconds();
+
+                if (s < 0) { s += 60; min--; } if (min < 0) { min += 60; h--; }
+                if (h < 0) { h += 24; d--; }
+                if (d < 0) { m--; const prev = new Date(now.getFullYear(), now.getMonth(), 0); d += prev.getDate(); }
+                if (m < 0) { m += 12; y--; }
+
+                updateVal('eng-years', Math.max(0, y)); updateVal('eng-months', Math.max(0, m));
+                updateVal('eng-days', Math.max(0, d)); updateVal('eng-hours', Math.max(0, h));
+                updateVal('eng-minutes', Math.max(0, min)); updateVal('eng-seconds', Math.max(0, s));
+            }, 1000);
+        }
+
+        function updateVal(id, val) {
+            const el = document.getElementById(id);
+            if (el.innerText !== String(val)) {
+                el.innerText = val;
+                el.classList.remove('number-pop'); void el.offsetWidth; el.classList.add('number-pop');
+            }
+        }
+
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            setInterval(() => {
+                const h = document.createElement('i');
+                h.className = Math.random() > 0.8 ? 'fa-solid fa-star heart-particle' : 'fa-solid fa-heart heart-particle';
+                h.style.left = Math.random() * 100 + 'vw'; h.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                h.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                container.appendChild(h); setTimeout(() => h.remove(), 6000);
+            }, 300);
+        }
+    </script>
+<script>
+  window.HEARTLINK_GIFT_ID = "gift-uyi";
+</script>
+
+<script defer src="/scripts/image-compat.js"></script>
+<script defer src="/scripts/template-bridge.js"></script>
+</body>
+</html>
